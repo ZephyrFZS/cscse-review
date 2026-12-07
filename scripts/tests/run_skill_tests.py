@@ -17,7 +17,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from case_validate import extract_docx_text, validate_case, validate_generated_text  # noqa: E402
+from case_validate import (  # noqa: E402
+    extract_docx_text,
+    validate_case,
+    validate_delivery_files,
+    validate_generated_text,
+)
 
 CHECK = ROOT / "check_consistency.py"
 BUILD = ROOT / "build_review_docx.py"
@@ -229,7 +234,9 @@ def main() -> int:
             "v2_release_files",
             (root / "VERSION").is_file()
             and (root / "CHANGELOG.md").is_file()
-            and "2.1.0" in (root / "VERSION").read_text(encoding="utf-8"),
+            and "2.2.0" in (root / "VERSION").read_text(encoding="utf-8")
+            and "2.2.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
+            and (root / "docs" / "v2" / "remediation-v2.2.md").is_file(),
         ),
         (
             "v2_progress_board",
@@ -271,9 +278,30 @@ def main() -> int:
         if gate == "build_block":
             # expect=fail：业务应被生成闸门阻断；测试 PASS = 确实未写出终稿
             gate_errs = run_build_gate(case, expect_blocked=True)
+            expect_err = str(case.get("expect_error") or "").strip()
             if expect == "fail":
                 success = len(gate_errs) == 0
                 detail = "caught: build blocked by pre-check" if success else "; ".join(gate_errs)
+                # 若指定 expect_error，再跑一次捕获 stderr 命中类别（V22-09）
+                if success and expect_err:
+                    import tempfile as _tf
+                    with _tf.TemporaryDirectory() as _td:
+                        _cp = Path(_td) / "case.yaml"
+                        _op = Path(_td) / "out.docx"
+                        _cp.write_text(yaml.safe_dump(case, allow_unicode=True), encoding="utf-8")
+                        _cmd = [
+                            sys.executable, str(BUILD), str(_cp), "-o", str(_op),
+                            "--strict", "--test-catalogue", "--mode", "auto",
+                        ]
+                        if case.get("allowed_codes"):
+                            _cmd.extend(["--allowed", ",".join(str(x) for x in case["allowed_codes"])])
+                        _p = subprocess.run(_cmd, capture_output=True, text=True, cwd=str(ROOT))
+                        blob = ((_p.stdout or "") + (_p.stderr or ""))
+                        # support alternation with |
+                        ok_tok = any(tok.strip() and tok.strip() in blob for tok in expect_err.split("|"))
+                        if not ok_tok:
+                            success = False
+                            detail = f"EXPECTED_ERROR {expect_err!r} not in build output: {blob[:240]}"
             else:
                 success = False
                 detail = "build_block fixture 须 expect=fail"
@@ -288,6 +316,25 @@ def main() -> int:
                 detail = "OK" if success else "; ".join(gate_errs)
             else:
                 detail = ("caught: " + "; ".join(gate_errs)) if success else "EXPECTED_FAIL but artifact passed"
+        elif gate == "delivery_files":
+            # V22-07：真实路径存在性（不依赖 Word 生成）
+            base = case.get("delivery_base") or "."
+            gate_errs = validate_delivery_files(case, base_dir=base)
+            expect_err = str(case.get("expect_error") or "").strip()
+            joined = "; ".join(gate_errs)
+            if expect == "fail":
+                if not gate_errs:
+                    success = False
+                    detail = "EXPECTED_FAIL but delivery_files passed"
+                elif expect_err and expect_err not in joined:
+                    success = False
+                    detail = f"EXPECTED_ERROR {expect_err!r} not in: {joined}"
+                else:
+                    success = True
+                    detail = "caught: " + joined
+            else:
+                success = len(gate_errs) == 0
+                detail = "OK" if success else joined
         else:
             purpose = str(case.get("purpose") or "data").strip() or "data"
             errs = validate_case(
@@ -306,12 +353,15 @@ def main() -> int:
                 success = ok
                 detail = "OK" if ok else "; ".join(errs)
             else:
-                # R08：负向用例须命中预期错误类别，避免「其它错误误通过」
+                # R08/V22-09：负向用例必须声明并命中 expect_error
                 joined = "; ".join(errs)
-                if not errs:
+                if not expect_err:
+                    success = False
+                    detail = "fail fixture 缺少 expect_error"
+                elif not errs:
                     success = False
                     detail = "EXPECTED_FAIL but passed gates"
-                elif expect_err and expect_err not in joined:
+                elif not any(tok.strip() and tok.strip() in joined for tok in expect_err.split("|")):
                     success = False
                     detail = f"EXPECTED_ERROR {expect_err!r} not in: {joined}"
                 else:

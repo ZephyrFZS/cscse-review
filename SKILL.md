@@ -70,9 +70,11 @@ metadata:
 
 1. 意图识别：完整流程 / 单项任务 / 恢复修改（单项只做必要前置）。  
 2. 渐进收集：优先认证书 + 成绩单；转学分、短学制、博士研究材料按需触发；**已获取的信息不得重复询问**。  
-3. 目标：明确则目录核查；**目标模糊**则读 [references/fuzzy-target.md](references/fuzzy-target.md) → **确认点 A**。  
-4. 正式检索与对应：读 [references/workflow.md](references/workflow.md) 第 3–6 步；国外入口优先 [qs300-course-sources.md](qs300-course-sources.md) **预存**链接（**不是**认证论据，勿写 QS 名次）；匹配失败按 [exceptions.md](references/exceptions.md) **L1–L4**（非关键缺失记录继续；关键证据缺失才阻断）。目标明确时先做轻量匹配风险提示，不提前全量检索。  
-5. 核对（`scripts/check_consistency.py --strict`）+ **确认点 B** → 生成（`build_review_docx.py` 默认生成前/后闸门；[templates.md](templates.md)）→ 复查上传提醒。  
+3. 目标路径：  
+   - **明确**：目录核查 + **轻量**原专业/核心课匹配风险提示（明显不匹配先告知）→ **确认点 A**（不提前全量检索）。  
+   - **模糊**：读 [references/fuzzy-target.md](references/fuzzy-target.md)，用户一次选定并完成 A。  
+4. 正式检索与对应：读 [references/workflow.md](references/workflow.md) 第 3–6 步；国外入口优先 [qs300-course-sources.md](qs300-course-sources.md) **预存**链接（**不是**认证论据）；匹配失败按 [exceptions.md](references/exceptions.md) **L1–L4**。  
+5. 核对（`check_consistency.py --strict` / `case_validate purpose=final`）+ **确认点 B** → 生成（`build_review_docx.py`）→ 复查上传提醒。  
 
 卡住时：关键事实不足 → L3/L4；客户端缺能力 → 降级（部分完成），**不要**用程序规则冒充语义真实性，也**不要**在无脚本时声称「校验已通过」。
 

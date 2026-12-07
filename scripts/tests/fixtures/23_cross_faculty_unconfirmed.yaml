@@ -1,43 +1,46 @@
-# 负向：跨门类且未确认，却标已完成 → 应拦截
 case_id: 23_cross_faculty_unconfirmed
 expect: fail
 degree_level: 硕士
 delivery_status: 已完成
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
-catalogue_year: "2022"
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
+catalogue_year: '2022'
 cert_within_12_months: true
 confirmations:
   target:
     confirmed: true
+    fingerprint: 878f2c0c5ad2f7c1
   package_risk:
     confirmed: true
+    fingerprint: fd0921c93b85813e
 request:
   discipline: 计算机科学与技术
-  discipline_code: "0812"
+  discipline_code: 0812
   degree_type: 学硕
   target_major: 计算机科学与技术（传媒研究）
   cross_faculty: true
   cross_faculty_confirmed: false
 evidence:
-  - id: E01
-    type: certificate
-    source: "x.pdf"
-    status: verified
-  - id: E02
-    type: transcript
-    source: "y.pdf"
-    status: verified
+- id: E01
+  type: certificate
+  source: x.pdf
+  status: verified
+- id: E02
+  type: transcript
+  source: y.pdf
+  status: verified
 domestic:
-  - name: 示例校
-    level: 硕士
-allowed_codes: [CS1]
+- name: 示例校
+  level: 硕士
+allowed_codes:
+- CS1
 mappings:
-  - code: CS1
-    title_zh: 示意
-    mode: 国外修读
-    strength: 中
-    domestic_0: 示意课
+- code: CS1
+  title_zh: 示意
+  mode: 国外修读
+  strength: 中
+  domestic_0: 示意课
 personal_statement: 申请补充专业领域为计算机科学与技术。
 review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
 credit_required: 96
+expect_error: cross_faculty

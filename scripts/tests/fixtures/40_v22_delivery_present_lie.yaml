@@ -1,0 +1,12 @@
+# V22-07：present=true 但文件不存在 → delivery_files 闸门失败
+case_id: 40_v22_delivery_present_lie
+expect: fail
+expect_error: 文件不存在
+gate: delivery_files
+degree_level: 硕士
+delivery_manifest:
+- name: 假陈述
+  path: __definitely_missing_v22__/个人陈述.docx
+  required: true
+  present: true
+  phase: post

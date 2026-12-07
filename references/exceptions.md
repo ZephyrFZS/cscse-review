@@ -26,8 +26,8 @@
 
 ## 恢复与局部重做
 
-- **改目标专业**：重做目录核查 + **确认点 A**；将 `confirmations.target.confirmed` 置 false 或更新 `fingerprint`/`target_fingerprint`（与当前目标不一致则终稿闸门失败）。可复用仍相关的成绩单解析与课描。  
-- **换对照校 / 核心对应大改**：更新受影响映射与 N/M；**确认点 B** 失效（`package_risk` 指纹或 `confirmed=false`）。  
+- **改目标专业**：重做目录核查 + **确认点 A**；将 `confirmations.target.confirmed` 置 false，或写入**程序重算**的 `confirmations.target.fingerprint`（`case_validate.compute_target_fingerprint`；与当前目标不一致则终稿闸门失败）。**禁止**只改自报 `target_fingerprint` 冒充仍有效。可复用仍相关的成绩单解析与课描。  
+- **换对照校 / 核心对应 / 关键风险大改**：更新受影响映射与 N/M；**确认点 B** 失效——置 `package_risk.confirmed=false` 或重绑 `confirmations.package_risk.fingerprint`（`compute_package_fingerprint`，含高校/映射/`risk_flags`）。  
 - **仅改联系方式等文书字段**：不推翻 A/B。  
 - **用户补材料**：从中断的最低步骤继续；不重复索要已有信息（D011）。  
 - 无持久化时按 client-adapters 降级，诚实说明不能跨会话恢复。  

@@ -6,7 +6,30 @@
 
 （无）
 
+## [2.2.0] — 2026-12-07
+
+V2.2 可靠性修复（对照 `cscse-review-v2.2-remediation-plan.md`）。含代码与确定性回归；**未**执行 V22-10/V22-11 真实 Agent / 客户端实测。
+
+### 修复
+
+- V22-01～04（P0）：关闭 partial/自报豁免绕过；双侧证据；有效 M；缺陈述/占位/后置失败隔离
+- V22-05～08（P1）：SHA256 确认指纹；学分/N·M 确定性；delivery 前后清单；SKILL/Schema/示例同步
+- V22-09：负向 `expect_error` 强制命中；fixtures→40；UNSW `{ok}` 包装兼容
+
+### 回归（本机实测）
+
+```text
+Summary: 81 passed, 0 failed, 40 total
+```
+
+### 未完成（诚实）
+
+- V22-10 L4 Agent 三组对照：**未执行**
+- V22-11 国内外客户端实测：**未执行**
+- 验收记录：`docs/v2/remediation-v2.2.md`
+
 ## [2.1.0] — 2026-12-07
+
 
 V2.1 差距修复（对照 `cscse-review-v2.1-remediation-plan.md`）。**未**完成 R09/R10 真实评测，故不宣称产品效果已完整验收。
 

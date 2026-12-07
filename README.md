@@ -11,14 +11,27 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](CHANGELOG.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 </div>
 
-当前发布：**v2.1.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。V2.1 含可靠性修复；**真实 Agent / 国内客户端实测仍未完成**。
+当前发布：**v2.2.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
 
-实施总进度（阶段是否做完、L4 是否已跑）：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。
+### 当前版本要点（v2.2.0）
+
+面向使用者：对话流程不变——仍是**两次确认**（目标 → 材料方案与风险）后再出正式文书；材料建议放在工作区 `复核材料/`，不要塞进 Skill 安装目录。
+
+面向可靠性（相对 v2.1）：
+
+| 已加强 | 仍未完成（请知情） |
+|--------|-------------------|
+| 正式 Word 闸门更严：缺确认/缺关键证据/状态未完成 → 只出**草稿标注**，不静默伪终稿 | **真实 Agent 对话评测（L4）**尚未跑 |
+| 强/中对应须能追溯国外课描与国内培养方案两侧证据；空对应不计 M | **WorkBuddy / Qoder / 豆包等国内端**端到端未验收 |
+| 目标或对照方案变更后，旧确认会因指纹失效而要求重确认 | 脚本全绿 ≠ 保证你的个案能过留服 |
+| 学分与 N/M 由脚本按明细重算；交付清单区分生成前/后 | 排版/PDF 深检仍靠你交件前目视 |
+
+实施进度：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。V2.2 验收记录：[`docs/v2/remediation-v2.2.md`](docs/v2/remediation-v2.2.md)。确定性回归（作者环境）：`81 passed / 40 fixtures`。
 
 ## 目录
 
@@ -124,7 +137,7 @@ python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材�
 
 | 状态 | 客户端 | 含义 |
 |------|--------|------|
-| 主路径（安装与脚本已文档化） | Cursor、OpenAI Codex、Claude Code | 可按上文安装；作者环境脚本测试全绿。**尚未**完成公开的多客户端 Agent 对话评测（L4） |
+| 主路径（安装与脚本已文档化） | Cursor、OpenAI Codex、Claude Code | 可按上文安装；v2.2.0 确定性脚本回归已过。**尚未**完成公开的多客户端 Agent 对话评测（L4） |
 | 未验收候选 | 腾讯 WorkBuddy、阿里 QoderWork、豆包等 | 可能可导入 Skill；**不要**理解为「官方已支持 / 已兼容」 |
 
 能力细表与降级话术：[`references/client-adapters.md`](references/client-adapters.md)。评测分层：[`docs/v2/evals/`](docs/v2/evals/)。
@@ -209,13 +222,14 @@ AI 所在的 App **不一定**能上网查官网、不一定能跑 Python、不�
 我要申请留服认证复核，补充专业领域并调整专业名称
 ```
 
-然后按提问逐步确认：本科 / 硕士 / 博士 → 目标专业领域名称 → 材料与课程对照 → **生成前风险摘要确认** → 文书。
+然后按提问逐步确认：本科 / 硕士 / 博士 → **确认点 A（目标）** → 材料与课程对照 → **确认点 B（风险摘要）** → 正式文书。未完成两次确认时，最多得到带「草稿」标注的过程稿。
 
 ### 你会得到什么
 
 - 可复制进留服网页的**复核原因**文稿  
-- 《个人陈述申请及相关证明材料》草稿（常见 Word，再另存 PDF）  
-- 附件清单与上传注意（默认：首次已交材料一般不必重传；**以留服网页当时提示为准**）
+- 《个人陈述申请及相关证明材料》（校验通过后的正式 Word；失败时为**草稿/不合格**隔离件，不会冒充终稿）  
+- 附件清单与上传注意（默认：首次已交材料一般不必重传；**以留服网页当时提示为准**）  
+- 过程资料目录中的 `case.yaml`（给 AI 续聊用；**勿**把真实隐私提交到公开仓库）
 
 交件前请自己通读；对比材料里**不要写成绩**，也不要把内部用的「强 / 中」字样留在交件里。
 
@@ -252,16 +266,17 @@ cscse-review/
 ├── qs300-course-sources.md       # 国外高校 handbook 预存链接（仅加速打开官网）
 ├── examples.md                   # 虚构样例结构
 ├── references/                   # 流程 / Schema / 异常 / 模糊目标 / 客户端降级
-├── docs/v2/                      # V2 阶段记录与 evals 评测架
+├── docs/v2/                      # V2 阶段记录、修复验收、evals 评测架
 ├── agents/
 │   └── openai.yaml               # Codex 等元数据（若适用）
 └── scripts/
-    ├── case_validate.py          # 生产/测试共享校验
-    ├── build_review_docx.py      # 可选：生成 Word（默认严格闸门）
+    ├── case_validate.py          # 生产/测试共享校验（闸门、证据、指纹、学分）
+    ├── build_review_docx.py      # 可选：生成 Word（默认严格闸门；失败仅草稿）
     ├── check_consistency.py      # 可选：一致性检查（--strict）
     ├── case.example.yaml         # 虚构案例模板（勿填真实隐私后公开提交）
-    └── tests/                    # 自动化测试（含 docx 产物层）
+    └── tests/                    # 自动化测试（40 fixtures；含 docx / 交付闸门）
 ```
+
 
 不用把上表全读完：正常使用时 AI 会按 `SKILL.md` 自动参照相关文件。
 

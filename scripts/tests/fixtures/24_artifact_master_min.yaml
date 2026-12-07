@@ -1,93 +1,131 @@
-# 产物层：可真实生成 docx 并做文本断言（虚构）
 case_id: 24_artifact_master_min
 expect: pass
 gate: artifact
 degree_level: 硕士
 delivery_status: 已完成
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
-catalogue_year: "2022"
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
 cert_within_12_months: true
 confirmations:
   target:
     confirmed: true
-    summary: "目标已确认"
+    summary: 目标已确认
+    fingerprint: 8f5736066e547af1
   package_risk:
     confirmed: true
-    summary: "风险摘要已确认"
+    summary: 风险摘要已确认
+    fingerprint: 8714cd576c213262
 applicant:
   name_zh: 测某某
   name_en: Test USER
-  cert_no: "12xxxxxxxxxx"
-  cert_date: "2026-01-01"
+  cert_no: 12xxxxxxxxxx
+  cert_date: '2026-01-01'
   original_major: 信息技术硕士学位
-  sign_date: "2026年1月1日"
+  sign_date: 2026年1月1日
 request:
   discipline: 计算机科学与技术
   foreign_major_zh_literal: 信息技术
-  discipline_code: "0812"
+  discipline_code: 0812
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
 foreign:
   school_zh: 示例大学
   school_en: Example University
   program: Master of Information Technology
-  program_code: "MIT"
+  program_code: MIT
   school_unit: School of CS
 domestic:
-  - name: 示例985A
-    level: 硕士
-    plan_title: 计算机科学与技术学术硕士培养方案
-    url: https://example.edu/plan-a
-    version: "2024"
-  - name: 示例985B
-    level: 硕士
-    plan_title: 计算机科学与技术硕士培养方案
-    url: https://example.edu/plan-b
-    version: "2024"
+- name: 示例985A
+  level: 硕士
+  plan_title: 计算机科学与技术学术硕士培养方案
+  url: https://example.edu/plan-a
+  version: '2024'
+- name: 示例985B
+  level: 硕士
+  plan_title: 计算机科学与技术硕士培养方案
+  url: https://example.edu/plan-b
+  version: '2024'
 evidence:
-  - id: E01
-    type: certificate
-    source: "02_过程资料/cert.pdf"
-    status: verified
-  - id: E02
-    type: transcript
-    source: "02_过程资料/transcript.pdf"
-    status: verified
-  - id: E03
-    type: handbook
-    source: "https://example.edu/CS5001"
-    status: verified
-allowed_codes: [CS5001, CS5002, CS5099]
+- id: E01
+  type: certificate
+  source: 02_过程资料/cert.pdf
+  status: verified
+- id: E02
+  type: transcript
+  source: 02_过程资料/transcript.pdf
+  status: verified
+- id: E03
+  type: handbook
+  source: https://example.edu/CS5001
+  status: verified
+- id: E10
+  type: domestic_plan
+  source: planA
+  status: verified
+- id: E11
+  type: domestic_plan
+  source: planB
+  status: verified
+allowed_codes:
+- CS5001
+- CS5002
+- CS5099
 mappings:
-  - code: CS5001
-    title_zh: 机器学习
-    mode: 国外修读
-    strength: 强
-    evidence_ids: [E02, E03]
-    desc: 监督学习与模型评估（示意）
-    domestic_0: 机器学习（课号）
-    domestic_1: 统计学习（课号）
-  - code: CS5002
-    title_zh: 分布式系统
-    mode: 国外修读
-    strength: 中
-    evidence_ids: [E02]
-    desc: 一致性与复制（示意）
-    domestic_0: 分布式系统（课号）
-    domestic_1: "—"
-  - code: CS5099
-    title_zh: 弱相关选修（示意）
-    mode: 国外修读
-    strength: 弱
-    desc: 仅部分知识点重合，终稿应对—
-    domestic_0: "—"
-    domestic_1: "—"
-personal_statement: |
-  本人拟参加相关资格考试，申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
-review_reason: |
-  申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+- code: CS5001
+  title_zh: 机器学习
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
+  desc: 监督学习与模型评估（示意）
+  domestic_0: 机器学习（课号）
+  domestic_1: 统计学习（课号）
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+- code: CS5002
+  title_zh: 分布式系统
+  mode: 国外修读
+  strength: 中
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  desc: 一致性与复制（示意）
+  domestic_0: 分布式系统（课号）
+  domestic_1: —
+  domestic_evidence_ids:
+    '0':
+    - E10
+- code: CS5099
+  title_zh: 弱相关选修（示意）
+  mode: 国外修读
+  strength: 弱
+  desc: 仅部分知识点重合，终稿应对—
+  domestic_0: —
+  domestic_1: —
+personal_statement: '本人拟参加相关资格考试，申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+
+  '
+review_reason: '申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+
+  '
 credit_sum: 96
 credit_required: 96
 attachments:
-  - 1.国内高校A培养方案.pdf
-  - 2.国内高校B培养方案.pdf
+- 1.国内高校A培养方案.pdf
+- 2.国内高校B培养方案.pdf
+goal_comparison:
+- - 开设单位
+  - 国外
+  - 国内A
+  - 国内B
+- - 培养目标
+  - 示意
+  - 示意
+  - 示意

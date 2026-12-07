@@ -12,10 +12,25 @@ confirmations:
     confirmed: false
     at: ""
     summary: ""
+    fingerprint: ""   # 用户确认 A 后写入 compute_target_fingerprint()
   package_risk:
     confirmed: false
     at: ""
     summary: ""
+    fingerprint: ""   # 用户确认 B 后写入 compute_package_fingerprint()
+risk_flags: []
+# short_program: {kind: official_short, note: "录取通知载明 1.5 年制（示意）"}
+delivery_manifest:
+  - name: 过程-case
+    path: "复核材料/02_过程资料/case.yaml"
+    required: true
+    present: false
+    phase: pre
+  - name: 提交-陈述Word
+    path: "复核材料/01_提交材料/个人陈述.docx"
+    required: true
+    present: false
+    phase: post
 output_dirs:
   submit: "复核材料/01_提交材料"
   work: "复核材料/02_过程资料"
@@ -81,6 +96,20 @@ evidence:
     excerpt: "Course aims…（示意）"
     locator: "handbook 正文"
     status: verified
+  - id: E04
+    type: domestic_plan
+    source: "https://www.cs.tsinghua.edu.cn/..."
+    year_or_version: "公开版"
+    excerpt: "培养方案课程设置…（示意）"
+    locator: "课程设置"
+    status: verified
+  - id: E05
+    type: domestic_plan
+    source: "https://yjwb.seiee.sjtu.edu.cn/..."
+    year_or_version: "公开页"
+    excerpt: "学术硕士课程…（示意）"
+    locator: "课程设置"
+    status: verified
 facts:
   - text: "国外项目为 Master of Information Technology"
     evidence_ids: [E02]
@@ -98,12 +127,24 @@ credit_note: 以上课程合计满足学位学分要求。……
 goal_comparison:
   - ["开设单位", "……", "……", "……"]
   - ["培养目标", "……", "……", "……"]
+# 可选：courses[] 原始学分明细（与 credit_sum / 转学分口径交叉校验）
+courses:
+  - code: CS1001
+    credits: 6
+  - code: ELEC0001
+    credits: 48
+    transfer: true
+  - code: GEN9999
+    credits: 6
 mappings:
   - code: CS1001
     title_zh: 示意课程甲
     mode: 国外修读
     strength: 强
-    evidence_ids: [E02, E03]
+    evidence_ids: [E02, E03, E04, E05]
+    domestic_evidence_ids:
+      "0": [E04]
+      "1": [E05]
     desc: ……
     domestic_0: 国内对应课（课号）
     domestic_1: 国内对应课（课号）
@@ -111,6 +152,9 @@ mappings:
     title_zh: 打包选修（内容对照：示意方向）
     mode: 转学分（打包学分，内容对照）
     strength: 中
+    evidence_ids: [E02, E03, E04]
+    domestic_evidence_ids:
+      "0": [E04]
     desc: 成绩单仅记打包项；对照选修列表中的示意课程
     domestic_0: 国内对应课（课号）
     domestic_1: "—"

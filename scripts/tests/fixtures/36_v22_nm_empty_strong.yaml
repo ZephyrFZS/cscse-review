@@ -1,0 +1,49 @@
+case_id: 36_v22_nm_empty_strong
+expect: fail
+expect_error: mapping_empty
+purpose: final
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    fingerprint: 8f5736066e547af1
+  package_risk:
+    confirmed: true
+    fingerprint: 8b64df4497cd01e1
+request:
+  discipline: 计算机科学与技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+- name: A
+  level: 硕士
+evidence:
+- id: E01
+  type: certificate
+  source: a
+  status: verified
+- id: E02
+  type: transcript
+  source: b
+  status: verified
+- id: E03
+  type: handbook
+  source: c
+  status: verified
+allowed_codes:
+- CS1
+mappings:
+- code: CS1
+  strength: 强
+  evidence_ids:
+  - E03
+  domestic_0: —
+m_mapped: 1
+personal_statement: 申请补充专业领域为计算机科学与技术。
+review_reason: 申请补充专业领域为计算机科学与技术。
+credit_sum: 96
+credit_required: 96

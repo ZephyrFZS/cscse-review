@@ -34,18 +34,27 @@ confirmations:
     confirmed: false
     at: ""
     summary: ""
+    fingerprint: ""         # 用户确认时写入 compute_target_fingerprint()
   package_risk:             # 确认点 B
     confirmed: false
     at: ""
     summary: ""
+    fingerprint: ""         # 用户确认时写入 compute_package_fingerprint()
+risk_flags: []              # 可选；变更会改变 package 指纹
+short_program:              # 可选；正式生成时 official_short/early_completion 须有 note
+  kind: ""                  # official_short | early_completion | unknown
+  note: ""
+delivery_manifest: []       # 见下；生成前只查 phase=pre，生成后查 phase=post
 output_dirs:
   submit: "复核材料/01_提交材料"
   work: "复核材料/02_过程资料"
-# … applicant / request / foreign / domestic / mappings 等同 V1 …
+# … applicant / request / foreign / domestic / mappings / courses …
 evidence: []                # 见下
 facts: []
 missing: []
 ```
+
+> 校验 CLI / 测试夹具里的 `purpose` ∈ {data,draft,final} 是**闸门用途**，与业务「申请用途」文案（如考公）不同；业务用途写在陈述/`request` 叙述中，勿与闸门字段混用。
 
 ### evidence[]（轻量，按需填）
 
@@ -77,14 +86,40 @@ missing: []
 
 将 `delivery_status` 标为 **已完成** 时：至少应有认证书与成绩单相关 evidence（`type` 含 certificate/transcript 或等价），且**各自** `status=verified`，确认点 A/B 为 `confirmed: true`（脚本可检查）。
 
-`build_review_docx.py` 默认按 **正式闸门**（`purpose=final`）检查确认与证据，**不**因「未标已完成」而跳过检查；`delivery_status` 为草稿/待确认/缺省时只允许标注草稿输出。强/中对应在正式生成时应带 `evidence_ids`（或 `evidence_note`）。
+`build_review_docx.py` 默认按 **正式闸门**（`purpose=final`）检查确认与证据，**不**因「未标已完成」而跳过检查；`delivery_status` 为草稿/待确认/缺省时只允许标注草稿输出。强/中对应须同时具备**国外课描类**与**各有效国内列的培养方案类** verified 证据（成绩单只证明修读，不替代课描/方案）。
 
-可选指纹（目标/方案变更后旧确认失效）：
+### 确认指纹（V22-05）
+
+程序用当前案例**重算** SHA256 前 16 位，与绑定指纹比对；**不信任**仅同时改写的自报字符串。
+
+| 函数 | 绑定位置 | 变更即失效 |
+|------|----------|------------|
+| `compute_target_fingerprint` | `confirmations.target.fingerprint` | 层次/目录码/学科名/目标全称/学位类型/跨门类 |
+| `compute_package_fingerprint` | `confirmations.package_risk.fingerprint` | 对照校、映射强度与国内列、转学分口径、短学制、`risk_flags` |
 
 ```yaml
-target_fingerprint: "硕士|0812|计算机科学与技术（信息技术）"
 confirmations:
   target:
     confirmed: true
-    fingerprint: "硕士|0812|计算机科学与技术（信息技术）"
+    fingerprint: "8f5736066e547af1"   # = compute_target_fingerprint(case)
+  package_risk:
+    confirmed: true
+    fingerprint: "75d4d9f8626b7eaa"
 ```
+
+旧版明文 `target_fingerprint: "硕士|…"` **已废弃**，不得凭空补写为已确认。
+
+### delivery_manifest
+
+| 字段 | 说明 |
+|------|------|
+| `name` / `path` | 逻辑名或相对路径 |
+| `required` | 是否必需 |
+| `present` | 自报是否存在（生成后以真实文件为准交叉检查） |
+| `phase` | `pre`=生成前置（缺则阻断正式生成）；`post`=生成后整包验收（不得把本次待生成 Word 当成 pre） |
+
+### mappings 证据（V22-02/03）
+
+- `evidence_ids`：至少含 handbook（或等价课描）+ 覆盖有效国内列的 `domestic_plan`
+- 可选 `domestic_evidence_ids: {"0":[E10],"1":[E11]}` 精确到列
+- 仅强/中且国内列非「—」计入 M；空国内列的强/中在 final 失败且不计 M

@@ -284,8 +284,9 @@ class Builder:
                     cell = m["domestic"][j]
                 else:
                     cell = "—"
-                # 弱/无/待核实 → 终稿 —（仅强/中可保留国内对应）
-                if (m.get("strength") or "") in {"弱", "无", "待核实"}:
+                # 仅明确的强/中可保留国内对应；缺等级/非法/弱/无/待核实 → —
+                st = (m.get("strength") or "").strip()
+                if st not in {"强", "中"}:
                     cell = "—"
                 row.append(clean_cell(cell))
             rows.append(row)
@@ -392,7 +393,7 @@ def main() -> None:
     debug_bypass = (not args.strict) or args.skip_postcheck
     delivery = str(case.get("delivery_status") or "").strip()
 
-    # 正式闸门：默认/auto/final 都按 purpose=final 检查（不依赖「已自报已完成」才检查）
+    # 生成完整 Word 时始终跑 final 闸门（单项 task_type 不得绕过）
     pre_errs: list[str] = []
     if not debug_bypass:
         pre_errs = validate_case(
@@ -410,20 +411,22 @@ def main() -> None:
                 print("-", e, file=sys.stderr)
             sys.exit(1)
 
-    # 未标注终稿仅当：校验通过 + 非调试 +（已完成 或 显式 --mode final）
-    status_blocks_final = delivery in {"草稿", "待确认", "部分完成", ""}
-    if args.mode == "final":
-        status_blocks_final = False
+    # 未标注终稿：校验通过 + 非调试 + delivery=已完成
+    # --mode final 仍须通过 final 校验；若 delivery 非已完成则强制草稿标注（防状态绕过）
+    status_ok = delivery == "已完成"
     if args.mode == "draft":
-        status_blocks_final = True
-    is_draft = bool(pre_errs) or debug_bypass or status_blocks_final
-    if status_blocks_final and not pre_errs and not debug_bypass:
+        status_ok = False
+    is_draft = bool(pre_errs) or debug_bypass or not status_ok
+    if not status_ok and not pre_errs and not debug_bypass:
         pre_errs = [
-            f"delivery_status: {delivery or '（缺省）'} 不得输出未标注终稿；请确认后标「已完成」或使用 --mode final"
+            f"delivery_status: {delivery or '（缺省）'} 不得输出未标注终稿；完成确认与校验后标「已完成」"
         ]
 
     courses_path = Path(args.courses)
     courses = json.loads(courses_path.read_text(encoding="utf-8")) if courses_path.exists() else {}
+    # 兼容 fetch_unsw_handbook 部分失败包装 {ok, failed, year, level}
+    if isinstance(courses, dict) and "ok" in courses and isinstance(courses["ok"], dict):
+        courses = courses["ok"]
     if isinstance(courses, list):
         courses = {x["code"]: x for x in courses if "code" in x}
 
@@ -440,11 +443,17 @@ def main() -> None:
     if not args.skip_postcheck:
         post = validate_generated_text(extract_docx_text(tmp_path))
     if post and not is_draft:
-        q = _draft_path(requested)
-        if q.exists():
-            q.unlink()
-        tmp_path.replace(q)
-        print("FAIL: 生成后校验未通过；已隔离为草稿，未写入未标记终稿", file=sys.stderr)
+        # 隔离到过程资料目录（若有），并重写带草稿标记的正文
+        work = ((case.get("output_dirs") or {}).get("work") or "").strip()
+        if work:
+            q = Path(work) / ("不合格_" + requested.name)
+            q.parent.mkdir(parents=True, exist_ok=True)
+        else:
+            q = _draft_path(requested)
+        tmp_path.unlink(missing_ok=True)
+        bad = Builder(case, courses, draft=True, draft_reasons=post).build()
+        bad.save(str(q))
+        print("FAIL: 生成后校验未通过；已隔离为过程草稿，未写入未标记终稿", file=sys.stderr)
         for e in post:
             print("-", e, file=sys.stderr)
         print("wrote", q, "(隔离草稿)", file=sys.stderr)
@@ -455,12 +464,28 @@ def main() -> None:
     tmp_path.replace(out_path)
 
     print("wrote", out_path, f"(degree_level={level}{'；草稿' if is_draft else ''})")
+    if is_draft and pre_errs:
+        for e in pre_errs:
+            print("-", e, file=sys.stderr)
     if post and is_draft:
         for e in post:
             print("draft-postcheck:", e, file=sys.stderr)
     if is_draft or debug_bypass:
         print("NOTE: 本文件为草稿/调试输出，不得当作正式提交件", file=sys.stderr)
         sys.exit(1)
+
+    # V22-07：生成后检查 phase=post 的交付清单（不把本次输出本身当前置）
+    from case_validate import validate_delivery_files
+
+    base = out_path.parent
+    work = ((case.get("output_dirs") or {}).get("work") or "").strip()
+    post_files = validate_delivery_files(case, base_dir=base if not work else Path(work).parent)
+    if post_files:
+        print("FAIL: 交付文件验收未通过（材料包不完整）", file=sys.stderr)
+        for e in post_files:
+            print("-", e, file=sys.stderr)
+        sys.exit(1)
+
     print("OK: 生成前/后校验通过（仍须人工对照 templates 与证据）")
 
 

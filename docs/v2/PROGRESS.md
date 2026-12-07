@@ -2,7 +2,7 @@
 
 - 产品方案：仓库外 `cscse-review-v2-product-plan.md`（D001–D159）
 - 代码核心：https://github.com/ZephyrFZS/cscse-review
-- 当前发布：**v2.0.0**（tag / [Release](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.0.0)）
+- 当前发布：**v2.2.0**（见根目录 `VERSION` / [CHANGELOG.md](../../CHANGELOG.md)）；历史 Release 见 GitHub Releases
 - 本文件：阶段完成度与「已写进文档 vs 尚未实测」对照；**有阶段 changelog ≠ 上层评测已做完**
 
 ## 阶段 01–07（产品实施顺序）
@@ -19,15 +19,17 @@
 
 发布时确定性回归：`63 passed, 0 failed, 24 total`（见根目录 [CHANGELOG.md](../../CHANGELOG.md)）。
 
-## 发布后 / V2.1 修复
+## 发布后 / V2.1–V2.2 修复
 
 | 工作流 | 状态 | 入口 |
 |--------|------|------|
 | V2.1 差距修复 R01–R11 | 🟡 P0/P1 代码项已修；R09/R10 **未实测** | [remediation-v2.1.md](remediation-v2.1.md) |
+| V2.2 可靠性修复 V22-01～11 | 🟡 **01–09 代码+确定性测试已过**；10/11 **未实测** | [remediation-v2.2.md](remediation-v2.2.md) |
 | **L4 Agent 评测框架** | 🟡 框架已搭、对话**未执行** | [evals/l4-runbook.md](evals/l4-runbook.md) |
 | L4 实测填表 | ⬜ 未开始 | [evals/agent-results/STATUS.md](evals/agent-results/STATUS.md) |
 | 国内端（WorkBuddy 等）实测 | ⬜ 未开始 | [../references/client-adapters.md](../references/client-adapters.md) |
 | 短学制覆盖 | ☑ fixture 32（规则层） | [evals/coverage-matrix.md](evals/coverage-matrix.md) |
+| V2.2 确定性回归 | ✅ `81 passed, 0 failed, 40 total` | `scripts/tests/run_skill_tests.py` |
 
 ## 文档是否已随更新
 
