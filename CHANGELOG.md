@@ -6,7 +6,30 @@
 
 （无）
 
+## [2.3.0] — 2026-12-07
+
+V2.3 可靠性收尾与验收准备（对照 `cscse-review-v2.3-acceptance-plan.md`）。
+
+### 修复 / 加固
+
+- V23-01～04：证据归属与 verified 约束、整包 vs 单份 Word、确认指纹含用途并绑定目标、学分/N·M 边界
+- fixtures → 49（+41–49）；确定性回归 `90 passed`
+
+### 评测与兼容（诚实边界）
+
+- V23-05/06：E01–E06 案例包与三组对照操作清单；仅有 E05 C 组 smoke，**完整 A/B/C L4 未完成**
+- V23-07：兼容矩阵更新；WorkBuddy/Qoder 等国内端 **仍未实测**
+- 验收记录：`docs/v2/acceptance-v2.3.md`
+
+### 回归（本机实测）
+
+```text
+Summary: 90 passed, 0 failed, 49 total
+```
+
 ## [2.2.0] — 2026-12-07
+
+
 
 V2.2 可靠性修复（对照 `cscse-review-v2.2-remediation-plan.md`）。含代码与确定性回归；**未**执行 V22-10/V22-11 真实 Agent / 客户端实测。
 

@@ -474,17 +474,20 @@ def main() -> None:
         print("NOTE: 本文件为草稿/调试输出，不得当作正式提交件", file=sys.stderr)
         sys.exit(1)
 
-    # V22-07：生成后检查 phase=post 的交付清单（不把本次输出本身当前置）
+    # V23-02：Word 合格 ≠ 整包完成；缺 post 清单项时保留 Word，明确材料包未完成
     from case_validate import validate_delivery_files
 
     base = out_path.parent
     work = ((case.get("output_dirs") or {}).get("work") or "").strip()
     post_files = validate_delivery_files(case, base_dir=base if not work else Path(work).parent)
     if post_files:
-        print("FAIL: 交付文件验收未通过（材料包不完整）", file=sys.stderr)
+        print(
+            "PACKAGE_INCOMPLETE: Word 已生成且通过正文校验，但材料包未完成，不得标「已完成」/直接提交",
+            file=sys.stderr,
+        )
         for e in post_files:
             print("-", e, file=sys.stderr)
-        sys.exit(1)
+        sys.exit(2)
 
     print("OK: 生成前/后校验通过（仍须人工对照 templates 与证据）")
 

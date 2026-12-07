@@ -1,0 +1,25 @@
+case_id: 48_v23_nan_credits
+expect: fail
+expect_error: 非法学分
+degree_level: 硕士
+catalogue_source: x
+cert_within_12_months: true
+request:
+  discipline: 计算机科学与技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+- name: A
+  level: 硕士
+allowed_codes:
+- CS1
+courses:
+- code: CS1
+  credits: nan
+mappings:
+- code: CS1
+  strength: 中
+  domestic_0: x
+personal_statement: 申请补充。
+review_reason: 申请补充。

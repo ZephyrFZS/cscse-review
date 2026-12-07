@@ -1,0 +1,83 @@
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
+catalogue_checked: true
+cert_within_12_months: true
+credit_basis: mappings_only
+confirmations:
+  target:
+    confirmed: true
+    fingerprint: 219a7a51492b171f
+  package_risk:
+    confirmed: true
+    fingerprint: eaf608f728947f00
+request:
+  discipline: 计算机科学与技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+- name: 示例校A
+  level: 硕士
+- name: 示例校B
+  level: 硕士
+evidence:
+- id: E01
+  type: certificate
+  source: c.pdf
+  status: verified
+- id: E02
+  type: transcript
+  source: t.pdf
+  status: verified
+- id: E03
+  type: handbook
+  source: ''
+  status: verified
+  locator: CS1
+- id: E10
+  type: domestic_plan
+  source: planA
+  status: verified
+  locator: 课程
+  school: 示例校A
+- id: E11
+  type: domestic_plan
+  source: planB
+  status: verified
+  locator: 课程
+  school: 示例校B
+allowed_codes:
+- CS1
+mappings:
+- code: CS1
+  strength: 强
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  domestic_0: 机器学习
+  domestic_1: 人工智能
+personal_statement: 申请补充专业领域为计算机科学与技术（信息技术）。
+review_reason: 申请补充。
+delivery_manifest:
+- name: 理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post
+case_id: 43_v23_verified_no_source
+expect: fail
+expect_error: 缺少 source
+purpose: final

@@ -1,0 +1,27 @@
+case_id: 49_v23_m_outside_n
+expect: fail
+expect_error: 不在 courses
+degree_level: 硕士
+catalogue_source: x
+cert_within_12_months: true
+request:
+  discipline: 计算机科学与技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+- name: A
+  level: 硕士
+allowed_codes:
+- A
+- B
+courses:
+- code: A
+  credits: 6
+mappings:
+- code: B
+  strength: 强
+  domestic_0: 课
+personal_statement: 申请补充。
+review_reason: 申请补充。
+m_mapped: 1

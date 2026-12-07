@@ -94,8 +94,8 @@ missing: []
 
 | 函数 | 绑定位置 | 变更即失效 |
 |------|----------|------------|
-| `compute_target_fingerprint` | `confirmations.target.fingerprint` | 层次/目录码/学科名/目标全称/学位类型/跨门类 |
-| `compute_package_fingerprint` | `confirmations.package_risk.fingerprint` | 对照校、映射强度与国内列、转学分口径、短学制、`risk_flags` |
+| `compute_target_fingerprint` | `confirmations.target.fingerprint` | 层次/目录码/学科名/目标全称/学位类型/跨门类/**申请用途** |
+| `compute_package_fingerprint` | `confirmations.package_risk.fingerprint` | **当前目标指纹**、对照校及方案版本、映射、转学分/短学制、N·M/学分预填、`risk_flags` |
 
 ```yaml
 confirmations:
@@ -117,6 +117,8 @@ confirmations:
 | `required` | 是否必需 |
 | `present` | 自报是否存在（生成后以真实文件为准交叉检查） |
 | `phase` | `pre`=生成前置（缺则阻断正式生成）；`post`=生成后整包验收（不得把本次待生成 Word 当成 pre） |
+
+**Word 合格 ≠ 整包完成：** `delivery_status=已完成` 要求非空清单且 post 必需项 `present=true`；真实文件须为非空、非目录、可读。生成器在 Word 正文通过但整包缺件时保留 Word 并报 `PACKAGE_INCOMPLETE`（退出码 2）。
 
 ### mappings 证据（V22-02/03）
 

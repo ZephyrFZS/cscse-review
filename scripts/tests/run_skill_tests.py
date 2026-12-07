@@ -111,13 +111,38 @@ def run_artifact_assertions(case: dict) -> list[str]:
         case,
         allowed_codes=case.get("allowed_codes"),
         use_test_catalogue_whitelist=True,
+        purpose="final",
     )
     if pre:
         return [f"artifact_pre: {e}" for e in pre]
 
     with tempfile.TemporaryDirectory() as td:
-        case_path = Path(td) / "case.yaml"
-        out_path = Path(td) / "artifact.docx"
+        td_path = Path(td)
+        # 为整包验收创建最小真实文件，避免 PACKAGE_INCOMPLETE 掩盖正文断言
+        for item in case.get("delivery_manifest") or []:
+            if not isinstance(item, dict):
+                continue
+            if str(item.get("phase") or "post").strip() != "post":
+                continue
+            rel = item.get("path") or item.get("name")
+            if not rel:
+                continue
+            p = td_path / str(rel)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if str(p).endswith(".docx"):
+                # 占位：真正产物仍由 build 写入 out_path；清单项用最小可读 docx
+                from docx import Document
+
+                Document().save(str(p))
+                # 写入一点正文避免「无可读正文」
+                doc = Document()
+                doc.add_paragraph("artifact fixture stub")
+                doc.save(str(p))
+            else:
+                p.write_text("artifact fixture stub\n", encoding="utf-8")
+        case_path = td_path / "case.yaml"
+        out_path = td_path / "artifact.docx"
+        # 清单路径相对工作区根；build 以 out.parent 为 base
         case_path.write_text(yaml.safe_dump(case, allow_unicode=True), encoding="utf-8")
         cmd = [
             sys.executable,
@@ -133,7 +158,7 @@ def run_artifact_assertions(case: dict) -> list[str]:
         allowed = case.get("allowed_codes") or []
         if allowed:
             cmd.extend(["--allowed", ",".join(str(x) for x in allowed)])
-        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(td_path))
         if proc.returncode != 0 or not out_path.exists():
             detail = ((proc.stdout or "") + (proc.stderr or "")).strip()
             return [f"artifact_build: exit={proc.returncode} {detail[:300]}"]
@@ -234,9 +259,9 @@ def main() -> int:
             "v2_release_files",
             (root / "VERSION").is_file()
             and (root / "CHANGELOG.md").is_file()
-            and "2.2.0" in (root / "VERSION").read_text(encoding="utf-8")
-            and "2.2.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
-            and (root / "docs" / "v2" / "remediation-v2.2.md").is_file(),
+            and "2.3.0" in (root / "VERSION").read_text(encoding="utf-8")
+            and "2.3.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
+            and (root / "docs" / "v2" / "acceptance-v2.3.md").is_file(),
         ),
         (
             "v2_progress_board",

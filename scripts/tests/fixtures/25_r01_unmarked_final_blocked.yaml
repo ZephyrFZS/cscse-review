@@ -8,10 +8,10 @@ cert_within_12_months: true
 confirmations:
   target:
     confirmed: true
-    fingerprint: 8f5736066e547af1
+    fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
-    fingerprint: 57f076e6ed9dee86
+    fingerprint: ffe7f94947bb8b58
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -33,14 +33,18 @@ evidence:
   type: handbook
   source: hb
   status: verified
+  locator: 正文/课程设置（示意）
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
+  locator: 正文/课程设置（示意）
+  school: A
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
+  locator: 正文/课程设置（示意）
 allowed_codes:
 - CS1
 mappings:
@@ -65,3 +69,5 @@ review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
 credit_required: 96
 expect_error: delivery_status
+credit_basis: mappings_only
+catalogue_checked: true

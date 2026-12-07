@@ -10,11 +10,11 @@ confirmations:
   target:
     confirmed: true
     summary: 目标已确认
-    fingerprint: 8f5736066e547af1
+    fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: 8714cd576c213262
+    fingerprint: 823f2fffd47ca1ea
 applicant:
   name_zh: 测某某
   name_en: Test USER
@@ -58,14 +58,19 @@ evidence:
   type: handbook
   source: https://example.edu/CS5001
   status: verified
+  locator: 正文/课程设置（示意）
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例985A
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例985B
 allowed_codes:
 - CS5001
 - CS5002
@@ -88,6 +93,8 @@ mappings:
     - E10
     '1':
     - E11
+    evidence_ids:
+    - E10
 - code: CS5002
   title_zh: 分布式系统
   mode: 国外修读
@@ -102,6 +109,8 @@ mappings:
   domestic_evidence_ids:
     '0':
     - E10
+    evidence_ids:
+    - E10
 - code: CS5099
   title_zh: 弱相关选修（示意）
   mode: 国外修读
@@ -115,8 +124,8 @@ personal_statement: '本人拟参加相关资格考试，申请补充专业领�
 review_reason: '申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
 
   '
-credit_sum: 96
-credit_required: 96
+credit_sum: 18.0
+credit_required: 18.0
 attachments:
 - 1.国内高校A培养方案.pdf
 - 2.国内高校B培养方案.pdf
@@ -129,3 +138,22 @@ goal_comparison:
   - 示意
   - 示意
   - 示意
+courses:
+- code: CS5001
+  credits: 6
+- code: CS5002
+  credits: 6
+- code: CS5099
+  credits: 6
+catalogue_checked: true
+delivery_manifest:
+- name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述Word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post

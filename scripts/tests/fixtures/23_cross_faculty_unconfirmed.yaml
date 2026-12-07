@@ -8,10 +8,10 @@ cert_within_12_months: true
 confirmations:
   target:
     confirmed: true
-    fingerprint: 878f2c0c5ad2f7c1
+    fingerprint: eef6cf6292ff5b1e
   package_risk:
     confirmed: true
-    fingerprint: fd0921c93b85813e
+    fingerprint: 34cf85bc24aeeab0
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -44,3 +44,18 @@ review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
 credit_required: 96
 expect_error: cross_faculty
+courses:
+- code: CS1
+  credits: 6
+catalogue_checked: true
+delivery_manifest:
+- name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述Word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post

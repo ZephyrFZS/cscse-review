@@ -1,0 +1,11 @@
+case_id: 46_v23_delivery_is_dir
+expect: fail
+expect_error: 目录而非文件
+gate: delivery_files
+degree_level: 硕士
+delivery_manifest:
+- name: bad
+  path: /var/folders/xf/16pb_4dd619154jj206jwlj80000gn/T/tmpgfs69jth/adir
+  required: true
+  present: true
+  phase: post

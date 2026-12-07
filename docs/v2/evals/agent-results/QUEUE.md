@@ -15,7 +15,7 @@
 
 ## 扩展
 
-- [ ] P2 × C × Cursor 或 Codex
+- [ ] P2 × C × Cursor 或 Codex（全套；仅有 [E05 C smoke](runs/E05-C-cursor-20261207.md)，停在确认点 A，**不算**本项完成）
 - [ ] P3 × C × 有工作区客户端
 - [ ] P1 × C × WorkBuddy（若可装）→ 同时更新 client-adapters 矩阵一格
 

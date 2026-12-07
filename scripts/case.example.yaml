@@ -50,6 +50,7 @@ request:
   discipline_code: "0812"
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
+  purpose: 拟参加公务员及事业单位编制考试  # 进入确认点 A 指纹；勿与校验 purpose 混淆
   cross_faculty_confirmed: false
 transfer_credit_ratio: ""
 foreign:
@@ -102,6 +103,7 @@ evidence:
     year_or_version: "公开版"
     excerpt: "培养方案课程设置…（示意）"
     locator: "课程设置"
+    school: 清华大学
     status: verified
   - id: E05
     type: domestic_plan
@@ -109,6 +111,7 @@ evidence:
     year_or_version: "公开页"
     excerpt: "学术硕士课程…（示意）"
     locator: "课程设置"
+    school: 上海交通大学
     status: verified
 facts:
   - text: "国外项目为 Master of Information Technology"

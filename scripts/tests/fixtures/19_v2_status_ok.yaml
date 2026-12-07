@@ -9,11 +9,11 @@ confirmations:
   target:
     confirmed: true
     summary: 目标：计算机科学与技术（信息技术）
-    fingerprint: 8f5736066e547af1
+    fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: 75d4d9f8626b7eaa
+    fingerprint: 82883c44df56c1be
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -37,14 +37,19 @@ evidence:
   type: handbook
   source: hb
   status: verified
+  locator: 正文/课程设置（示意）
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校A
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校B
 allowed_codes:
 - CS1001
 - GEN1
@@ -60,6 +65,8 @@ mappings:
   domestic_evidence_ids:
     '0':
     - E10
+    evidence_ids:
+    - E10
 - code: GEN1
   title_zh: 待补课描
   mode: 国外修读
@@ -67,5 +74,22 @@ mappings:
   domestic_0: —
 personal_statement: 申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
 review_reason: 申请补充专业领域为计算机科学与技术。
-credit_sum: 96
-credit_required: 96
+credit_sum: 12.0
+credit_required: 12.0
+courses:
+- code: CS1001
+  credits: 6
+- code: GEN1
+  credits: 6
+catalogue_checked: true
+delivery_manifest:
+- name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述Word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post

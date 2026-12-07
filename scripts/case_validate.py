@@ -101,8 +101,19 @@ def mapping_effective_domestics(m: dict) -> list[tuple[str, str]]:
 
 
 def compute_target_fingerprint(case: dict) -> str:
+    """确认点 A：目标 + 诉求（用途）。不含校验用途 purpose∈{data,draft,final}。"""
     req = case.get("request") or {}
     level = normalize_level(case.get("degree_level", ""))
+    app_purpose = str(
+        req.get("purpose")
+        or req.get("application_purpose")
+        or case.get("application_purpose")
+        or ""
+    ).strip()
+    # 兼容历史：顶层 purpose 若不是闸门词则视为申请用途
+    top_p = str(case.get("purpose") or "").strip()
+    if not app_purpose and top_p and top_p.lower() not in {"data", "draft", "final"}:
+        app_purpose = top_p
     payload = {
         "level": level,
         "code": str(req.get("discipline_code") or "").strip(),
@@ -110,12 +121,14 @@ def compute_target_fingerprint(case: dict) -> str:
         "target": str(req.get("target_major") or "").strip(),
         "degree_type": str(req.get("degree_type") or "").strip(),
         "cross": bool(req.get("cross_faculty") or case.get("cross_faculty")),
+        "app_purpose": app_purpose,
     }
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def compute_package_fingerprint(case: dict) -> str:
+    """确认点 B：绑定当前目标指纹 + 高校/映射/学分口径/短学制/风险。"""
     domestic = []
     for d in case.get("domestic") or []:
         if not isinstance(d, dict):
@@ -126,6 +139,7 @@ def compute_package_fingerprint(case: dict) -> str:
                 "level": normalize_level(d.get("level", "")),
                 "plan_code": str(d.get("plan_code") or "").strip(),
                 "url": str(d.get("url") or "").strip(),
+                "version": str(d.get("version") or d.get("year_or_version") or "").strip(),
             }
         )
     maps = []
@@ -139,18 +153,62 @@ def compute_package_fingerprint(case: dict) -> str:
                 "cells": sorted(_domestic_cells(m)),
             }
         )
+    n, mcount = compute_nm(case)
     payload = {
+        "target_fp": compute_target_fingerprint(case),
         "domestic": domestic,
         "maps": maps,
         "transfer": str(case.get("transfer_credit_ratio") or case.get("transfer_credit_ratio_value") or ""),
         "short": case.get("short_program") or {},
+        "nm": [n, mcount],
+        "credit_sum": case.get("credit_sum"),
+        "credit_required": case.get("credit_required"),
     }
-    # 关键风险标记变更会使确认点 B 失效；缺省不写入以免无故扰动既有指纹
     risk_flags = case.get("risk_flags") or case.get("risks")
     if risk_flags:
         payload["risk_flags"] = risk_flags
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _evidence_has_source(ev: dict) -> bool:
+    return bool(str(ev.get("source") or "").strip())
+
+
+def _evidence_locatable(ev: dict) -> bool:
+    return bool(
+        str(ev.get("locator") or "").strip()
+        or str(ev.get("excerpt") or "").strip()
+        or str(ev.get("year_or_version") or "").strip()
+    )
+
+
+def _domestic_school_name(case: dict, key: str) -> str:
+    domestic = [d for d in (case.get("domestic") or []) if isinstance(d, dict)]
+    m = re.fullmatch(r"domestic_(\d+)", key) or re.fullmatch(r"domestic\[(\d+)\]", key)
+    if not m:
+        return ""
+    idx = int(m.group(1))
+    if 0 <= idx < len(domestic):
+        return str(domestic[idx].get("name") or "").strip()
+    return ""
+
+
+def _plan_covers_school(ev: dict, *, key: str, school: str, require_attribution: bool) -> bool:
+    """培养方案证据是否归属到指定国内列。多校有效列时禁止无归属泛化证据冒充。"""
+    covers = ev.get("covers") or []
+    if key in covers or key.replace("domestic_", "domestic[") in covers:
+        return True
+    idx = key.replace("domestic_", "")
+    if f"domestic_{idx}" in covers or f"domestic[{idx}]" in covers:
+        return True
+    ev_school = str(ev.get("school") or ev.get("university") or "").strip()
+    if school and ev_school:
+        return ev_school == school or school in ev_school or ev_school in school
+    if require_attribution:
+        return False
+    # 单列场景：允许未标注 school 的方案证据
+    return not ev_school or not school
 
 
 def validate_case(
@@ -299,31 +357,35 @@ def validate_case(
         ):
             errs.append("evidence: 缺少 status=verified 的成绩单类证据（transcript）")
 
-        # 关键 facts 若存在则须有证据；正式生成建议至少有目录相关 fact 或 catalogue_evidence_id
+        # verified 关键证据须有来源；课描/方案类还须可定位（locator/excerpt/版本）
+        for e in ev_list:
+            if (e.get("status") or "").strip() != "verified":
+                continue
+            eid = str(e.get("id") or "").strip()
+            et = (e.get("type") or "").strip()
+            if not _evidence_has_source(e):
+                errs.append(f"evidence: verified 证据缺少 source（id={eid}）")
+            if et in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES:
+                if not _evidence_locatable(e) and purpose == "final":
+                    errs.append(
+                        f"evidence: verified 课描/方案证据缺少 locator/excerpt/版本定位（id={eid}）"
+                    )
+
+        # 目录证据：已完成必须可追溯；final 有 ID 则校验状态与类型
         cat_eid = str(case.get("catalogue_evidence_id") or "").strip()
-        if cat_eid and cat_eid not in by_id:
-            errs.append(f"evidence_ref: catalogue_evidence_id 不存在 id={cat_eid}")
-        elif purpose == "final" and not cat_eid:
-            # 允许 facts 中带 catalogue
-            has_cat_fact = False
-            for fact in case.get("facts") or []:
-                if not isinstance(fact, dict):
-                    continue
-                text = str(fact.get("text") or "")
-                eids = [str(x).strip() for x in (fact.get("evidence_ids") or []) if str(x).strip()]
-                if not eids:
-                    errs.append("evidence_ref: fact 缺少 evidence_ids")
-                for eid in eids:
-                    if eid not in by_id:
-                        errs.append(f"evidence_ref: fact 引用不存在的 evidence id={eid}")
-                if "目录" in text or "discipline" in text.lower() or code and code in text:
-                    has_cat_fact = bool(eids)
-            if not has_cat_fact and case.get("facts"):
-                pass  # facts 存在但无目录 fact 时不额外强制
-            # 无 catalogue_evidence_id 且无任何 verified handbook/domestic 以外的目录核验标记
-            if not case.get("catalogue_checked"):
-                # soft structure: require catalogue_source already; Agent semantic check separate
-                pass
+        if cat_eid:
+            ev = by_id.get(cat_eid)
+            if not ev:
+                errs.append(f"evidence_ref: catalogue_evidence_id 不存在 id={cat_eid}")
+            else:
+                if (ev.get("status") or "").strip() != "verified":
+                    errs.append(f"evidence_ref: 目录证据未 verified id={cat_eid}")
+                if not _evidence_has_source(ev):
+                    errs.append(f"evidence_ref: 目录证据缺少 source id={cat_eid}")
+        elif delivery == "已完成" and not case.get("catalogue_checked"):
+            errs.append(
+                "evidence: 已完成须 catalogue_evidence_id 或 catalogue_checked=true（目录结论须可追溯）"
+            )
 
         for fact in case.get("facts") or []:
             if not isinstance(fact, dict):
@@ -337,6 +399,7 @@ def validate_case(
                 elif (by_id[eid].get("status") or "").strip() != "verified":
                     errs.append(f"evidence_ref: fact 引用的 evidence 未 verified id={eid}")
 
+        domestic_rows = [d for d in (case.get("domestic") or []) if isinstance(d, dict)]
         for m in case.get("mappings") or []:
             if not isinstance(m, dict):
                 continue
@@ -347,52 +410,76 @@ def validate_case(
                     errs.append(f"evidence_ref: mapping 引用不存在的 evidence id={eid}")
             if strength not in {"强", "中"}:
                 continue
-            # evidence_note  alone 不足（V22-02）
             if not eids:
                 errs.append(
                     f"evidence_ref: 强/中对应缺少 evidence_ids（课号={m.get('code')!r}；evidence_note 不足）"
                 )
                 continue
-            if not any((by_id.get(eid) or {}).get("status") == "verified" for eid in eids):
+            # 国外课描必须本身 verified（不能用成绩单 verified + 未核实课描混过）
+            foreign_ok = False
+            for eid in eids:
+                ev = by_id.get(eid) or {}
+                if (ev.get("status") or "").strip() != "verified":
+                    continue
+                if (ev.get("type") or "").strip() in FOREIGN_CONTENT_TYPES:
+                    foreign_ok = True
+                    break
+            if not foreign_ok:
                 errs.append(
-                    f"evidence_ref: 强/中对应的 evidence 均未 verified（课号={m.get('code')!r}）"
+                    f"evidence_ref: 强/中缺少已核实国外课描类证据（handbook/syllabus 等须 verified；"
+                    f"成绩单不足）课号={m.get('code')!r}"
                 )
-            types = {(by_id.get(eid) or {}).get("type") or "" for eid in eids}
-            types = {t.strip() for t in types}
-            if not (types & FOREIGN_CONTENT_TYPES):
-                errs.append(
-                    f"evidence_ref: 强/中缺少国外课描类证据（handbook/syllabus 等；成绩单不足）课号={m.get('code')!r}"
-                )
-            # 每所有效国内列需要培养方案类证据
+            # 每所有效国内列：多校时须分列归属，禁止 A 校方案覆盖 B 校
+            effective = mapping_effective_domestics(m)
+            require_attr = len(effective) > 1 or len(domestic_rows) > 1
             dom_map = m.get("domestic_evidence_ids") or {}
-            for key, cell in mapping_effective_domestics(m):
+            for key, cell in effective:
                 idx = key.replace("domestic_", "").replace("domestic[", "").replace("]", "")
-                specific = []
+                school = _domestic_school_name(case, key if key.startswith("domestic_") else f"domestic_{idx}")
+                specific: list[str] = []
                 if isinstance(dom_map, dict):
-                    specific = [
-                        str(x).strip()
-                        for x in (dom_map.get(idx) or dom_map.get(int(idx) if idx.isdigit() else idx) or [])
-                        if str(x).strip()
-                    ]
+                    raw_spec = dom_map.get(idx)
+                    if raw_spec is None and idx.isdigit():
+                        raw_spec = dom_map.get(int(idx))
+                    specific = [str(x).strip() for x in (raw_spec or []) if str(x).strip()]
+                if require_attr and not specific:
+                    errs.append(
+                        f"evidence_ref: 多校对照时 {key} 须 domestic_evidence_ids 分列归属"
+                        f"（课号={m.get('code')!r}）"
+                    )
+                    continue
                 covered = False
+                wrong_school = False
                 for eid in specific or eids:
                     ev = by_id.get(eid) or {}
                     if (ev.get("status") or "").strip() != "verified":
                         continue
                     t = (ev.get("type") or "").strip()
-                    covers = ev.get("covers") or []
-                    if t in DOMESTIC_PLAN_TYPES and (
-                        not specific
-                        or eid in specific
-                        or key in covers
-                        or f"domestic_{idx}" in covers
+                    if t not in DOMESTIC_PLAN_TYPES:
+                        continue
+                    if specific and eid not in specific:
+                        continue
+                    ev_school = str(ev.get("school") or ev.get("university") or "").strip()
+                    if specific and ev_school and school and not _plan_covers_school(
+                        ev, key=key, school=school, require_attribution=True
+                    ):
+                        wrong_school = True
+                        continue
+                    if _plan_covers_school(
+                        ev, key=key, school=school, require_attribution=bool(specific) or require_attr
                     ):
                         covered = True
                         break
                 if not covered:
-                    errs.append(
-                        f"evidence_ref: 强/中对应 {key} 缺少 verified 培养方案类证据（课号={m.get('code')!r}）"
-                    )
+                    if wrong_school:
+                        errs.append(
+                            f"evidence_ref: {key} 培养方案证据学校归属不匹配（课号={m.get('code')!r}）"
+                        )
+                    else:
+                        errs.append(
+                            f"evidence_ref: 强/中对应 {key} 缺少 verified 培养方案类证据"
+                            f"（课号={m.get('code')!r}）"
+                        )
 
     # 学分
     cs, cr = case.get("credit_sum"), case.get("credit_required")
@@ -418,6 +505,26 @@ def validate_case(
         errs.append(f"nm: n_courses={case['n_courses']} 与统计 N={n} 不一致")
     if case.get("m_mapped") is not None and int(case["m_mapped"]) != m:
         errs.append(f"nm: m_mapped={case['m_mapped']} 与统计 M={m}（有效强/中且国内非—、按课号去重）不一致")
+    # 有 courses 时，强/中映射课号必须属于原始清单
+    course_rows = case.get("courses")
+    if isinstance(course_rows, list) and course_rows:
+        n_codes = {
+            str(r.get("code") or "").strip()
+            for r in course_rows
+            if isinstance(r, dict) and str(r.get("code") or "").strip()
+        }
+        for mp in case.get("mappings") or []:
+            if not isinstance(mp, dict):
+                continue
+            if (mp.get("strength") or "").strip() not in {"强", "中"}:
+                continue
+            if not mapping_effective_domestics(mp):
+                continue
+            mc = str(mp.get("code") or "").strip()
+            if mc and mc not in n_codes:
+                errs.append(
+                    f"nm: 映射课号 {mc} 不在 courses[] 原始清单中，不得计入有效 M"
+                )
 
     # 短学制字段（确定性部分）
     sp = case.get("short_program")
@@ -457,9 +564,41 @@ def validate_case(
     elif case.get("require_allowed_codes"):
         errs.append("transcript_setup: 缺少 allowed_codes / --allowed（终稿须提供成绩单课号集合）")
 
-    # V22-07：生成前只检查「前置」类清单项
+    # 授课型正式案例：有映射时应有 courses[]（研究型/明确 mappings_only 除外）
+    courses = case.get("courses")
+    if (
+        purpose == "final"
+        and full_final
+        and level in {"本科", "硕士"}
+        and not (case.get("modules") or [])
+        and not case.get("research_track")
+        and str(case.get("credit_basis") or "").strip() != "mappings_only"
+        and (case.get("mappings") or [])
+        and not (isinstance(courses, list) and courses)
+    ):
+        errs.append(
+            "credits: 正式授课型案例缺少 courses[] 原始修读清单（研究型请标 research_track/modules；"
+            "仅映射统计请设 credit_basis=mappings_only）"
+        )
+
+    # 文书 N/M 与计算结果一致性（若正文写出 N/M）
+    n_stat, m_stat = compute_nm(case)
+    for label in ("personal_statement", "review_reason", "risk_summary"):
+        text = str(case.get(label) or "")
+        if not text:
+            continue
+        # 匹配「N 门…M 门」类表述中的数字对
+        for match in re.finditer(r"(\d+)\s*门[^。；\n]{0,24}?(\d+)\s*门", text):
+            tn, tm = int(match.group(1)), int(match.group(2))
+            if tn != n_stat or tm != m_stat:
+                errs.append(
+                    f"nm: {label} 中 N/M={tn}/{tm} 与统计 {n_stat}/{m_stat} 不一致"
+                )
+
+    # V23-02：生成前只查 pre；已完成须有整包清单（Word 合格 ≠ 整包完成）
+    manifest = case.get("delivery_manifest") or []
     if need_gate and full_final:
-        for item in case.get("delivery_manifest") or []:
+        for item in manifest:
             if not isinstance(item, dict):
                 continue
             phase = str(item.get("phase") or "post").strip()
@@ -467,15 +606,37 @@ def validate_case(
                 errs.append(
                     f"delivery: 缺少生成前置材料 {item.get('name') or item.get('path') or item}"
                 )
+        if delivery == "已完成":
+            if not manifest:
+                errs.append(
+                    "delivery: 已完成须非空 delivery_manifest（整包验收；单份 Word 合格不足）"
+                )
+            else:
+                posts = [
+                    i
+                    for i in manifest
+                    if isinstance(i, dict)
+                    and i.get("required")
+                    and str(i.get("phase") or "post").strip() == "post"
+                ]
+                if not posts:
+                    errs.append("delivery: 已完成清单缺少 phase=post 的必需交付项")
+                for item in posts:
+                    if not item.get("present"):
+                        errs.append(
+                            f"delivery: 整包未完成（post 项 present=false）："
+                            f"{item.get('name') or item.get('path')}"
+                        )
 
     return errs
 
 
 def compute_credit_stats(case: dict) -> dict:
+    import math
+
     rows = case.get("courses")
     if not isinstance(rows, list) or not rows:
         return {}
-    # 重修：同一 code 或 repeat_of 组只计一次（顺序无关）
     groups: dict[str, list[dict]] = {}
     for r in rows:
         if not isinstance(r, dict) or r.get("skip_credit"):
@@ -483,7 +644,6 @@ def compute_credit_stats(case: dict) -> dict:
         code = str(r.get("code") or "").strip()
         rep = str(r.get("repeat_of") or "").strip()
         gid = rep or code or f"row_{id(r)}"
-        # 若 A repeat_of B 且 B 也出现，归到 B
         if rep:
             gid = rep
         groups.setdefault(gid, []).append(r)
@@ -492,21 +652,39 @@ def compute_credit_stats(case: dict) -> dict:
     transfer = 0.0
     counted = 0
     for gid, items in groups.items():
-        # 取第一条可解析学分；非法则报错
-        val = None
-        is_transfer = False
+        parsed: list[tuple[float, bool, object]] = []
         for r in items:
             raw = r.get("credits", r.get("uoc"))
             if raw is None or raw == "":
                 continue
+            if isinstance(raw, str) and raw.strip().lower() in {
+                "nan",
+                "inf",
+                "+inf",
+                "-inf",
+                "infinity",
+                "+infinity",
+                "-infinity",
+                ".nan",
+                ".inf",
+            }:
+                return {"error": f"非法学分数值 {raw!r}（须为有限非负数；code={r.get('code')!r}）"}
             try:
                 val = float(raw)
             except (TypeError, ValueError):
                 return {"error": f"无法解析学分数值 {raw!r}（code={r.get('code')!r}）"}
-            is_transfer = bool(r.get("transfer") or r.get("is_transfer"))
-            break
-        if val is None:
+            if not math.isfinite(val) or val < 0:
+                return {"error": f"非法学分数值 {raw!r}（须为有限非负数；code={r.get('code')!r}）"}
+            parsed.append((val, bool(r.get("transfer") or r.get("is_transfer")), raw))
+        if not parsed:
             return {"error": f"课程组 {gid!r} 缺少可解析学分"}
+        vals = {p[0] for p in parsed}
+        if len(vals) > 1:
+            return {
+                "error": f"课程组 {gid!r} 学分冲突 {sorted(vals)}（须核实重修/抵免口径，勿默取首条）"
+            }
+        val = parsed[0][0]
+        is_transfer = any(p[1] for p in parsed)
         total += val
         counted += 1
         if is_transfer:
@@ -518,12 +696,13 @@ def compute_credit_stats(case: dict) -> dict:
 
 
 def compute_nm(case: dict) -> tuple[int, int]:
-    """N=原始课程清单优先；M=有效强/中（国内至少一列非—）按课号去重。"""
+    """N=原始课程清单优先；M=有效强/中且课号属于 N（有 courses 时），按课号去重。"""
     courses = case.get("courses")
     codes_n: set[str] = set()
     anon_n = 0
-    if isinstance(courses, list) and courses:
-        for i, r in enumerate(courses):
+    has_courses = isinstance(courses, list) and bool(courses)
+    if has_courses:
+        for r in courses:
             if not isinstance(r, dict):
                 continue
             code = str(r.get("code") or "").strip()
@@ -533,8 +712,7 @@ def compute_nm(case: dict) -> tuple[int, int]:
                 anon_n += 1
         n = len(codes_n) + anon_n
     else:
-        maps = case.get("mappings") or []
-        for i, m in enumerate(maps):
+        for m in case.get("mappings") or []:
             if not isinstance(m, dict):
                 continue
             code = str(m.get("code") or "").strip()
@@ -546,7 +724,7 @@ def compute_nm(case: dict) -> tuple[int, int]:
 
     codes_m: set[str] = set()
     anon_m = 0
-    for i, m in enumerate(case.get("mappings") or []):
+    for m in case.get("mappings") or []:
         if not isinstance(m, dict):
             continue
         strength = (m.get("strength") or "").strip()
@@ -555,6 +733,9 @@ def compute_nm(case: dict) -> tuple[int, int]:
         if not mapping_effective_domestics(m):
             continue
         code = str(m.get("code") or "").strip()
+        if has_courses and code and code not in codes_n:
+            # 映射课号不在原始清单：不计 M（validate_case 另报错）
+            continue
         if code:
             codes_m.add(code)
         else:
@@ -612,7 +793,7 @@ def extract_docx_text(path) -> str:
 
 
 def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
-    """V22-07 post-generation: check required paths exist when phase=post."""
+    """Post-generation / package check: required post paths must be real non-empty files."""
     from pathlib import Path
 
     errs: list[str] = []
@@ -636,9 +817,25 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
             errs.append(f"delivery: present=true 但文件不存在 {p}")
         if item.get("required") and not exists:
             errs.append(f"delivery: 必需文件不存在 {p}")
+            continue
+        if exists and p.is_dir():
+            errs.append(f"delivery: 路径是目录而非文件 {p}")
+            continue
+        if exists and p.is_file() and p.stat().st_size == 0:
+            errs.append(f"delivery: 文件为空 {p}")
+            continue
         if exists and str(p).endswith(".docx"):
             try:
-                extract_docx_text(p)
+                text = extract_docx_text(p)
+                if not (text or "").strip():
+                    errs.append(f"delivery: Word 无可读正文 {p}")
             except Exception as e:  # noqa: BLE001
                 errs.append(f"delivery: 文件不可读 {p}: {e}")
+        if exists and str(p).endswith(".txt"):
+            try:
+                raw = p.read_text(encoding="utf-8")
+                if not raw.strip():
+                    errs.append(f"delivery: TXT 为空 {p}")
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"delivery: TXT 不可读 {p}: {e}")
     return errs

@@ -1,4 +1,3 @@
-# V22-05：高校/映射变更后仍保留旧 package_risk 指纹 → 失败
 case_id: 38_v22_stale_package_confirm
 expect: fail
 expect_error: 指纹
@@ -10,13 +9,13 @@ cert_within_12_months: true
 confirmations:
   target:
     confirmed: true
-    fingerprint: 8f5736066e547af1
+    fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
     fingerprint: '0000000000000000'
 request:
   discipline: 计算机科学与技术
-  discipline_code: '0812'
+  discipline_code: 0812
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
 domestic:
@@ -37,24 +36,50 @@ evidence:
   type: handbook
   source: hb
   status: verified
+  locator: 正文/课程设置（示意）
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校A
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校B
 allowed_codes:
 - CS1001
 mappings:
 - code: CS1001
   strength: 强
-  evidence_ids: [E02, E03, E10, E11]
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
   domestic_evidence_ids:
-    '0': [E10]
-    '1': [E11]
+    '0':
+    - E10
+    '1':
+    - E11
+    evidence_ids:
+    - E10
   domestic_0: 机器学习
   domestic_1: 人工智能
 personal_statement: 申请补充专业领域为计算机科学与技术（信息技术）。
 review_reason: 申请补充专业领域为计算机科学与技术（信息技术）。
+catalogue_checked: true
+delivery_manifest:
+- name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述Word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post
+credit_basis: mappings_only

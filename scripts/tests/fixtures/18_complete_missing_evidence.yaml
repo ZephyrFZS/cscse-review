@@ -32,3 +32,18 @@ review_reason: 申请补充专业领域。
 credit_sum: 96
 credit_required: 96
 expect_error: confirmations
+courses:
+- code: CS1001
+  credits: 6
+catalogue_checked: true
+delivery_manifest:
+- name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述Word
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  present: true
+  phase: post
