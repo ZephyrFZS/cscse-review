@@ -1,0 +1,43 @@
+# R02：强对应引用不存在的 evidence id
+case_id: 27_r02_bad_evidence_id
+expect: fail
+expect_error: "不存在的 evidence"
+purpose: final
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+  package_risk:
+    confirmed: true
+request:
+  discipline: 计算机科学与技术
+  discipline_code: "0812"
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+  - name: A
+    level: 硕士
+evidence:
+  - id: E01
+    type: certificate
+    source: x.pdf
+    status: verified
+  - id: E02
+    type: transcript
+    source: y.pdf
+    status: verified
+allowed_codes: [CS1]
+mappings:
+  - code: CS1
+    title_zh: 课
+    mode: 国外修读
+    strength: 强
+    evidence_ids: [E99]
+    domestic_0: 对应
+personal_statement: 申请补充专业领域为计算机科学与技术。
+review_reason: 申请补充专业领域为计算机科学与技术。
+credit_sum: 96
+credit_required: 96

@@ -74,8 +74,12 @@ def run_build_gate(case: dict, expect_blocked: bool) -> list[str]:
             str(out_path),
             "--strict",
             "--test-catalogue",
-            "--skip-postcheck",
+            "--mode",
+            "auto",
         ]
+        # build_block 用例允许 skip-postcheck 仅测生成前闸门时由 fixture 声明
+        if case.get("skip_postcheck_in_gate"):
+            cmd.append("--skip-postcheck")
         allowed = case.get("allowed_codes") or []
         if allowed:
             cmd.extend(["--allowed", ",".join(str(x) for x in allowed)])
@@ -83,8 +87,11 @@ def run_build_gate(case: dict, expect_blocked: bool) -> list[str]:
         wrote_final = out_path.exists()
         wrote_draft = (out_path.parent / ("草稿_" + out_path.name)).exists()
         if expect_blocked:
-            if proc.returncode == 0 or wrote_final:
-                return ["build_gate: 期望阻断终稿，但脚本成功写出终稿"]
+            if proc.returncode == 0 and wrote_final and not wrote_draft:
+                return ["build_gate: 期望阻断未标注终稿，但写出了正式文件"]
+            if wrote_final and not str(out_path.name).startswith("草稿"):
+                # 存在目标路径正式件 → 失败
+                return ["build_gate: 正式路径存在未标注终稿"]
             return []
         if proc.returncode != 0 or not wrote_final:
             detail = ((proc.stdout or "") + (proc.stderr or "")).strip()
@@ -115,6 +122,8 @@ def run_artifact_assertions(case: dict) -> list[str]:
             str(out_path),
             "--strict",
             "--test-catalogue",
+            "--mode",
+            "final",
         ]
         allowed = case.get("allowed_codes") or []
         if allowed:
@@ -168,7 +177,7 @@ def main() -> int:
     validate_src = (ROOT / "case_validate.py").read_text(encoding="utf-8")
     build_src = (ROOT / "build_review_docx.py").read_text(encoding="utf-8")
     static_checks = [
-        ("ask_user_on_miss", "匹配不到就向用户要" in corpus or "立刻停" in corpus),
+        ("ask_user_on_miss", "L1" in corpus and "L4" in corpus and ("缺失" in corpus or "大纲" in corpus)),
         ("degree_lock", "degree_level" in corpus and "本科/学士" in corpus),
         ("no_hallucination_catalogue", "禁止" in corpus and "目录" in corpus),
         ("codex_claude", "Codex" in skill and "Claude" in skill),
@@ -220,7 +229,7 @@ def main() -> int:
             "v2_release_files",
             (root / "VERSION").is_file()
             and (root / "CHANGELOG.md").is_file()
-            and "2.0.0" in (root / "VERSION").read_text(encoding="utf-8"),
+            and "2.1.0" in (root / "VERSION").read_text(encoding="utf-8"),
         ),
         (
             "v2_progress_board",
@@ -280,25 +289,34 @@ def main() -> int:
             else:
                 detail = ("caught: " + "; ".join(gate_errs)) if success else "EXPECTED_FAIL but artifact passed"
         else:
+            purpose = str(case.get("purpose") or "data").strip() or "data"
             errs = validate_case(
                 case,
                 allowed_codes=case.get("allowed_codes"),
                 use_test_catalogue_whitelist=True,
+                purpose=purpose,
             )
             if expect == "pass":
                 cli_errs = run_check_cli_smoke(case)
                 if cli_errs:
                     errs = errs + [f"cli_smoke: {e}" for e in cli_errs]
             ok = len(errs) == 0
+            expect_err = str(case.get("expect_error") or "").strip()
             if expect == "pass":
                 success = ok
                 detail = "OK" if ok else "; ".join(errs)
             else:
-                success = not ok
-                if success:
-                    detail = "caught: " + ("; ".join(errs) if errs else "blocked")
-                else:
+                # R08：负向用例须命中预期错误类别，避免「其它错误误通过」
+                joined = "; ".join(errs)
+                if not errs:
+                    success = False
                     detail = "EXPECTED_FAIL but passed gates"
+                elif expect_err and expect_err not in joined:
+                    success = False
+                    detail = f"EXPECTED_ERROR {expect_err!r} not in: {joined}"
+                else:
+                    success = True
+                    detail = "caught: " + joined
         if success:
             passed += 1
             status = "PASS"

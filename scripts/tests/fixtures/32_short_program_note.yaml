@@ -1,0 +1,26 @@
+# 短学制：正向——已标注官方短学制说明字段（回归覆盖矩阵）
+case_id: 32_short_program_note
+expect: pass
+degree_level: 硕士
+catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
+cert_within_12_months: true
+short_program:
+  kind: official_short  # official_short | early_completion | unknown
+  note: "项目官方公布为 1 年授课型（虚构）"
+request:
+  discipline: 计算机科学与技术
+  discipline_code: "0812"
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+  - name: A
+    level: 硕士
+allowed_codes: [CS1]
+mappings:
+  - code: CS1
+    strength: 强
+    domestic_0: 算法
+personal_statement: 申请补充专业领域为计算机科学与技术，并将专业名称调整为计算机科学与技术（信息技术）。项目为官方一年制。
+review_reason: 申请补充专业领域为计算机科学与技术。
+credit_sum: 48
+credit_required: 48

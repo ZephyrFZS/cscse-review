@@ -11,12 +11,12 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](CHANGELOG.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 </div>
 
-当前发布：**v2.0.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
+当前发布：**v2.1.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。V2.1 含可靠性修复；**真实 Agent / 国内客户端实测仍未完成**。
 
 实施总进度（阶段是否做完、L4 是否已跑）：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。
 
@@ -89,6 +89,10 @@ git clone https://github.com/ZephyrFZS/cscse-review.git ~/.codex/skills/cscse-re
 # Claude Code
 git clone https://github.com/ZephyrFZS/cscse-review.git ~/.claude/skills/cscse-review
 ```
+
+### 安全工作区（勿把个人材料放进 Skill 目录）
+
+请把认证书、成绩单、`case.yaml`、生成的 Word 放在**仓库外**的工作目录，例如桌面上的 `复核材料/`。Skill 目录只放本开源代码。`.gitignore` 已忽略常见私有文件名；自定义路径仍须你自己避免 `git add`。**不要用真实证件做公开测试。**
 
 ## 更新
 

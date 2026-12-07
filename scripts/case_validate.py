@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 """Shared case validation for production and tests (D131–D133).
 
-Stages (D132):
-  data   — raw case fields (level, catalogue source, credits, mappings, window…)
-  pre    — same as data + transcript codes + confirmation/evidence when 已完成
-  post   — generated docx text (placeholders / banned / grade leak)
+purpose:
+  data  — 过程数据检查（默认；不强制确认点）
+  final — 完整流程正式生成闸门（确认 A/B、关键证据、课号集合等）
+  draft — 允许缺确认；仍拦禁用词/弱映射硬凑等硬伤
 
-Catalogue whitelist below is **test-only (J3)**. Production must verify codes
-against the latest MoE catalogue; pass use_test_catalogue_whitelist=False.
+Catalogue whitelist is **test-only (J3)**. Never treat it as MoE full catalogue.
 """
 from __future__ import annotations
 
 import re
 from typing import Iterable
 
-# 测试用白名单（J3）：仅测用，非教育部完整目录
 KNOWN_GRAD_CODES = {
     "0812": "计算机科学与技术",
     "0835": "软件工程",
@@ -44,13 +42,14 @@ BANNED_RE = re.compile(
 GRADE_LEAK_RE = re.compile(
     r"(强对应|中对应|弱对应|高度一致|完全等同|保证通过|QS\s*前|证书将显示代码)"
 )
-# 注意：不要用裸 xxxx——会误伤脱敏证号如 12xxxxxxxxxx
 PLACEHOLDER_RE = re.compile(
     r"(TODO|TBD|FIXME|【待填】|【占位】|\{\{[^{}]+\}\}|占位符|＜待填＞|<待填>)",
     re.I,
 )
 
 DASH = {"—", "-", "－", ""}
+CERT_TYPES = {"certificate", "cert", "认证书"}
+TRANSCRIPT_TYPES = {"transcript", "成绩单"}
 
 
 def normalize_level(s: str) -> str:
@@ -64,18 +63,41 @@ def normalize_level(s: str) -> str:
     return s
 
 
+def _evidence_index(case: dict) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for e in case.get("evidence") or []:
+        if not isinstance(e, dict):
+            continue
+        eid = str(e.get("id") or "").strip()
+        if not eid:
+            continue
+        out[eid] = e
+    return out
+
+
+def _domestic_cells(m: dict) -> list[tuple[str, str]]:
+    cells = []
+    for k, v in m.items():
+        if re.fullmatch(r"domestic_\d+", str(k)):
+            cells.append((str(k), str(v if v is not None else "").strip()))
+    if "domestic" in m and isinstance(m["domestic"], list):
+        for i, v in enumerate(m["domestic"]):
+            cells.append((f"domestic[{i}]", str(v if v is not None else "").strip()))
+    return cells
+
+
 def validate_case(
     case: dict,
     *,
     allowed_codes: Iterable[str] | None = None,
     use_test_catalogue_whitelist: bool = False,
+    purpose: str = "data",
 ) -> list[str]:
-    """Return human-readable error list; empty means pass.
+    """Return human-readable error list; empty means pass for this purpose."""
+    purpose = (purpose or "data").strip().lower()
+    if purpose not in {"data", "final", "draft"}:
+        purpose = "data"
 
-    allowed_codes: transcript/offer codes. If None, try case['allowed_codes'].
-    If still empty, transcript-code checks are skipped (caller should supply them
-    for final generation).
-    """
     errs: list[str] = []
     level = normalize_level(case.get("degree_level", ""))
     if level not in {"本科", "硕士", "博士"}:
@@ -124,46 +146,124 @@ def validate_case(
 
     for m in case.get("mappings") or []:
         strength = (m.get("strength") or "").strip()
-        cell = str(m.get("domestic_0") or "").strip()
-        if strength in {"弱", "无", "待核实"} and cell and cell not in DASH:
-            errs.append(f"weak_mapping: strength={strength} 但 domestic_0={cell!r}（应写—）")
+        for key, cell in _domestic_cells(m):
+            if strength in {"弱", "无", "待核实"} and cell and cell not in DASH:
+                errs.append(
+                    f"weak_mapping: strength={strength} 但 {key}={cell!r}（应写—）"
+                )
         cat = (m.get("category") or "").strip()
-        if level == "本科" and cat == "通识" and strength in {"强", "中"} and cell not in DASH:
-            errs.append(f"ge_forced: 通识课不应强行专业核心对应 → {cell!r}")
+        cell0 = str(m.get("domestic_0") or "").strip()
+        if level == "本科" and cat == "通识" and strength in {"强", "中"} and cell0 not in DASH:
+            errs.append(f"ge_forced: 通识课不应强行专业核心对应 → {cell0!r}")
 
     delivery = str(case.get("delivery_status") or "").strip()
     cross = bool(req.get("cross_faculty") or case.get("cross_faculty"))
     if cross and not req.get("cross_faculty_confirmed"):
-        if delivery == "已完成" or case.get("enforce_cross_faculty_confirm"):
+        if purpose == "final" or delivery == "已完成" or case.get("enforce_cross_faculty_confirm"):
             errs.append("cross_faculty: 跨门类未获用户确认，不得交付终稿/已完成")
 
-    if delivery == "已完成":
-        conf = case.get("confirmations") or {}
-        for key in ("target", "package_risk"):
-            node = conf.get(key) or {}
-            if not node.get("confirmed"):
-                errs.append(
-                    f"confirmations: delivery_status=已完成 但 confirmations.{key}.confirmed 不为 true"
-                )
-        ev = case.get("evidence") or []
-        types = {(e.get("type") or "").strip() for e in ev if isinstance(e, dict)}
-        verified = [
-            e
-            for e in ev
-            if isinstance(e, dict) and (e.get("status") or "").strip() == "verified"
-        ]
-        if not verified:
-            errs.append("evidence: delivery_status=已完成 但无 status=verified 的 evidence")
-        if case.get("require_critical_evidence", True):
-            if not (types & {"certificate", "cert", "认证书"}):
-                errs.append("evidence: 已完成状态缺少认证书类 evidence（type=certificate）")
-            if not (types & {"transcript", "成绩单"}):
-                errs.append("evidence: 已完成状态缺少成绩单类 evidence（type=transcript）")
+    # 确认失效指纹（R06 轻量）：目标变更后旧确认不可用
+    conf = case.get("confirmations") or {}
+    target_fp = str((conf.get("target") or {}).get("fingerprint") or "").strip()
+    req_fp = str(case.get("target_fingerprint") or "").strip()
+    if not req_fp:
+        req_fp = "|".join(
+            [
+                level,
+                str(req.get("discipline_code") or ""),
+                str(req.get("target_major") or req.get("discipline") or ""),
+            ]
+        )
+    if (conf.get("target") or {}).get("confirmed") and target_fp and target_fp != req_fp:
+        errs.append("confirmations: target 确认指纹与当前目标不一致（目标已变更，须重做确认点 A）")
+    pkg = conf.get("package_risk") or {}
+    pkg_fp = str(pkg.get("fingerprint") or "").strip()
+    map_fp = str(case.get("package_fingerprint") or "").strip()
+    if pkg.get("confirmed") and pkg_fp and map_fp and pkg_fp != map_fp:
+        errs.append("confirmations: package_risk 确认指纹与当前材料方案不一致（须重做确认点 B）")
 
+    need_gate = purpose == "final" or delivery == "已完成"
+    task = str(case.get("task_type") or "full").strip().lower()
+    is_partial_task = task in {"partial", "单项", "single", "draft_only"}
+    if need_gate:
+        if not is_partial_task:
+            for key in ("target", "package_risk"):
+                node = conf.get(key) or {}
+                if not node.get("confirmed"):
+                    errs.append(
+                        f"confirmations: 正式生成/已完成要求 confirmations.{key}.confirmed=true"
+                    )
+
+        ev_list = [e for e in (case.get("evidence") or []) if isinstance(e, dict)]
+        by_id = _evidence_index(case)
+        ids = [str(e.get("id") or "").strip() for e in ev_list]
+        if any(not i for i in ids):
+            errs.append("evidence: 存在缺少 id 的 evidence 条目")
+        dup = {i for i in ids if i and ids.count(i) > 1}
+        if dup:
+            errs.append(f"evidence: 重复 id {sorted(dup)}")
+
+        def _has_verified(types: set[str]) -> bool:
+            for e in ev_list:
+                t = (e.get("type") or "").strip()
+                st = (e.get("status") or "").strip()
+                if t in types and st == "verified":
+                    return True
+            return False
+
+        if case.get("require_critical_evidence", True) and not is_partial_task:
+            if not _has_verified(CERT_TYPES):
+                errs.append("evidence: 缺少 status=verified 的认证书类证据（certificate）")
+            if not _has_verified(TRANSCRIPT_TYPES):
+                if not _has_verified({"research_proof", "论文", "研究证明"}):
+                    errs.append("evidence: 缺少 status=verified 的成绩单类证据（transcript）")
+
+        for fact in case.get("facts") or []:
+            if not isinstance(fact, dict):
+                continue
+            for eid in fact.get("evidence_ids") or []:
+                eid = str(eid).strip()
+                if eid not in by_id:
+                    errs.append(f"evidence_ref: fact 引用不存在的 evidence id={eid}")
+
+        for m in case.get("mappings") or []:
+            strength = (m.get("strength") or "").strip()
+            eids = [str(x).strip() for x in (m.get("evidence_ids") or []) if str(x).strip()]
+            for eid in eids:
+                if eid not in by_id:
+                    errs.append(f"evidence_ref: mapping 引用不存在的 evidence id={eid}")
+            if strength in {"强", "中"} and purpose == "final" and not is_partial_task:
+                if not eids and not (m.get("evidence_note") or "").strip():
+                    errs.append(
+                        f"evidence_ref: 强/中对应缺少 evidence_ids 或 evidence_note（课号={m.get('code')!r}）"
+                    )
+                elif eids and not any(
+                    (by_id.get(eid) or {}).get("status") == "verified" for eid in eids
+                ):
+                    errs.append(
+                        f"evidence_ref: 强/中对应的 evidence 均未 verified（课号={m.get('code')!r}）"
+                    )
+    # 学分：预填一致性 + 可选从 courses[] 重算（R04）
     cs, cr = case.get("credit_sum"), case.get("credit_required")
     if cs is not None and cr is not None and cs != cr:
         if level == "硕士" or case.get("enforce_credits", True):
             errs.append(f"credits: credit_sum={cs} != credit_required={cr}")
+    stats = compute_credit_stats(case)
+    if stats.get("sum") is not None and cs is not None and int(cs) != int(stats["sum"]):
+        errs.append(
+            f"credits: credit_sum={cs} 与 courses 明细合计={stats['sum']} 不一致（勿重复计打包/重修）"
+        )
+    if case.get("transfer_credit_ratio_value") is not None and stats.get("transfer_ratio") is not None:
+        reported = float(case["transfer_credit_ratio_value"])
+        if abs(reported - float(stats["transfer_ratio"])) > 0.02:
+            errs.append(
+                f"credits: transfer_credit_ratio_value={reported} 与计算值={stats['transfer_ratio']:.4f} 不一致"
+            )
+    n, m = compute_nm(case)
+    if case.get("n_courses") is not None and int(case["n_courses"]) != n:
+        errs.append(f"nm: n_courses={case['n_courses']} 与统计 N={n} 不一致")
+    if case.get("m_mapped") is not None and int(case["m_mapped"]) != m:
+        errs.append(f"nm: m_mapped={case['m_mapped']} 与统计 M={m}（仅强+中、按课号去重）不一致")
 
     if level == "博士":
         modules = case.get("modules") or []
@@ -179,12 +279,89 @@ def validate_case(
             errs.append(f"banned_words: {label} 含 templates 禁用表述")
 
     codes = set(allowed_codes) if allowed_codes is not None else set(case.get("allowed_codes") or [])
+    has_course_codes = any((m.get("code") or "").strip() for m in (case.get("mappings") or []))
     if codes:
         errs.extend(validate_transcript_codes(case, codes))
+    elif purpose == "final" and has_course_codes:
+        # 正式生成且有课号映射时必须提供来源课号集合（可为空清单仅当显式 no_course_codes）
+        if not case.get("no_course_codes"):
+            errs.append(
+                "transcript_setup: 正式生成缺少 allowed_codes/--allowed（课号须来自成绩单/录取原文）"
+            )
     elif case.get("require_allowed_codes"):
         errs.append("transcript_setup: 缺少 allowed_codes / --allowed（终稿须提供成绩单课号集合）")
 
+    # R07 轻量：完整流程可声明交付清单；required 且未 present 则不可标完成
+    if need_gate and not is_partial_task:
+        for item in case.get("delivery_manifest") or []:
+            if not isinstance(item, dict):
+                continue
+            if item.get("required") and not item.get("present"):
+                errs.append(
+                    f"delivery: 缺少必需交付物 {item.get('name') or item.get('path') or item}"
+                )
+
     return errs
+
+
+def compute_credit_stats(case: dict) -> dict:
+    """From structured courses[]: sum, transfer_sum, transfer_ratio.
+
+    courses item: {code, credits|uoc, transfer?: bool, repeat_of?: code}
+    Skips rows marked skip_credit / duplicate of repeat_of already counted.
+    """
+    rows = case.get("courses")
+    if not isinstance(rows, list) or not rows:
+        return {}
+    seen_repeat: set[str] = set()
+    total = 0.0
+    transfer = 0.0
+    counted = 0
+    for r in rows:
+        if not isinstance(r, dict) or r.get("skip_credit"):
+            continue
+        code = str(r.get("code") or "").strip()
+        rep = str(r.get("repeat_of") or "").strip()
+        if rep:
+            if rep in seen_repeat or code in seen_repeat:
+                continue
+            seen_repeat.add(rep)
+            seen_repeat.add(code)
+        try:
+            c = float(r.get("credits", r.get("uoc")))
+        except (TypeError, ValueError):
+            continue
+        total += c
+        counted += 1
+        if r.get("transfer") or r.get("is_transfer"):
+            transfer += c
+    if counted == 0:
+        return {}
+    ratio = (transfer / total) if total else None
+    return {"sum": int(total) if total == int(total) else total, "transfer_sum": transfer, "transfer_ratio": ratio}
+
+
+def compute_nm(case: dict) -> tuple[int, int]:
+    """N=unique course codes in mappings; M=unique codes with strength 强/中（待核实不计）."""
+    maps = case.get("mappings") or []
+    codes_n: set[str] = set()
+    codes_m: set[str] = set()
+    anon_n = anon_m = 0
+    for i, m in enumerate(maps):
+        if not isinstance(m, dict):
+            continue
+        code = str(m.get("code") or "").strip()
+        key = code or f"__anon_{i}"
+        if code:
+            codes_n.add(code)
+        else:
+            anon_n += 1
+        if (m.get("strength") or "").strip() in {"强", "中"}:
+            if code:
+                codes_m.add(code)
+            else:
+                anon_m += 1
+    return len(codes_n) + anon_n, len(codes_m) + anon_m
 
 
 def validate_transcript_codes(case: dict, allowed: Iterable[str]) -> list[str]:
@@ -209,7 +386,6 @@ def validate_transcript_codes(case: dict, allowed: Iterable[str]) -> list[str]:
 
 
 def validate_generated_text(text: str) -> list[str]:
-    """Post-generation checks on plain text extracted from docx (or draft body)."""
     errs: list[str] = []
     if not (text or "").strip():
         errs.append("postcheck: 生成文本为空")
@@ -217,17 +393,14 @@ def validate_generated_text(text: str) -> list[str]:
     if GRADE_LEAK_RE.search(text) or BANNED_RE.search(text):
         errs.append("postcheck: 生成文本含禁用/分级泄漏表述")
     if PLACEHOLDER_RE.search(text):
-        errs.append("postcheck: 生成文本含占位符（TODO/待填/xxxx 等）")
-    # 终稿不应残留内部五级标签字样（作为独立词）
-    if re.search(r"[（(]?(强|中|弱|待核实)[）)]", text):
-        # 允许「不强凑」等；仅拦括号包裹或表头式
-        if re.search(r"[（(](强|中|弱|待核实)[）)]", text):
-            errs.append("postcheck: 终稿疑似含内部对应等级标注")
+        errs.append("postcheck: 生成文本含占位符（TODO/待填 等）")
+    if re.search(r"[（(](强|中|弱|待核实)[）)]", text):
+        errs.append("postcheck: 终稿疑似含内部对应等级标注")
     return errs
 
 
 def extract_docx_text(path) -> str:
-    from docx import Document  # lazy: only when post-checking
+    from docx import Document
 
     doc = Document(str(path))
     parts: list[str] = []

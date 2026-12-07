@@ -3,10 +3,33 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.env
+
+# 生成物与办公文档（默认不进 Skill 仓）
 *.docx
 !scripts/tests/**/*.docx
+*.pdf
+*.xlsx
+*.xls
+*.pptx
+
+# 用户工作区 / 私有案例（R03）
+复核材料/
+个人材料/
+workspace/
+work/
+uploads/
+02_过程资料/
+01_提交材料/
+
+# 常见私有案例文件名（保留 *.example.* 与 fixtures）
+case.yaml
+courses.json
+transcript_codes.txt
 .case.local.yaml
 case.local.yaml
-复核材料/
-*.pdf
-.env
+**/case.local.yaml
+
+# 本地调试输出
+*.__tmp__.docx
+草稿_*.docx

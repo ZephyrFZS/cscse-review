@@ -1,0 +1,26 @@
+# R02：弱映射硬凑在 domestic_1（非仅 domestic_0）
+case_id: 28_r02_weak_domestic1
+expect: fail
+expect_error: "domestic_1"
+degree_level: 硕士
+catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
+cert_within_12_months: true
+request:
+  discipline: 计算机科学与技术
+  discipline_code: "0812"
+  degree_type: 学硕
+domestic:
+  - name: A
+    level: 硕士
+  - name: B
+    level: 硕士
+allowed_codes: [CS1]
+mappings:
+  - code: CS1
+    title_zh: 课
+    mode: 国外修读
+    strength: 弱
+    domestic_0: "—"
+    domestic_1: 硬凑课名
+personal_statement: 申请补充专业领域为计算机科学与技术。
+review_reason: 申请补充专业领域为计算机科学与技术。

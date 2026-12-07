@@ -19,14 +19,15 @@
 
 发布时确定性回归：`63 passed, 0 failed, 24 total`（见根目录 [CHANGELOG.md](../../CHANGELOG.md)）。
 
-## 发布后进行中
+## 发布后 / V2.1 修复
 
 | 工作流 | 状态 | 入口 |
 |--------|------|------|
+| V2.1 差距修复 R01–R11 | 🟡 P0/P1 代码项已修；R09/R10 **未实测** | [remediation-v2.1.md](remediation-v2.1.md) |
 | **L4 Agent 评测框架** | 🟡 框架已搭、对话**未执行** | [evals/l4-runbook.md](evals/l4-runbook.md) |
 | L4 实测填表 | ⬜ 未开始 | [evals/agent-results/STATUS.md](evals/agent-results/STATUS.md) |
 | 国内端（WorkBuddy 等）实测 | ⬜ 未开始 | [../references/client-adapters.md](../references/client-adapters.md) |
-| 短学制等覆盖缺口 | ⬜ 见覆盖矩阵 ☐ | [evals/coverage-matrix.md](evals/coverage-matrix.md) |
+| 短学制覆盖 | ☑ fixture 32（规则层） | [evals/coverage-matrix.md](evals/coverage-matrix.md) |
 
 ## 文档是否已随更新
 

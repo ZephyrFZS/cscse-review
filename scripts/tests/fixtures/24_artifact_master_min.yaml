@@ -3,9 +3,17 @@ case_id: 24_artifact_master_min
 expect: pass
 gate: artifact
 degree_level: 硕士
+delivery_status: 已完成
 catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
 catalogue_year: "2022"
 cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    summary: "目标已确认"
+  package_risk:
+    confirmed: true
+    summary: "风险摘要已确认"
 applicant:
   name_zh: 测某某
   name_en: Test USER
@@ -36,12 +44,26 @@ domestic:
     plan_title: 计算机科学与技术硕士培养方案
     url: https://example.edu/plan-b
     version: "2024"
+evidence:
+  - id: E01
+    type: certificate
+    source: "02_过程资料/cert.pdf"
+    status: verified
+  - id: E02
+    type: transcript
+    source: "02_过程资料/transcript.pdf"
+    status: verified
+  - id: E03
+    type: handbook
+    source: "https://example.edu/CS5001"
+    status: verified
 allowed_codes: [CS5001, CS5002, CS5099]
 mappings:
   - code: CS5001
     title_zh: 机器学习
     mode: 国外修读
     strength: 强
+    evidence_ids: [E02, E03]
     desc: 监督学习与模型评估（示意）
     domestic_0: 机器学习（课号）
     domestic_1: 统计学习（课号）
@@ -49,6 +71,7 @@ mappings:
     title_zh: 分布式系统
     mode: 国外修读
     strength: 中
+    evidence_ids: [E02]
     desc: 一致性与复制（示意）
     domestic_0: 分布式系统（课号）
     domestic_1: "—"

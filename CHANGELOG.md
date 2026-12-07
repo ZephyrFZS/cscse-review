@@ -4,10 +4,29 @@
 
 ## [Unreleased]
 
-### 文档 / 评测架
+（无）
 
-- 新增 `docs/v2/PROGRESS.md` 总进度板（阶段 01–07 与发布后工作流）
-- L4 框架：`evals/l4-runbook.md`、`scorecard.md`、`QUEUE.md`、`new_l4_result.py`（仍无实测对话结果）
+## [2.1.0] — 2026-12-07
+
+V2.1 差距修复（对照 `cscse-review-v2.1-remediation-plan.md`）。**未**完成 R09/R10 真实评测，故不宣称产品效果已完整验收。
+
+### 修复
+
+- R01–R03：正式生成闸门、证据关联、隐私忽略规则
+- R04–R06：学分/N·M 重算、MUST/SHOULD 消歧、确认指纹失效
+- R07 部分：`delivery_manifest`；R11：UNSW `--level` / `--timeout`
+- R08：负向 `expect_error` + fixtures 25–32
+- 验收记录：`docs/v2/remediation-v2.1.md`
+
+### 回归
+
+```text
+Summary: 73 passed, 0 failed, 32 total
+```
+
+### 文档 / 评测架（含 2.0.0 后）
+
+- `docs/v2/PROGRESS.md`；L4 跑法框架仍在，对话评测**未执行**
 
 ## [2.0.0] — 2026-12-07
 

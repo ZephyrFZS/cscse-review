@@ -207,7 +207,7 @@
 - **不是**选国内对照校的标准  
 - 表内无校、链接失效或搜不到该课 → 用 [course-sources.md](../course-sources.md) 方法轻试；仍失败则**向用户要**大纲（E4：用户提供的 PDF/截图只允许**摘录原文**，禁止改写润色学习成果）
 
-操作顺序：成绩单校名 → 先查 qs300 预存链接（有则打开）→ 按课号取描述 → 记得标注 **handbook/catalogue 年份**（E2）→ 匹配失败立刻停。
+操作顺序：成绩单校名 → 先查 qs300 预存链接（有则打开）→ 按课号取描述 → 记得标注 **handbook/catalogue 年份**（E2）→ 匹配失败按 [exceptions.md](exceptions.md) L1–L4（非核心课失败记 missing 继续；关键课描缺失集中要大纲，不编造）。
 
 优先：校级 handbook / catalogue → 学院 handbook → 项目页 → **向用户要**大纲。禁止臆造课描。
 

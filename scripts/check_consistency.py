@@ -65,10 +65,12 @@ def main() -> None:
         work = dict(case)
         if args.require_allowed:
             work["require_allowed_codes"] = True
+        purpose = "final" if (work.get("delivery_status") == "已完成" or args.require_allowed) else "data"
         errors = validate_case(
             work,
             allowed_codes=allowed if allowed else None,
             use_test_catalogue_whitelist=args.test_catalogue,
+            purpose=purpose,
         )
     else:
         if not allowed:

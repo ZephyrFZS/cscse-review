@@ -75,4 +75,16 @@ missing: []
 | 已完成 | 确认点 A/B 完成，MUST 校验通过，关键 evidence 为 verified |
 | 部分完成 | 客户端/资料受限，已说明降级 |
 
-将 `delivery_status` 标为 **已完成** 时：至少应有认证书与成绩单相关 evidence（`type` 含 certificate/transcript 或等价），且确认点 A/B 为 `confirmed: true`（脚本可检查）。
+将 `delivery_status` 标为 **已完成** 时：至少应有认证书与成绩单相关 evidence（`type` 含 certificate/transcript 或等价），且**各自** `status=verified`，确认点 A/B 为 `confirmed: true`（脚本可检查）。
+
+`build_review_docx.py` 默认按 **正式闸门**（`purpose=final`）检查确认与证据，**不**因「未标已完成」而跳过检查；`delivery_status` 为草稿/待确认/缺省时只允许标注草稿输出。强/中对应在正式生成时应带 `evidence_ids`（或 `evidence_note`）。
+
+可选指纹（目标/方案变更后旧确认失效）：
+
+```yaml
+target_fingerprint: "硕士|0812|计算机科学与技术（信息技术）"
+confirmations:
+  target:
+    confirmed: true
+    fingerprint: "硕士|0812|计算机科学与技术（信息技术）"
+```

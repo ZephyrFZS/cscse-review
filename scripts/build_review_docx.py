@@ -332,6 +332,12 @@ class Builder:
         return self.doc
 
 
+def _draft_path(path: Path) -> Path:
+    if path.name.startswith("草稿"):
+        return path
+    return path.with_name("草稿_" + path.name)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("case_yaml")
@@ -343,12 +349,12 @@ def main() -> None:
         "--strict",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="生成前严格校验（默认开启；--no-strict 跳过，仅调试）",
+        help="生成前校验（默认开）。--no-strict 仅调试：强制草稿标注，不得当终稿",
     )
     ap.add_argument(
         "--allow-draft",
         action="store_true",
-        help="校验失败时仍写出带草稿标注的文件，并 exit 1",
+        help="正式闸门失败时仍写出带草稿标注的文件，并 exit 1",
     )
     ap.add_argument(
         "--test-catalogue",
@@ -358,7 +364,13 @@ def main() -> None:
     ap.add_argument(
         "--skip-postcheck",
         action="store_true",
-        help="跳过生成后文本抽检",
+        help="仅调试：跳过生成后抽检；输出强制为草稿名",
+    )
+    ap.add_argument(
+        "--mode",
+        choices=["final", "draft", "auto"],
+        default="auto",
+        help="final=完整流程正式生成；draft=过程稿；auto=按校验结果",
     )
     args = ap.parse_args()
     case = yaml.safe_load(Path(args.case_yaml).read_text(encoding="utf-8"))
@@ -377,50 +389,77 @@ def main() -> None:
     if not allowed and case.get("allowed_codes"):
         allowed = {str(x).strip() for x in case["allowed_codes"] if str(x).strip()}
 
+    debug_bypass = (not args.strict) or args.skip_postcheck
+    delivery = str(case.get("delivery_status") or "").strip()
+
+    # 正式闸门：默认/auto/final 都按 purpose=final 检查（不依赖「已自报已完成」才检查）
     pre_errs: list[str] = []
-    if args.strict:
-        work = dict(case)
-        # 终稿路径：若调用方提供了课号集合或 case 已有，则强制核对
-        if allowed:
-            work["require_allowed_codes"] = False
+    if not debug_bypass:
         pre_errs = validate_case(
-            work,
+            case,
             allowed_codes=allowed if allowed else None,
             use_test_catalogue_whitelist=args.test_catalogue,
+            purpose="final" if args.mode in {"final", "auto"} else "draft",
         )
-        if pre_errs and not args.allow_draft:
-            print("FAIL: 生成前校验未通过，已阻止终稿输出（可用 --allow-draft 仅出草稿）", file=sys.stderr)
+        if pre_errs and not args.allow_draft and args.mode != "draft":
+            print(
+                "FAIL: 正式生成闸门未通过，已阻止未标注终稿（可用 --allow-draft 或 --mode draft）",
+                file=sys.stderr,
+            )
             for e in pre_errs:
                 print("-", e, file=sys.stderr)
             sys.exit(1)
+
+    # 未标注终稿仅当：校验通过 + 非调试 +（已完成 或 显式 --mode final）
+    status_blocks_final = delivery in {"草稿", "待确认", "部分完成", ""}
+    if args.mode == "final":
+        status_blocks_final = False
+    if args.mode == "draft":
+        status_blocks_final = True
+    is_draft = bool(pre_errs) or debug_bypass or status_blocks_final
+    if status_blocks_final and not pre_errs and not debug_bypass:
+        pre_errs = [
+            f"delivery_status: {delivery or '（缺省）'} 不得输出未标注终稿；请确认后标「已完成」或使用 --mode final"
+        ]
 
     courses_path = Path(args.courses)
     courses = json.loads(courses_path.read_text(encoding="utf-8")) if courses_path.exists() else {}
     if isinstance(courses, list):
         courses = {x["code"]: x for x in courses if "code" in x}
 
-    is_draft = bool(pre_errs)
-    out_path = Path(args.output)
-    if is_draft and not out_path.name.startswith("草稿"):
-        out_path = out_path.with_name("草稿_" + out_path.name)
+    requested = Path(args.output)
+    # 草稿不覆盖正式路径：写到 草稿_* ，保留已有有效终稿
+    out_path = _draft_path(requested) if is_draft else requested
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     doc = Builder(case, courses, draft=is_draft, draft_reasons=pre_errs).build()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(out_path))
-    print("wrote", out_path, f"(degree_level={level}{'；草稿' if is_draft else ''})")
+    tmp_path = out_path.with_name(out_path.stem + ".__tmp__.docx")
+    doc.save(str(tmp_path))
 
+    post: list[str] = []
     if not args.skip_postcheck:
-        post = validate_generated_text(extract_docx_text(out_path))
-        if post and not is_draft:
-            print("FAIL: 生成后校验未通过，请勿将本文件当终稿提交", file=sys.stderr)
-            for e in post:
-                print("-", e, file=sys.stderr)
-            sys.exit(1)
-        if post and is_draft:
-            for e in post:
-                print("draft-postcheck:", e, file=sys.stderr)
+        post = validate_generated_text(extract_docx_text(tmp_path))
+    if post and not is_draft:
+        q = _draft_path(requested)
+        if q.exists():
+            q.unlink()
+        tmp_path.replace(q)
+        print("FAIL: 生成后校验未通过；已隔离为草稿，未写入未标记终稿", file=sys.stderr)
+        for e in post:
+            print("-", e, file=sys.stderr)
+        print("wrote", q, "(隔离草稿)", file=sys.stderr)
+        sys.exit(1)
 
-    if is_draft:
+    if out_path.exists():
+        out_path.unlink()
+    tmp_path.replace(out_path)
+
+    print("wrote", out_path, f"(degree_level={level}{'；草稿' if is_draft else ''})")
+    if post and is_draft:
+        for e in post:
+            print("draft-postcheck:", e, file=sys.stderr)
+    if is_draft or debug_bypass:
+        print("NOTE: 本文件为草稿/调试输出，不得当作正式提交件", file=sys.stderr)
         sys.exit(1)
     print("OK: 生成前/后校验通过（仍须人工对照 templates 与证据）")
 
