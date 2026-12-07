@@ -4,19 +4,20 @@
 Requires: pip install python-docx pyyaml
 
 Usage:
-  python build_review_docx.py case.yaml -o 个人陈述申请及相关证明材料.docx
+  python build_review_docx.py case.yaml -o 复核材料/01_提交材料/个人陈述申请及相关证明材料.docx
+  python build_review_docx.py case.yaml -o out.docx --allowed CODE1,CODE2   # 生成前严格闸门
+  python build_review_docx.py case.yaml -o draft.docx --allow-draft         # 校验失败仍出草稿
 
 Notes:
   - case.yaml MUST include degree_level: 本科/学士 | 硕士 | 博士
+  - Default: --strict 生成前跑 case_validate；失败不写终稿（可用 --allow-draft 写草稿标注）
   - Prose must already follow templates.md (banned words, N/M口径, 申请句).
-  - This script layouts structure; always proofread against templates before submit.
-  - Do NOT put 强/中/弱 labels into domestic mapping cells.
+  - Do NOT put 强/中/弱/待核实 labels into domestic mapping cells.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -29,18 +30,12 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-GRADE_LEAK = re.compile(r"(强对应|中对应|弱对应|高度一致|完全等同|保证通过|QS\s*前|证书将显示代码)")
-
-
-def normalize_level(s: str) -> str:
-    s = (s or "").strip()
-    if s.startswith("本科") or s == "学士":
-        return "本科"
-    if s.startswith("硕士"):
-        return "硕士"
-    if s.startswith("博士"):
-        return "博士"
-    return s
+from case_validate import (
+    extract_docx_text,
+    normalize_level,
+    validate_case,
+    validate_generated_text,
+)
 
 
 def clean_cell(v) -> str:
@@ -70,9 +65,11 @@ def shade(cell, color="D9E2F3"):
 
 
 class Builder:
-    def __init__(self, case: dict, courses: dict):
+    def __init__(self, case: dict, courses: dict, *, draft: bool = False, draft_reasons: list[str] | None = None):
         self.case = case
         self.courses = courses
+        self.draft = draft
+        self.draft_reasons = draft_reasons or []
         self.doc = Document()
         st = self.doc.styles["Normal"]
         st.font.name = "Times New Roman"
@@ -131,6 +128,16 @@ class Builder:
         mappings = c.get("mappings") or []
         modules = c.get("modules") or []
         level = normalize_level(c.get("degree_level", ""))
+
+        if self.draft:
+            self.H("【草稿 · 校验未通过 · 不得作为正式提交件】", 0)
+            self.P(
+                "以下材料因生成前校验未通过而仅作草稿。请修复后重新生成终稿。原因："
+                + ("；".join(self.draft_reasons[:12]) if self.draft_reasons else "见命令行输出"),
+                indent=False,
+                size=10,
+                bold=True,
+            )
 
         self.H("国外学历学位认证复核申请", 0)
         self.H("个人陈述申请及相关证明材料", 0)
@@ -326,28 +333,96 @@ class Builder:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("case_yaml")
     ap.add_argument("-o", "--output", default="个人陈述申请及相关证明材料.docx")
     ap.add_argument("--courses", default="courses.json")
+    ap.add_argument("--allowed", default="", help="成绩单/录取课号，逗号分隔")
+    ap.add_argument("--allowed-file", default="")
+    ap.add_argument(
+        "--strict",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="生成前严格校验（默认开启；--no-strict 跳过，仅调试）",
+    )
+    ap.add_argument(
+        "--allow-draft",
+        action="store_true",
+        help="校验失败时仍写出带草稿标注的文件，并 exit 1",
+    )
+    ap.add_argument(
+        "--test-catalogue",
+        action="store_true",
+        help="启用测试目录白名单（仅测用）",
+    )
+    ap.add_argument(
+        "--skip-postcheck",
+        action="store_true",
+        help="跳过生成后文本抽检",
+    )
     args = ap.parse_args()
     case = yaml.safe_load(Path(args.case_yaml).read_text(encoding="utf-8"))
     level = normalize_level(case.get("degree_level", ""))
     if not level:
         print("ERROR: case.yaml 缺少 degree_level（本科/学士|硕士|博士）", file=sys.stderr)
         sys.exit(2)
-    for label in ("personal_statement", "review_reason"):
-        text = case.get(label) or ""
-        if GRADE_LEAK.search(text):
-            print(f"ERROR: {label} 含禁用表述，请按 templates.md 修改后再生成", file=sys.stderr)
+
+    allowed = {x.strip() for x in args.allowed.split(",") if x.strip()}
+    if args.allowed_file:
+        allowed |= {
+            ln.strip()
+            for ln in Path(args.allowed_file).read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.strip().startswith("#")
+        }
+    if not allowed and case.get("allowed_codes"):
+        allowed = {str(x).strip() for x in case["allowed_codes"] if str(x).strip()}
+
+    pre_errs: list[str] = []
+    if args.strict:
+        work = dict(case)
+        # 终稿路径：若调用方提供了课号集合或 case 已有，则强制核对
+        if allowed:
+            work["require_allowed_codes"] = False
+        pre_errs = validate_case(
+            work,
+            allowed_codes=allowed if allowed else None,
+            use_test_catalogue_whitelist=args.test_catalogue,
+        )
+        if pre_errs and not args.allow_draft:
+            print("FAIL: 生成前校验未通过，已阻止终稿输出（可用 --allow-draft 仅出草稿）", file=sys.stderr)
+            for e in pre_errs:
+                print("-", e, file=sys.stderr)
             sys.exit(1)
+
     courses_path = Path(args.courses)
     courses = json.loads(courses_path.read_text(encoding="utf-8")) if courses_path.exists() else {}
     if isinstance(courses, list):
         courses = {x["code"]: x for x in courses if "code" in x}
-    doc = Builder(case, courses).build()
-    doc.save(args.output)
-    print("wrote", args.output, f"(degree_level={level})")
+
+    is_draft = bool(pre_errs)
+    out_path = Path(args.output)
+    if is_draft and not out_path.name.startswith("草稿"):
+        out_path = out_path.with_name("草稿_" + out_path.name)
+
+    doc = Builder(case, courses, draft=is_draft, draft_reasons=pre_errs).build()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(out_path))
+    print("wrote", out_path, f"(degree_level={level}{'；草稿' if is_draft else ''})")
+
+    if not args.skip_postcheck:
+        post = validate_generated_text(extract_docx_text(out_path))
+        if post and not is_draft:
+            print("FAIL: 生成后校验未通过，请勿将本文件当终稿提交", file=sys.stderr)
+            for e in post:
+                print("-", e, file=sys.stderr)
+            sys.exit(1)
+        if post and is_draft:
+            for e in post:
+                print("draft-postcheck:", e, file=sys.stderr)
+
+    if is_draft:
+        sys.exit(1)
+    print("OK: 生成前/后校验通过（仍须人工对照 templates 与证据）")
 
 
 if __name__ == "__main__":

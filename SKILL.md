@@ -72,7 +72,7 @@ metadata:
 2. 渐进收集：优先认证书 + 成绩单；转学分、短学制、博士研究材料按需触发；**已获取的信息不得重复询问**。  
 3. 目标：明确则目录核查；**目标模糊**则读 [references/fuzzy-target.md](references/fuzzy-target.md) → **确认点 A**。  
 4. 正式检索与对应：读 [references/workflow.md](references/workflow.md) 第 3–6 步；国外入口优先 [qs300-course-sources.md](qs300-course-sources.md) **预存**链接（**不是**认证论据，勿写 QS 名次）；匹配不到就向用户要大纲或立刻停（见 exceptions）。  
-5. 核对 + **确认点 B** → 生成（[templates.md](templates.md)）→ 复查上传提醒。  
+5. 核对（`scripts/check_consistency.py --strict`）+ **确认点 B** → 生成（`build_review_docx.py` 默认生成前/后闸门；[templates.md](templates.md)）→ 复查上传提醒。  
 
 卡住时：关键事实不足 → L3/L4；不要用程序规则冒充语义真实性。
 
@@ -89,7 +89,7 @@ metadata:
 | 课描检索方法 | [course-sources.md](course-sources.md) |
 | QS 高校 handbook 预存链接 | [qs300-course-sources.md](qs300-course-sources.md) |
 | 虚构样例 | [examples.md](examples.md) |
-| 脚本与测试 | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
+| 脚本与测试（含统一校验 `case_validate`） | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
 
 官方依据入口与目录核查方法见 `reference.md`；分层次写法见 `templates.md`。
 

@@ -2,6 +2,7 @@
 """EXAMPLE ONLY: Fetch UNSW handbook JSON from __NEXT_DATA__.
 
 For other universities, see ../course-sources.md — do not assume this pattern.
+预存入口失效时：换学年重试一次 → 仍失败则按 qs300/course-sources「匹配失败路径」向用户要大纲。
 
 Usage:
   python fetch_unsw_handbook.py course COURSECODE 2026
@@ -21,27 +22,69 @@ import sys
 from pathlib import Path
 
 
+class HandbookFetchError(RuntimeError):
+    """Structured fetch failure for Agent / caller messaging."""
+
+    def __init__(self, code: str, url: str, reason: str, hint: str = ""):
+        self.code = code
+        self.url = url
+        self.reason = reason
+        self.hint = hint
+        msg = f"{code}: {reason} ({url})"
+        if hint:
+            msg += f" | 建议: {hint}"
+        super().__init__(msg)
+
+
+HINT_COMMON = (
+    "核对课号与学年；可换相邻学年重试；仍失败则向用户索取官方 syllabus/handbook PDF，"
+    "勿编造课描（见 qs300-course-sources.md 匹配失败路径）"
+)
+
+
 def fetch_html(url: str) -> str:
     r = subprocess.run(
-        ["curl", "-sL", "-A", "Mozilla/5.0", url],
+        ["curl", "-sL", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", url],
         capture_output=True,
         text=True,
         check=False,
     )
-    if r.returncode != 0 or not r.stdout:
-        raise RuntimeError(f"curl failed for {url}: {r.stderr}")
-    return r.stdout
+    if r.returncode != 0:
+        raise RuntimeError(f"curl failed for {url}: {r.stderr or r.returncode}")
+    body = r.stdout or ""
+    if "\n" in body:
+        html, _, code = body.rpartition("\n")
+        code = code.strip()
+    else:
+        html, code = body, ""
+    if code and code not in {"200", "301", "302"}:
+        raise RuntimeError(f"HTTP {code} for {url}")
+    if not html.strip():
+        raise RuntimeError(f"empty body for {url}")
+    return html
 
 
 def page_content(url: str) -> dict:
+    try:
+        html = fetch_html(url)
+    except RuntimeError as e:
+        raise HandbookFetchError("", url, str(e), HINT_COMMON) from e
     m = re.search(
         r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',
-        fetch_html(url),
+        html,
         re.S,
     )
     if not m:
-        raise RuntimeError(f"No __NEXT_DATA__ in {url}")
-    return json.loads(m.group(1))["props"]["pageProps"]["pageContent"]
+        raise HandbookFetchError(
+            "",
+            url,
+            "页面无 __NEXT_DATA__（可能改版、课号不存在或需登录）",
+            HINT_COMMON,
+        )
+    try:
+        return json.loads(m.group(1))["props"]["pageProps"]["pageContent"]
+    except (KeyError, TypeError, json.JSONDecodeError) as e:
+        raise HandbookFetchError("", url, f"__NEXT_DATA__ 解析失败: {e}", HINT_COMMON) from e
 
 
 def strip_html(s: str | None) -> str:
@@ -52,7 +95,11 @@ def strip_html(s: str | None) -> str:
 
 def course_record(code: str, year: str) -> dict:
     url = f"https://www.handbook.unsw.edu.au/postgraduate/courses/{year}/{code}"
-    p = page_content(url)
+    try:
+        p = page_content(url)
+    except HandbookFetchError as e:
+        e.code = code
+        raise
     lo = p.get("unit_learning_outcomes")
     if isinstance(lo, str):
         try:
@@ -62,10 +109,13 @@ def course_record(code: str, year: str) -> dict:
     outcomes = []
     if isinstance(lo, list):
         outcomes = [strip_html(x.get("description")) for x in lo if isinstance(x, dict)]
+    title = p.get("title")
+    if not title and not p.get("description"):
+        raise HandbookFetchError(code, url, "课页无标题/简介，可能课号或学年错误", HINT_COMMON)
     return {
         "code": code,
         "year": year,
-        "title": p.get("title"),
+        "title": title,
         "uoc": p.get("credit_points"),
         "desc": strip_html(p.get("description")),
         "outcomes": outcomes,
@@ -92,22 +142,40 @@ def main() -> None:
 
     args = ap.parse_args()
     if args.cmd == "course":
-        print(json.dumps(course_record(args.code, args.year), ensure_ascii=False, indent=2))
+        try:
+            print(json.dumps(course_record(args.code, args.year), ensure_ascii=False, indent=2))
+        except HandbookFetchError as e:
+            print(str(e), file=sys.stderr)
+            sys.exit(1)
     elif args.cmd == "courses":
         out = {}
+        failed: list[str] = []
         for code in [x.strip() for x in args.codes.split(",") if x.strip()]:
             try:
                 out[code] = course_record(code, args.year)
                 print(code, "ok", out[code]["title"], file=sys.stderr)
             except Exception as e:  # noqa: BLE001
+                failed.append(code)
                 print(code, "FAIL", e, file=sys.stderr)
         Path(args.output).write_text(
             json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        print("wrote", args.output)
+        print("wrote", args.output, f"({len(out)} ok, {len(failed)} failed)")
+        if failed:
+            print(
+                "HINT: 失败课号勿编造简介；换学年或向用户要官方大纲。失败:",
+                ", ".join(failed),
+                file=sys.stderr,
+            )
+            sys.exit(1)
     elif args.cmd == "program":
         url = f"https://www.handbook.unsw.edu.au/postgraduate/programs/{args.year}/{args.code}"
-        p = page_content(url)
+        try:
+            p = page_content(url)
+        except HandbookFetchError as e:
+            e.code = args.code
+            print(str(e), file=sys.stderr)
+            sys.exit(1)
         print(
             json.dumps(
                 {
