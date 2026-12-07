@@ -31,7 +31,7 @@
 | 关键课描/方案证据变更会使确认点 B 失效 | 脚本全绿 ≠ 保证你的个案能过留服 |
 | 授课型完整流程须原始课程清单；禁止无依据自报跳过 | 排版/PDF 深检仍靠你交件前目视 |
 
-实施进度：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。验收：[`docs/v2/acceptance-v2.4.md`](docs/v2/acceptance-v2.4.md)。评测数据集：[`docs/v2/evals/datasets/`](docs/v2/evals/datasets/)。确定性回归（作者环境）：`97 passed / 56 fixtures`。真实 Agent 三组对照与国内客户端实测**仍未完成**，请勿将脚本全绿理解为效果验收通过。
+实施进度：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。验收：[`docs/v2/acceptance-v2.5.md`](docs/v2/acceptance-v2.5.md)（进行中）；历史 [`acceptance-v2.4.md`](docs/v2/acceptance-v2.4.md)。评测数据集：[`docs/v2/evals/datasets/`](docs/v2/evals/datasets/)。确定性回归（作者环境）：`101 passed / 60 fixtures（V2.5 工作树；发布锚点 v2.4.0 为 97/56）`。真实 Agent 三组对照与国内客户端实测**仍未完成**，请勿将脚本全绿理解为效果验收通过。
 
 ## 目录
 
@@ -274,7 +274,7 @@ cscse-review/
     ├── build_review_docx.py      # 可选：生成 Word（默认严格闸门；失败仅草稿）
     ├── check_consistency.py      # 可选：一致性检查（--strict）
     ├── case.example.yaml         # 虚构案例模板（勿填真实隐私后公开提交）
-    └── tests/                    # 自动化测试（40 fixtures；含 docx / 交付闸门）
+    └── tests/                    # 自动化测试（60 fixtures；含 docx / 交付闸门）
 ```
 
 

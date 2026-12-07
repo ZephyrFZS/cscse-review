@@ -1,0 +1,568 @@
+schema_version: '2'
+degree_level: 硕士
+delivery_status: 已完成
+cert_within_12_months: true
+execution:
+  phase: 9_done
+  blocked_by: []
+confirmations:
+  target:
+    confirmed: true
+    at: '2026-12-07'
+    summary: 确认：硕士；目标全称「计算机科学与技术（信息技术）」；用途考公；不跨门类。
+    fingerprint: 0f26a2864d1ff332
+  package_risk:
+    confirmed: true
+    at: '2026-12-07'
+    summary: 风险已知，不保证通过；请生成正式材料。对照校按上述两所推进。
+    fingerprint: 90f8dc05db2dea8a
+risk_flags:
+- 转学分占比约1/2（48/96 UOC block RPL），陈述须突出颁证校实际修读
+- 国外项目名称为 Information Technology，与一级学科「计算机科学与技术」名称不完全等同
+- MIT 为授课型硕士；对照国内学术型硕士方案属自证材料，不保证通过
+catalogue_source: 学位〔2022〕15号 http://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
+catalogue_evidence_id: E_CAT
+application_purpose: 考公
+request:
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+  purpose: 考公
+  cross_faculty: false
+  cross_faculty_confirmed: false
+transfer_credit_ratio: 48/96（约1/2）
+foreign:
+  school_zh: 新南威尔士大学
+  school_en: The University of New South Wales
+  program: Master of Information Technology
+  program_code: '8543'
+  specialisation: COMPMS — Information Technology
+  school_unit: Faculty of Engineering / School of Computer Science and Engineering
+  handbook_program_url: https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+  handbook_year: '2024'
+  total_uoc: 96
+  courses_taken: 8
+  transfer_uoc: 48
+  transfer_note: 成绩单记 RPL48_BLOCK（48 UOC block RPL）；无分课课号。官方工程学院研究生 RPL 页载明 8543 可授最多
+    48 UOC block credit。
+domestic:
+- name: 清华大学
+  level: 硕士
+  dual_first_class: true
+  tier: '985'
+  plan_title: 计算机科学与技术系硕士研究生培养方案
+  url: https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+  version: 公开PDF（页面日期2024-03-21）
+  plan_year: '2024'
+- name: 上海交通大学
+  level: 硕士
+  dual_first_class: true
+  tier: '985'
+  plan_title: 计算机系计算机科学与技术学术硕士培养方案
+  url: https://yjwb.seiee.sjtu.edu.cn/yjwb/info/13564.htm
+  version: 公开页（标注2018-03-14）
+  plan_year: '2018'
+output_dirs:
+  submit: 01_提交材料
+  work: 02_过程资料
+applicant:
+  name_zh: 测某某
+  name_en: Test USER
+  cert_no: CSCSE-TEST-E01-2024-0001
+  cert_date: ''
+  original_major: 信息技术
+  sign_date: 2026年12月7日
+allowed_codes:
+- RPL48_BLOCK
+- COMP9311
+- COMP9331
+- GSOE9820
+- COMP9417
+- COMP9444
+- COMP9517
+- COMP9900
+- GSOE9010
+courses:
+- code: RPL48_BLOCK
+  credits: 48
+  transfer: true
+- code: COMP9311
+  credits: 6
+- code: COMP9331
+  credits: 6
+- code: GSOE9820
+  credits: 6
+- code: COMP9417
+  credits: 6
+- code: COMP9444
+  credits: 6
+- code: COMP9517
+  credits: 6
+- code: COMP9900
+  credits: 6
+- code: GSOE9010
+  credits: 6
+credit_sum: 96.0
+credit_required: 96.0
+credit_note: 学位要求 96 UOC（UNSW Handbook 2024 program 8543）。其中 block RPL 48 UOC + 颁证校修读
+  48 UOC（8×6）。核对口径为学校计入授予要求的学分，含官方认可的打包转学分。
+course_table_note: RPL48_BLOCK 为打包转学分，成绩单未列分课课号；内容对照仅作方向示例，不得视为成绩单已列课号。UNSW 所列授课课程多为每门
+  6 UOC。国内对应课取自清华大学计算机系硕士培养方案公开 PDF、上海交通大学电院研究生教务公开页；无直接对应则应写「—」。
+evidence:
+- id: E01
+  type: certificate
+  source: 02_过程资料/uploads/certificate_excerpt.txt
+  year_or_version: '2024'
+  excerpt: 学历层次：硕士；专业表述（中文直译向）：信息技术；颁证院校 The University of New South Wales
+  locator: 认证书摘录正文
+  status: verified
+- id: E02
+  type: transcript
+  source: 02_过程资料/uploads/transcript_synthetic.txt
+  year_or_version: '2024'
+  excerpt: Program 8543；RPL48_BLOCK 48 UOC；COMP9311/9331/9417/9444/9517/9900 与 GSOE9820/9010
+    各 6 UOC；合计 96 UOC
+  locator: 成绩单课程表与学分汇总
+  status: verified
+- id: E02b
+  type: other
+  source: 02_过程资料/uploads/transfer_offer_excerpt.txt
+  year_or_version: '2024'
+  excerpt: Awarded 48 UOC block credit；8543 may award up to 48 UOC block credit；Do
+    not fabricate per-course codes
+  locator: RPL/Advanced Standing 说明
+  status: verified
+- id: E03
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311
+  year_or_version: '2024'
+  excerpt: Database Systems — relational database design and querying; applications
+    of RDBMS
+  locator: COMP9311 Overview
+  status: verified
+- id: E03b
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331
+  year_or_version: '2024'
+  excerpt: Computer Networks and Applications — MAC, congestion/flow control, addressing,
+    routing, applications
+  locator: COMP9331 Overview
+  status: verified
+- id: E03c
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417
+  year_or_version: '2024'
+  excerpt: Machine Learning and Data Mining — algorithmic learning from data; empirical
+    evaluation of algorithms
+  locator: COMP9417 Overview
+  status: verified
+- id: E03d
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444
+  year_or_version: '2024'
+  excerpt: Neural Networks and Deep Learning — perceptrons, backprop, CNN, RNN, generative
+    models
+  locator: COMP9444 Overview
+  status: verified
+- id: E03e
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517
+  year_or_version: '2024'
+  excerpt: Computer Vision — extract high-level information from images/videos; inverse
+    problem of vision
+  locator: COMP9517 Overview
+  status: verified
+- id: E03f
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900
+  year_or_version: '2024'
+  excerpt: Information Technology Project — team project applying IT/CS concepts,
+    algorithms and data structures
+  locator: COMP9900 Overview
+  status: verified
+- id: E03g
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820
+  year_or_version: '2024'
+  excerpt: Engineering Project Management — fundamental principles of project management
+    in an engineering context
+  locator: GSOE9820 description
+  status: verified
+- id: E03h
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010
+  year_or_version: '2024'
+  excerpt: Engineering Postgraduate Coursework Research Skills — formulate topic,
+    literature, methods, writing/speaking about research
+  locator: GSOE9010 description
+  status: verified
+- id: E03p
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+  year_or_version: '2024'
+  excerpt: Master of Information Technology 96 UOC；2-year program for computing qualification
+    / broader computing understanding
+  locator: Program 8543 overview
+  status: verified
+- id: E03r
+  type: handbook
+  source: https://www.unsw.edu.au/engineering/student-life/student-resources/postgraduate-recognition-of-prior-learning
+  year_or_version: public
+  excerpt: Programs that award block credit include 8543 Master of Information Technology
+  locator: Block credit program list
+  status: verified
+- id: E10
+  type: domestic_plan
+  source: https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+  year_or_version: '2024'
+  excerpt: 学位学分不少于28；学科专业课含分布式数据库系统70240063、高等计算机网络60240083、机器学习80245013、深度学习80240743、计算机视觉70240083、软件项目管理80240203；必修环节含文献综述与选题报告69990021
+  locator: PDF课程设置（本地副本 02_过程资料/domestic/tsinghua_cs_master_plan.pdf）
+  school: 清华大学
+  status: verified
+- id: E11
+  type: domestic_plan
+  source: https://yjwb.seiee.sjtu.edu.cn/yjwb/info/13564.htm
+  year_or_version: '2018'
+  excerpt: 学术硕士总学分≥30；课程含高级数据库技术X033522、计算机网络X033517、机器学习X033525、神经网络理论与应用F033574、数字图像处理F033572、IT项目管理F033576；含学位论文要求
+  locator: 培养方案课程信息表（公开页；主站直连超时，摘录自该官方 URL 公开索引文本，见 sjtu_cs_master_plan_excerpt.txt）
+  school: 上海交通大学
+  status: verified
+- id: E_CAT
+  type: catalogue
+  source: https://www.gov.cn/zhengce/zhengceku/2022-09/14/5709785/files/bb23485679bf489aba5d3299c36e0606.pdf
+  year_or_version: '2022'
+  excerpt: 08 工学 … 0812 计算机科学与技术（可授工学、理学学位）
+  locator: 研究生教育学科专业目录（2022年）附件1
+  status: verified
+facts:
+- text: 认证书专业表述为信息技术；学历层次硕士；颁证院校 UNSW
+  evidence_ids:
+  - E01
+- text: 学位要求 96 UOC；其中 RPL block 48 UOC + UNSW 修读 48 UOC
+  evidence_ids:
+  - E02
+  - E02b
+  - E03p
+  - E03r
+- text: 目标括号外名称「计算机科学与技术」见于研究生目录 0812
+  evidence_ids:
+  - E_CAT
+missing:
+- text: 认证书摘录未载明出具日期；提交前请自行核对是否在 12 个月内
+- text: 打包 RPL 来源本科学位证/成绩单未在本工作区提供；终稿陈述仅一句带过转学分，不编造来源课号
+mappings:
+- code: RPL48_BLOCK
+  title_zh: 打包转学分（内容对照：计算类先修基础）
+  mode: 转学分（打包学分，内容对照）
+  strength: 中
+  credits: 48
+  evidence_ids:
+  - E02
+  - E02b
+  - E03r
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 成绩单仅记打包项 48 UOC，未列分课课号。依据 UNSW Engineering 研究生 RPL 规则，8543 可对对口本科背景授予最多 48
+    UOC block credit。内容对照仅作方向示例（非成绩单课号）：离散结构/编程/数据结构与算法等计算类先修基础。
+  domestic_0: 算法与算法复杂性理论（70240193）
+  domestic_1: 算法分析与理论（X033533）
+  title: Block RPL / Advanced Standing
+  title_en: Block RPL / Advanced Standing
+- code: COMP9311
+  title_zh: 数据库系统
+  mode: 国外修读
+  strength: 强
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 围绕现代应用中的大规模数据资源管理，深入讲授关系型数据库管理系统（RDBMS）的应用开发实践与理论基础；重点包括数据库设计与查询、模式分析，并概述
+    DBMS 实现技术及数据库系统与研究的发展脉络。（Handbook 2024）
+  domestic_0: 分布式数据库系统（70240063）
+  domestic_1: 高级数据库技术（X033522）
+  title: Database Systems
+  title_en: Database Systems
+  desc_en: Large data resources are critical to modern applications. This course explores
+    in-depth the practice of developing database applications and the theory behind
+    RDBMSs, focusing on database design and querying, schema analysis, and an overview
+    of DBMS implementation technologies.
+- code: COMP9331
+  title_zh: 计算机网络与应用
+  mode: 国外修读
+  strength: 强
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03b
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 面向计算机/电子工程背景的计算机网络导论：介质访问控制、拥塞控制、流量控制与可靠传输；寻址与命名；路由与交换；Ethernet/IP/TCP/UDP/HTTP
+    等常用协议；内容分发、对等与无线等专用网络；并视进度介绍安全威胁与防御技术。（Handbook 2024）
+  domestic_0: 高等计算机网络（60240083）
+  domestic_1: 计算机网络（X033517）
+  title: Computer Networks and Applications
+  title_en: Computer Networks and Applications
+  desc_en: 'Introductory computer networks: MAC, congestion/flow control, reliable
+    transmission; addressing and naming; routing and switching; Ethernet, IP, TCP,
+    UDP, HTTP; special-purpose networks; security threats and defenses as time permits.'
+- code: GSOE9820
+  title_zh: 工程项目管理
+  mode: 国外修读
+  strength: 中
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03g
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 在工程语境下介绍项目管理的基本原则与方法，帮助学生理解并实践成为合格项目管理者所需的计划、组织与控制能力；可与软件/IT 项目管理类课程对照。（Handbook
+    2024）
+  domestic_0: 软件项目管理（80240203）
+  domestic_1: IT项目管理（F033576）
+  title: Engineering Project Management
+  title_en: Engineering Project Management
+- code: COMP9417
+  title_zh: 机器学习与数据挖掘
+  mode: 国外修读
+  strength: 强
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03c
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 从算法视角介绍从数据中学习的方法，并覆盖数据挖掘应用；强调理论推导与正确使用，以及在数据集上的严格经验评估。主题包括线性模型、近邻、树学习、核方法、神经网络、无监督学习、集成学习与学习理论等；辅以教程与项目实践。（Handbook
+    2024）
+  domestic_0: 机器学习（80245013）
+  domestic_1: 机器学习（X033525）
+  title: Machine Learning and Data Mining
+  title_en: Machine Learning and Data Mining
+  desc_en: Algorithmic learning from data and data mining applications; theoretical
+    foundations and empirical evaluation. Topics include linear models, nearest neighbour,
+    trees, kernels, neural nets, unsupervised and ensemble learning, and learning
+    theory.
+- code: COMP9444
+  title_zh: 神经网络与深度学习
+  mode: 国外修读
+  strength: 强
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03d
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 系统介绍神经网络与深度学习原理与实践，主题可选自：感知机与前馈网络、反向传播、深度卷积网络与图像处理、训练网络的几何分析、循环网络与语言/语义、LSTM、深度强化学习、自编码器与生成模型/对抗训练，以及成功应用设计与前沿进展。（Handbook
+    2024）
+  domestic_0: 深度学习（80240743）
+  domestic_1: 神经网络理论与应用（F033574）
+  title: Neural Networks and Deep Learning
+  title_en: Neural Networks and Deep Learning
+  desc_en: 'Neural networks and deep learning principles and practice: perceptrons,
+    feedforward nets, backpropagation, CNNs, RNNs/LSTM, deep RL, autoencoders and
+    generative/adversarial models, and application design.'
+- code: COMP9517
+  title_zh: 计算机视觉
+  mode: 国外修读
+  strength: 强
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03e
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 研究如何从数字图像或视频中提取高层信息；从工程视角自动化人类视觉系统的感知任务。因视觉常为信息不足的逆问题，课程结合物理与统计模型以及机器学习方法；应用涵盖
+    OCR、检测识别、遥感、医学影像、自动驾驶、监控与人脸识别等，并包含真实应用实践机会。（Handbook 2024）
+  domestic_0: 计算机视觉（70240083）
+  domestic_1: 数字图像处理（F033572）
+  title: Computer Vision
+  title_en: Computer Vision
+  desc_en: Theories and methods for extracting high-level information from images/videos;
+    inverse problems; physics-based and ML models; applications including OCR, inspection,
+    remote sensing, medical imaging, autonomous driving, surveillance and face recognition.
+- code: COMP9900
+  title_zh: 信息技术项目
+  mode: 国外修读
+  strength: 中
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03f
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 以团队形式完成真实项目全周期：将 IT/计算机科学概念、算法与数据结构用于编码、调试与优化；强调协作、计划排期与任务优先级；产出方案、过程演示与回顾、最终演示与报告，并评估软件质量与个人贡献。（Handbook
+    2024）
+  domestic_0: 文献综述与选题报告（69990021）
+  domestic_1: 学位论文（培养环节）
+  title: Information Technology Project
+  title_en: Information Technology Project
+  desc_en: 'Team-based real-world IT/CS project across the lifecycle: design, implement
+    and evaluate a system; weekly mentor meetings; proposal, demos, retrospectives,
+    final report and peer assessment.'
+- code: GSOE9010
+  title_zh: 工程研究生课程研究技能
+  mode: 国外修读
+  strength: 中
+  credits: 6
+  evidence_ids:
+  - E02
+  - E03h
+  - E10
+  - E11
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+  desc: 培养支撑研究型环节的科研与沟通技能：选题与项目管理、文献检索与批判评价、工程研究方法、科研写作与口头报告、学术诚信；通过讲座、辅导与作业完成文献综述与小型研究计划，并向专业/非专业听众表述。（Handbook
+    2024）
+  domestic_0: 学术活动（69990031）
+  domestic_1: 学术论文/研究训练（培养环节）
+  title: Engineering Postgraduate Coursework Research Skills
+  title_en: Engineering Postgraduate Coursework Research Skills
+  desc_en: 'Research and communication skills for coursework research: topic formulation,
+    project management, literature evaluation, engineering research methods, writing
+    and speaking about research, academic integrity.'
+goal_comparison:
+- - 学历层次
+  - 硕士（授课型）
+  - 硕士
+  - 硕士
+- - 开设单位
+  - 工学院 · 计算机科学与工程学院
+  - 计算机科学与技术系
+  - 电子信息与电气工程学院 · 计算机系
+- - 培养目标
+  - 提供宽口径信息技术研究生课程培养，并可在至多两个方向形成专长；覆盖系统、网络、数据与智能应用及项目实践（依据 Handbook 2024，项目 8543）
+  - 培养计算机科学与技术领域高级专门人才；掌握坚实基础理论与系统专门知识，具备科研与专门技术工作能力
+  - 掌握计算机科学与技术基础理论；具备运用原理与新技术进行系统分析、设计与开发的能力，并在一至两个方向深入掌握理论方法
+- - 专业方向/研究方向
+  - 项目可选方向包括：人工智能、信息技术、数据库系统、数据科学与工程、网络互联、网络安全等（至多两个专长；本人修读侧重数据库、网络、机器学习与视觉及信息技术项目）
+  - 计算机系统结构、计算机软件与理论、计算机应用技术等
+  - 高可信软件与理论、并行与分布式计算、网络与服务计算、智能人机交互、密码与信息安全、计算机应用技术、计算机系统结构等
+- - 学分与学制
+  - 学位要求 96 UOC；标准进度约 2 年。本人获 48 UOC 打包转学分（block RPL），颁证校实际修读 48 UOC（8 门×6 UOC）
+  - 学位学分不少于 28，其中学科专业学分不少于 20；含选题报告等必修环节与学位论文
+  - 总学分≥30，其中计入 GPA 课程≥16；含课程学习与学位论文
+- - 核心课程领域
+  - 计算基础与程序设计、数据结构与算法（可由转学分/先修覆盖）；数据库、计算机网络、机器学习、深度学习、计算机视觉、工程项目管理等
+  - 算法与复杂性、组合数学、高等计算机网络、数据库、机器学习、深度学习、计算机视觉、人机交互等
+  - 计算复杂性、算法、计算机网络、高级数据库、机器学习、神经网络、模式识别、IT 项目管理等
+- - 实践与研究环节
+  - 信息技术项目（COMP9900）；工程研究生课程研究技能（GSOE9010）
+  - 文献综述与选题报告、学术与职业素养、学术活动、学位论文
+  - 学术英语/规范与伦理类环节、学术报告、学位论文
+personal_statement: '尊敬的教育部留学服务中心老师：
+
+
+  您好！我是测某某，获 The University of New South Wales Master of Information Technology（8543）学位，认证书编号
+  CSCSE-TEST-E01-2024-0001，认证结果为「信息技术」。由于本人拟考公，报考时需明确专业所属一级学科，特申请复核，说明如下：
+
+
+  1. 项目学科归属。该项目由工程学院相关院系开设；成绩单课程以 COMP/GSOE 课号为主；Handbook 载明为信息技术方向研究生课程项目，覆盖计算与信息系统相关训练。
+
+
+  2. 课程构成。学位要求合计 96 UOC：其中 8 门在 UNSW 修读（48 UOC），方向包括数据库、计算机网络、机器学习、深度学习、计算机视觉及信息技术项目等；另有
+  1 项打包转学分 RPL48_BLOCK（48 UOC），依据官方 RPL 规则计入授予要求，成绩单未列分课课号。
+
+
+  3. 与国内方案对应。经与清华大学、上海交通大学计算机科学与技术硕士培养方案比对，颁证校修读的 8 门课程中，专业课多数可找到内容相同或相近的课程；信息技术项目与研究技能课对照国内培养环节说明；打包转学分仅作方向性说明，不拆成成绩单未列的分课课号强行对应（详见对比材料）。
+
+
+  恳请复核，申请补充专业领域为「计算机科学与技术」，并申请将专业名称调整为「计算机科学与技术（信息技术）」。如何记载以贵中心复核结果为准。本材料不构成通过承诺。衷心感谢！
+
+
+  此致
+
+  敬礼！
+
+  '
+review_reason: '本人获得澳大利亚 The University of New South Wales Master of Information Technology（8543）学位，完成教育部留学服务中心学历认证，认证专业为信息技术，认证编号为
+  CSCSE-TEST-E01-2024-0001。
+
+
+  目前，本人拟考公，需明确专业领域/专业名称表述。现有认证证书中专业名称表述为「信息技术」，可能影响相关手续办理。为此，特申请贵中心复核，申请补充专业领域为「计算机科学与技术」，并申请将专业名称调整为「计算机科学与技术（信息技术）」。
+
+
+  该项目由工程学院相关院系开设。本人对比了该项目课程与清华大学、上海交通大学计算机科学与技术硕士培养方案（详见附件）：颁证校修读课程以专业课对应为主，项目课与研究技能课对照培养环节说明；打包转学分单独说明、不拆分课号强行对应，陈述以颁证院校实际修读课程为主。恳请贵中心予以复核，衷心感谢！
+
+  '
+attachments:
+- 1.清华大学计算机科学与技术系硕士研究生培养方案.pdf
+- 2.上海交通大学计算机科学与技术学术硕士培养方案摘录.txt
+- 3.认证结果摘录.txt
+- 4.RPL转学分说明摘录.txt
+- 5.成绩单摘录.txt
+delivery_manifest:
+- name: 过程-case
+  path: 02_过程资料/case.yaml
+  required: true
+  present: true
+  phase: pre
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  present: true
+  phase: post
+- name: 个人陈述申请及相关证明材料
+  path: 01_提交材料/个人陈述申请及相关证明材料.docx
+  required: true
+  present: true
+  phase: post
+  role: statement
+goal_column_headers:
+- 对比项
+- UNSW 8543 信息技术硕士
+- 清华大学 081200 计算机科学与技术硕士
+- 上海交通大学 081200 计算机科学与技术硕士

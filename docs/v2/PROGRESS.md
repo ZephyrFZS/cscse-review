@@ -46,3 +46,16 @@
 | L4 跑法与记分板 | ✅ 本轮搭框架（见 evals） |
 
 **诚实边界：** 阶段文档写的是「仓库改了什么」；Agent 是否在真实对话里遵守规则，只能看 L4 结果表，不能看脚本全绿代替。
+
+## V2.5 产品实测（进行中）
+
+| 项 | 状态 | 说明 |
+|----|------|------|
+| V25-01 E01 重建 | ✅ | 正向 UNSW 8543；负向 E01-negative |
+| V25-02 partial 绕过 | ✅ | case_validate + fixtures 57–60 |
+| 确定性回归 | ✅ | 101 passed / 60 fixtures（本机） |
+| V25-03～05 L4/对照/国内端 | ⏸ | 见 operator-handoff；未伪造 |
+| 远程发布 | 禁止 | 未经授权不 push / 不打 tag |
+
+验收记录：[acceptance-v2.5.md](acceptance-v2.5.md)。
+

@@ -1,0 +1,109 @@
+case_id: 59_v25_partial_complete_ok
+expect: pass
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
+catalogue_year: '2022'
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    summary: 目标：计算机科学与技术（信息技术）
+    fingerprint: 219a7a51492b171f
+  package_risk:
+    confirmed: true
+    summary: 风险摘要已确认
+    fingerprint: cf6f3383d0e8689a
+request:
+  discipline: 计算机科学与技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+- name: 示例校A
+  level: 硕士
+- name: 示例校B
+  level: 硕士
+evidence:
+- id: E01
+  type: certificate
+  source: 02_过程资料/cert.pdf
+  status: verified
+- id: E02
+  type: transcript
+  source: 02_过程资料/transcript.pdf
+  status: verified
+- id: E03
+  type: handbook
+  source: hb
+  status: verified
+  locator: 正文/课程设置（示意）
+- id: E10
+  type: domestic_plan
+  source: planA
+  status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校A
+- id: E11
+  type: domestic_plan
+  source: planB
+  status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例校B
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
+allowed_codes:
+- CS1001
+- GEN1
+mappings:
+- code: CS1001
+  title_zh: 示意课
+  mode: 国外修读
+  strength: 强
+  domestic_0: 算法设计
+  evidence_ids:
+  - E03
+  - E10
+  domestic_evidence_ids:
+    '0':
+    - E10
+    evidence_ids:
+    - E10
+- code: GEN1
+  title_zh: 待补课描
+  mode: 国外修读
+  strength: 待核实
+  domestic_0: —
+personal_statement: 申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+review_reason: 申请补充专业领域为计算机科学与技术。
+credit_sum: 12.0
+credit_required: 12.0
+courses:
+- code: CS1001
+  credits: 6
+- code: GEN1
+  credits: 6
+delivery_manifest:
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  phase: post
+- role: statement
+  name: 个人陈述
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post
+catalogue_evidence_id: E_CAT
+purpose: final
+task_type: partial

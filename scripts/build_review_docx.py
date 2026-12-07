@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 from docx import Document
 from docx.enum.section import WD_ORIENT
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -46,6 +46,60 @@ def clean_cell(v) -> str:
     return s.strip() or "—"
 
 
+def _short_foreign_school(foreign: dict) -> str:
+    """对比表表头用短校名，避免整句英文校名与中文校名混用。"""
+    en = (foreign.get("school_en") or "").lower()
+    zh = (foreign.get("school_zh") or "").strip()
+    if "unsw" in en or "new south wales" in en or "新南威尔士" in zh:
+        return "UNSW"
+    if zh:
+        return zh
+    return (foreign.get("school_en") or "国外院校").strip()
+
+
+def _discipline_code_display(code: str) -> str:
+    code = (code or "").strip()
+    # 一级学科四位码在对照表中常见六位写法（如 0812→081200）
+    if len(code) == 4 and code.isdigit():
+        return code + "00"
+    return code
+
+
+def goal_comparison_headers(case: dict) -> list[str]:
+    """培养目标对比表表头：统一「校名/缩写 + 代码 + 中文专业名」；可用 goal_column_headers 覆盖。"""
+    override = case.get("goal_column_headers")
+    if isinstance(override, list) and len(override) >= 2:
+        return [str(x).strip() for x in override]
+
+    req = case.get("request") or {}
+    foreign = case.get("foreign") or {}
+    domestic = [d for d in (case.get("domestic") or []) if isinstance(d, dict)]
+    level = normalize_level(case.get("degree_level", "")) or "硕士"
+    level_short = {"本科": "学士", "硕士": "硕士", "博士": "博士"}.get(level, level)
+
+    major_zh = (
+        (req.get("foreign_major_zh_literal") or "").strip()
+        or (case.get("applicant") or {}).get("original_major")
+        or "国外专业"
+    )
+    prog_code = str(foreign.get("program_code") or "").strip()
+    foreign_hdr = " ".join(
+        x for x in (_short_foreign_school(foreign), prog_code, f"{major_zh}{level_short}") if x
+    ).strip()
+
+    disc = (req.get("discipline") or "").strip() or "对应学科"
+    disc_code = _discipline_code_display(str(req.get("discipline_code") or ""))
+    headers = ["对比项", foreign_hdr]
+    for d in domestic:
+        name = (d.get("name") or "国内高校").strip()
+        parts = [name]
+        if disc_code:
+            parts.append(disc_code)
+        parts.append(f"{disc}{level_short}")
+        headers.append(" ".join(parts))
+    return headers
+
+
 def set_font(run, size=None, bold=None, east="宋体"):
     run.font.name = "Times New Roman"
     run._element.rPr.rFonts.set(qn("w:eastAsia"), east)
@@ -62,6 +116,73 @@ def shade(cell, color="D9E2F3"):
     shd.set(qn("w:color"), "auto")
     shd.set(qn("w:fill"), color)
     tc_pr.append(shd)
+
+
+def _set_cell_margins(cell, top=40, bottom=40, left=50, right=50):
+    """紧凑单元格边距（twips），减少表内留白。"""
+    tc_pr = cell._element.get_or_add_tcPr()
+    tc_mar = OxmlElement("w:tcMar")
+    for edge, val in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
+        node = OxmlElement(f"w:{edge}")
+        node.set(qn("w:w"), str(val))
+        node.set(qn("w:type"), "dxa")
+        tc_mar.append(node)
+    tc_pr.append(tc_mar)
+
+
+def _set_table_fixed_layout(table, widths_cm: list[float]):
+    """固定列宽：短列收紧、长列加宽，避免 Word 平均分栏造成大片空白。"""
+    tbl = table._tbl
+    tbl_pr = tbl.tblPr
+    if tbl_pr is None:
+        tbl_pr = OxmlElement("w:tblPr")
+        tbl.insert(0, tbl_pr)
+    # 去掉旧 layout
+    for child in list(tbl_pr):
+        if child.tag == qn("w:tblLayout"):
+            tbl_pr.remove(child)
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tbl_pr.append(layout)
+
+    total = sum(widths_cm)
+    tbl_w = OxmlElement("w:tblW")
+    tbl_w.set(qn("w:w"), str(int(total * 567)))  # cm≈567 twips
+    tbl_w.set(qn("w:type"), "dxa")
+    for child in list(tbl_pr):
+        if child.tag == qn("w:tblW"):
+            tbl_pr.remove(child)
+    tbl_pr.append(tbl_w)
+
+    # tblGrid
+    grid = tbl.tblGrid
+    if grid is None:
+        grid = OxmlElement("w:tblGrid")
+        tbl.insert(1, grid)
+    for child in list(grid):
+        grid.remove(child)
+    for w in widths_cm:
+        gc = OxmlElement("w:gridCol")
+        gc.set(qn("w:w"), str(int(w * 567)))
+        grid.append(gc)
+
+    for row in table.rows:
+        for i, w in enumerate(widths_cm):
+            if i < len(row.cells):
+                row.cells[i].width = Cm(w)
+
+
+def _style_cell_paragraphs(cell, *, size: float, bold: bool = False, align=None, east="宋体"):
+    for pi, p in enumerate(cell.paragraphs):
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.15
+        if align is not None:
+            p.alignment = align
+        if not p.runs:
+            continue
+        for run in p.runs:
+            set_font(run, size, bold if pi == 0 and bold else run.bold, east)
 
 
 class Builder:
@@ -98,25 +219,56 @@ class Builder:
         if align:
             p.alignment = align
 
-    def table(self, headers, rows, widths=None, size=9):
+    def table(
+        self,
+        headers,
+        rows,
+        widths=None,
+        size=9,
+        *,
+        center_cols: set[int] | None = None,
+        narrow_cols: set[int] | None = None,
+    ):
+        """widths 单位 cm。center_cols/narrow_cols 用于短列居中、紧凑排版。"""
+        center_cols = center_cols or set()
+        narrow_cols = narrow_cols or set()
         t = self.doc.add_table(rows=1, cols=len(headers))
         t.style = "Table Grid"
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+
+        def _fill(cell, text: str, *, header: bool = False, col: int = 0):
+            cell.text = ""
+            # 多行单元格（中英课名）按行写入，避免挤成一块
+            lines = str(text).split("\n") if text is not None else ["—"]
+            if not lines:
+                lines = ["—"]
+            p0 = cell.paragraphs[0]
+            set_font(p0.add_run(lines[0]), size, True if header else False, "黑体" if header else "宋体")
+            for line in lines[1:]:
+                p = cell.add_paragraph()
+                set_font(p.add_run(line), size - 0.5 if size > 8 else size, False)
+            align = WD_ALIGN_PARAGRAPH.CENTER if (header or col in center_cols) else WD_ALIGN_PARAGRAPH.LEFT
+            _style_cell_paragraphs(cell, size=size, bold=header, align=align, east="黑体" if header else "宋体")
+            # 短列垂直居中；长内容列顶对齐，阅读更整齐
+            cell.vertical_alignment = (
+                WD_CELL_VERTICAL_ALIGNMENT.CENTER
+                if col in narrow_cols or header
+                else WD_CELL_VERTICAL_ALIGNMENT.TOP
+            )
+            _set_cell_margins(cell, top=35, bottom=35, left=45, right=45)
+            if header:
+                shade(cell)
+
         for i, h in enumerate(headers):
-            c = t.rows[0].cells[i]
-            c.text = ""
-            set_font(c.paragraphs[0].add_run(h), size, True, "黑体")
-            c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
-            shade(c)
+            _fill(t.rows[0].cells[i], h, header=True, col=i)
         for row in rows:
             cells = t.add_row().cells
             for i, v in enumerate(row):
-                cells[i].text = ""
-                set_font(cells[i].paragraphs[0].add_run(str(v)), size)
-        if widths:
-            for row in t.rows:
-                for i, w in enumerate(widths):
-                    row.cells[i].width = Cm(w)
+                _fill(cells[i], str(v), header=False, col=i)
+
+        if widths and len(widths) == len(headers):
+            _set_table_fixed_layout(t, widths)
         self.doc.add_paragraph()
 
     def build(self) -> Document:
@@ -151,6 +303,7 @@ class Builder:
 
         info = self.doc.add_table(rows=0, cols=2)
         info.style = "Table Grid"
+        info.autofit = False
         for k, v in [
             ("申请人", f"{a.get('name_zh','')}（{a.get('name_en','')}）"),
             ("学历层次", level or c.get("degree_level", "")),
@@ -164,11 +317,16 @@ class Builder:
             cells = info.add_row().cells
             cells[0].text = ""
             cells[1].text = ""
-            set_font(cells[0].paragraphs[0].add_run(k), 10.5, True)
+            set_font(cells[0].paragraphs[0].add_run(k), 10.5, True, "黑体")
             set_font(cells[1].paragraphs[0].add_run(v), 10.5)
             shade(cells[0], "F2F2F2")
-            cells[0].width = Cm(3)
-            cells[1].width = Cm(13.5)
+            _set_cell_margins(cells[0])
+            _set_cell_margins(cells[1])
+            cells[0].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            cells[1].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            _style_cell_paragraphs(cells[0], size=10.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, east="黑体")
+            _style_cell_paragraphs(cells[1], size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT)
+        _set_table_fixed_layout(info, [3.0, 13.6])
 
         self.doc.add_paragraph()
         self.H("目　录", 0)
@@ -204,25 +362,53 @@ class Builder:
         stmt = c.get("personal_statement")
         if stmt:
             for para in stmt.strip().split("\n"):
-                if para.strip():
-                    self.P(
-                        para.strip(),
-                        indent=not para.strip().startswith(
-                            ("1.", "2.", "3.", "此致", "申请人", "恳请", "尊敬", "您好")
-                        ),
-                    )
+                line = para.strip()
+                if not line:
+                    continue
+                # 正文若已含签名行，跳过，避免与下方统一签名块重复
+                if line.startswith("申请人（签名）") or (
+                    line.startswith("20") and "年" in line and "月" in line and len(line) <= 14
+                ):
+                    continue
+                self.P(
+                    line,
+                    indent=not line.startswith(
+                        ("1.", "2.", "3.", "此致", "申请人", "恳请", "尊敬", "您好")
+                    ),
+                )
         else:
             self.P("（请在 case.yaml 的 personal_statement 字段按 templates.md 填写）", indent=False)
         self.P("申请人（签名）：＿＿＿＿＿＿＿＿（线上提交以系统为准，非强制手签）", indent=False, align=WD_ALIGN_PARAGRAPH.RIGHT)
         self.P(a.get("sign_date", ""), indent=False, align=WD_ALIGN_PARAGRAPH.RIGHT)
         self.doc.add_page_break()
 
-        # 培养目标
+        # 培养目标（竖版可用宽约 16.6cm：对比项窄、三校内容列均分加宽）
         self.H("二、培养目标与研究方向对比")
         goal_rows = c.get("goal_comparison") or []
         if goal_rows:
-            headers = ["对比项", f.get("program", "国外项目")] + [d.get("name", "") for d in domestic]
-            self.table(headers, [[clean_cell(x) for x in row] for row in goal_rows], size=9)
+            headers = goal_comparison_headers(c)
+            # 行首「对比项」列与表头对齐；若行内误带旧表头文案则仍按列位置渲染
+            n_content = max(1, len(headers) - 1)
+            label_w = 2.4
+            content_w = round((16.6 - label_w) / n_content, 2)
+            goal_widths = [label_w] + [content_w] * n_content
+            normalized = []
+            for row in goal_rows:
+                cells = [clean_cell(x) for x in row]
+                # 保证列数与表头一致
+                if len(cells) < len(headers):
+                    cells = cells + ["—"] * (len(headers) - len(cells))
+                elif len(cells) > len(headers):
+                    cells = cells[: len(headers)]
+                normalized.append(cells)
+            self.table(
+                headers,
+                normalized,
+                widths=goal_widths,
+                size=9,
+                center_cols={0},
+                narrow_cols={0},
+            )
         else:
             self.P("（在 case.yaml 的 goal_comparison 中填写对比行）", indent=False)
 
@@ -243,7 +429,19 @@ class Builder:
                     for j, _ in enumerate(domestic):
                         row.append(clean_cell(m.get(f"domestic_{j}", "—")))
                     rows.append(row)
-                self.table(headers, rows, size=8.5)
+                # 横版环节表：序号窄，主要内容宽
+                n_dom = len(dnames)
+                desc_w = 7.5
+                side = round((26.0 - 0.9 - 3.2 - 2.4 - desc_w) / max(n_dom, 1), 2) if n_dom else 4.0
+                mod_widths = [0.9, 3.2, 2.4, desc_w] + [side] * n_dom
+                self.table(
+                    headers,
+                    rows,
+                    widths=mod_widths,
+                    size=8.5,
+                    center_cols={0},
+                    narrow_cols={0},
+                )
             else:
                 self.P("（博士课少时请在 case.yaml 的 modules 填写培养环节对照）", indent=False)
 
@@ -263,18 +461,27 @@ class Builder:
         rows = []
         for i, m in enumerate(mappings, 1):
             code = m.get("code", "")
-            title = m.get("title") or (
+            title = m.get("title") or m.get("title_en") or (
                 f"{self.courses.get(code, {}).get('title', '')}" if code in self.courses else ""
             )
             if m.get("title_zh"):
                 title = f"{m['title_zh']}\n{title}" if title else m["title_zh"]
             desc = m.get("desc") or self.courses.get(code, {}).get("desc", "")
+            # 主要内容保留 handbook 要点；过短由 Agent/模板约束，此处仅防极端超长撑破表格
+            desc_cell = desc if len(desc) <= 600 else (desc[:600] + "…")
+            mode = clean_cell(m.get("mode", ""))
+            # 表内短写，减少窄列撑破；完整口径仍见 note / case
+            mode_short = (
+                "转学分（打包）"
+                if "打包" in mode
+                else ("转学分" if mode.startswith("转学分") else mode)
+            )
             row = [
                 i,
                 code,
                 clean_cell(title),
-                clean_cell(m.get("mode", "")),
-                clean_cell(desc[:200] + ("…" if len(desc) > 200 else "")),
+                mode_short,
+                clean_cell(desc_cell),
             ]
             for j, _ in enumerate(domestic):
                 key = f"domestic_{j}"
@@ -290,7 +497,21 @@ class Builder:
                     cell = "—"
                 row.append(clean_cell(cell))
             rows.append(row)
-        self.table(headers, rows, size=8.5)
+        # 横版可用宽约 26cm：序号/课号/方式短，主要内容最长，国内对应次之
+        n_dom = len(dnames)
+        fixed = 0.85 + 2.1 + 3.0 + 1.7  # 序号 课号 名称 方式
+        desc_w = 9.2
+        rest = max(26.0 - fixed - desc_w, 4.0 * max(n_dom, 1))
+        dom_w = round(rest / max(n_dom, 1), 2)
+        course_widths = [0.85, 2.1, 3.0, 1.7, desc_w] + [dom_w] * n_dom
+        self.table(
+            headers,
+            rows,
+            widths=course_widths,
+            size=8.5,
+            center_cols={0, 1, 3},
+            narrow_cols={0, 1, 3},
+        )
         credit_note = c.get("credit_note", "")
         if credit_note:
             self.P(credit_note, indent=False, size=9.5)
@@ -314,17 +535,26 @@ class Builder:
                 self.P(f"{code} {meta.get('title','')}：{meta['url']}" + (f"（{yr}）" if yr else ""), indent=False, size=10)
 
         self.H("附录二：国外课程描述原文", 2)
-        for code in [m.get("code") for m in mappings if m.get("code")]:
-            meta = self.courses.get(code) or {}
-            if not meta:
+        wrote_appendix2 = False
+        for m in mappings:
+            code = (m.get("code") or "").strip()
+            if not code:
                 continue
-            self.P(
-                f"{code} {meta.get('title','')}（{meta.get('uoc','')}，{meta.get('year','')}）",
-                indent=False,
-                size=10,
-                bold=True,
-            )
-            self.P(meta.get("desc", ""), indent=False, size=9)
+            meta = self.courses.get(code) or {}
+            # courses.json 优先；缺失时回退 mappings 的英文名与已核实 desc，避免附录二空白
+            title = meta.get("title") or m.get("title") or m.get("title_en") or m.get("title_zh") or ""
+            desc = (meta.get("desc") or m.get("desc_en") or m.get("desc") or "").strip()
+            if not desc:
+                continue
+            uoc = meta.get("uoc") or ""
+            year = meta.get("year") or ""
+            suffix = "，".join(x for x in (str(uoc) if uoc != "" else "", str(year) if year else "") if x)
+            label = f"{code} {title}" + (f"（{suffix}）" if suffix else "")
+            self.P(label, indent=False, size=10, bold=True)
+            self.P(desc, indent=False, size=9)
+            wrote_appendix2 = True
+        if not wrote_appendix2:
+            self.P("（请在 courses.json 或 mappings.desc 中补入已核实课描原文/要点）", indent=False, size=9)
 
         self.H("附录三：提交附件清单", 2)
         for item in c.get("attachments") or []:

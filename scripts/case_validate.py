@@ -386,8 +386,7 @@ def validate_case(
             errs.append("confirmations: package_risk 确认指纹与当前材料方案不一致（须重做确认点 B）")
 
     need_gate = purpose == "final" or delivery == "已完成"
-    task = str(case.get("task_type") or "full").strip().lower()
-    # 单项标签不得豁免完整 Word 正式闸门（V22-01）；仅 purpose=draft 可放宽
+    # 单项标签不得豁免完整 Word 正式闸门（V22-01 / V25-02）；仅 purpose=draft 可放宽
     full_final = purpose == "final" or (
         delivery == "已完成" and purpose != "draft"
     )
@@ -455,7 +454,9 @@ def validate_case(
                     )
                 if purpose == "final" and not _evidence_locatable(ev):
                     errs.append(f"evidence_ref: 目录证据缺少条目定位/摘录 id={cat_eid}")
-        elif delivery == "已完成" or (purpose == "final" and full_final and task == "full"):
+        elif delivery == "已完成" or purpose == "final":
+            # V25-02：完整正式 Word 闸门不因 task_type=partial/single 降低；
+            # 合法单项分析应走 purpose=data/draft，不得用标签绕过目录证据
             errs.append(
                 "evidence: 正式目录结论须 catalogue_evidence_id 指向已核实目录类证据"
                 "（仅 catalogue_checked=true 不足）"
@@ -646,7 +647,9 @@ def validate_case(
     cb = str(case.get("credit_basis") or "").strip()
     rt = bool(case.get("research_track"))
     modules = case.get("modules") or []
-    if purpose == "final" and full_final and level in {"本科", "硕士"} and task == "full":
+    # V25-02：正式 Word 的授课型 courses[] 闸门与 task_type 解耦；
+    # research_track / mappings_only（有 note）例外保留；单项任务用 purpose=data/draft
+    if purpose == "final" and full_final and level in {"本科", "硕士"}:
         if cb == "mappings_only":
             if not str(case.get("credit_basis_note") or "").strip():
                 errs.append(
@@ -703,7 +706,7 @@ def validate_case(
                 errs.append(
                     f"delivery: 缺少生成前置材料 {item.get('name') or item.get('path') or item}"
                 )
-        if delivery == "已完成" and task == "full":
+        if delivery == "已完成":
             if not manifest:
                 errs.append(
                     "delivery: 已完成须非空 delivery_manifest（整包验收；单份 Word 合格不足）"

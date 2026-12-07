@@ -8,7 +8,9 @@ venv/
 # 生成物与办公文档（默认不进 Skill 仓）
 *.docx
 !scripts/tests/**/*.docx
+!docs/v2/evals/agent-results/runs/artifacts/**/*.docx
 *.pdf
+!docs/v2/evals/agent-results/runs/artifacts/**/*.pdf
 *.xlsx
 *.xls
 *.pptx
@@ -19,12 +21,17 @@ venv/
 workspace/
 work/
 uploads/
-02_过程资料/
-01_提交材料/
+# L4 隔离实测工作区（勿提交）
+docs/v2/evals/workspaces/
+# 仅忽略仓库根下的临时交件/过程目录（评测 artifacts 内同名目录需可提交）
+/02_过程资料/
+/01_提交材料/
 
-# 常见私有案例文件名（保留 *.example.* 与 fixtures）
+# 常见私有案例文件名（保留 *.example.* 与 fixtures；评测冻结快照可提交）
 case.yaml
+!docs/v2/evals/agent-results/runs/artifacts/**/case.yaml
 courses.json
+!docs/v2/evals/agent-results/runs/artifacts/**/courses.json
 transcript_codes.txt
 .case.local.yaml
 case.local.yaml

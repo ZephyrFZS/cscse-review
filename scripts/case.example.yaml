@@ -34,7 +34,7 @@ delivery_manifest:
     phase: post
   - role: statement
     name: 个人陈述
-    path: "01_提交材料/个人陈述.docx"
+    path: "01_提交材料/个人陈述申请及相关证明材料.docx"
     required: true
     phase: post
   - role: submit_guide

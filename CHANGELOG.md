@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] V2.5 product validation (local worktree)
+
+### Fixed
+- V25-02: `purpose=final` 完整 Word 不再因 `task_type=partial|single` 跳过目录证据与授课型 `courses[]` 闸门；`delivery=已完成` 整包 manifest 检查与 task 标签解耦。
+
+### Added
+- Fixtures 57–60；E01 正向数据集重建；E01-negative；operator-handoff 人工实测清单。
+- Deterministic suite: **101 passed / 60 fixtures**（本机）。
+
+### Not done (honest)
+- L4 Agent A/B/C、WorkBuddy/QoderWork 实测；未 push / 未 Release。
+
+
 格式参考 Keep a Changelog。版本号为仓库发布标签，**不等于**留服官方能力认证。
 
 ## [Unreleased]

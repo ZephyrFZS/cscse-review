@@ -1,0 +1,24 @@
+来源页：https://yjwb.seiee.sjtu.edu.cn/yjwb/info/13564.htm
+标题：计算机系计算机科学与技术学术硕士培养方案
+页面标注日期：2018-03-14
+（主站直连超时；以下摘录来自对该官方 URL 的公开索引抓取，课号与课名以页面公开文本为准。）
+
+培养目标：掌握坚实的计算机科学与技术基础理论知识；系统分析、设计与开发能力；能承担科研/工程/教学。
+学习年限：一般为 2～3 年，最长不超过 3.5 年。
+学分：总学分≥30，其中 GPA 统计源课程学分≥16；至少修两门英语授课课程。
+学位论文：参与导师科研项目；完成学位论文（学术型硕士规定）。
+
+课程设置摘录（计算机科学与技术 081200）：
+- X033522 高级数据库技术 Advanced Database Techniques 3学分 秋季
+- X033517 计算机网络 Computer Networks 秋季
+- X033525 机器学习 Machine Learning 3学分 春季
+- F033574 神经网络理论与应用 Neural Network Principles and Application 3学分 春季
+- F033572 数字图像处理 Digital Image Processing 秋季
+- F033576 IT项目管理 IT Project Management 3学分 秋季
+- X032503 计算机模式识别 Pattern Recognition 3学分 春季
+- X033524 统计学习与推理 Statistical Learning and Inference 3学分 秋季
+- CS28013 大数据算法设计与分析 Design and Analysis of Big Data Algorithms 3学分 秋季
+- X033503 高级计算机系统结构 Advanced Computer Architecture 秋季
+- X033514 计算机图形学 Computer Graphics 春季
+- F033583 互联网信息搜索与挖掘 WEB Search and Mining 2学分 春季
+- CS28007 大规模数据处理技术 large-scale data processing 3学分 春季

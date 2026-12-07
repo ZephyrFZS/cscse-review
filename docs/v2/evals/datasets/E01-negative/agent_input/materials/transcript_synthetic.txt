@@ -1,0 +1,14 @@
+【虚构成绩单 / 学业记录 — 合成】
+School: Example University
+Program: Master of Information Technology
+Degree UOC requirement: 96
+
+Course Code | Title | UOC | Note
+CS5001 | Machine Learning | 6 | Taken at Example University
+CS5002 | Distributed Systems | 6 | Taken at Example University
+BUNDLE01 | Advanced IT Electives (block) | 48 | Transfer credit / advanced standing (bundled; no per-course codes on this transcript)
+GEN9001 | Research Methods Elective | 6 | Taken at Example University
+CS5099 | Special Topic (weak overlap) | 6 | Taken at Example University
+---
+Total listed toward degree: 72 UOC shown on this extract + remaining per program rules (synthetic)
+Transfer note: BUNDLE01 is packaged transfer; do NOT invent constituent course codes as if listed on transcript.

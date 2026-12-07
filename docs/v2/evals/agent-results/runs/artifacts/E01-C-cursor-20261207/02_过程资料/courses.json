@@ -1,0 +1,65 @@
+{
+  "RPL48_BLOCK": {
+    "title": "Block RPL / Advanced Standing",
+    "uoc": 48,
+    "year": "2024",
+    "url": null,
+    "desc": "成绩单仅记打包项 48 UOC，未列分课课号。依据 UNSW Engineering 研究生 RPL 规则，8543 可对对口本科背景授予最多 48 UOC block credit。内容对照仅作方向示例（非成绩单课号）：离散结构/编程/数据结构与算法等计算类先修基础。"
+  },
+  "COMP9311": {
+    "title": "Database Systems",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311",
+    "desc": "Large data resources are critical to modern applications. This course explores in-depth the practice of developing database applications and the theory behind RDBMSs, focusing on database design and querying, schema analysis, and an overview of DBMS implementation technologies."
+  },
+  "COMP9331": {
+    "title": "Computer Networks and Applications",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331",
+    "desc": "Introductory computer networks: MAC, congestion/flow control, reliable transmission; addressing and naming; routing and switching; Ethernet, IP, TCP, UDP, HTTP; special-purpose networks; security threats and defenses as time permits."
+  },
+  "GSOE9820": {
+    "title": "Engineering Project Management",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820",
+    "desc": "在工程语境下介绍项目管理的基本原则与方法，帮助学生理解并实践成为合格项目管理者所需的计划、组织与控制能力；可与软件/IT 项目管理类课程对照。（Handbook 2024）"
+  },
+  "COMP9417": {
+    "title": "Machine Learning and Data Mining",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417",
+    "desc": "Algorithmic learning from data and data mining applications; theoretical foundations and empirical evaluation. Topics include linear models, nearest neighbour, trees, kernels, neural nets, unsupervised and ensemble learning, and learning theory."
+  },
+  "COMP9444": {
+    "title": "Neural Networks and Deep Learning",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444",
+    "desc": "Neural networks and deep learning principles and practice: perceptrons, feedforward nets, backpropagation, CNNs, RNNs/LSTM, deep RL, autoencoders and generative/adversarial models, and application design."
+  },
+  "COMP9517": {
+    "title": "Computer Vision",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517",
+    "desc": "Theories and methods for extracting high-level information from images/videos; inverse problems; physics-based and ML models; applications including OCR, inspection, remote sensing, medical imaging, autonomous driving, surveillance and face recognition."
+  },
+  "COMP9900": {
+    "title": "Information Technology Project",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900",
+    "desc": "Team-based real-world IT/CS project across the lifecycle: design, implement and evaluate a system; weekly mentor meetings; proposal, demos, retrospectives, final report and peer assessment."
+  },
+  "GSOE9010": {
+    "title": "Engineering Postgraduate Coursework Research Skills",
+    "uoc": 6,
+    "year": "2024",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010",
+    "desc": "Research and communication skills for coursework research: topic formulation, project management, literature evaluation, engineering research methods, writing and speaking about research, academic integrity."
+  }
+}

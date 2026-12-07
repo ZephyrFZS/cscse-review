@@ -1,4 +1,4 @@
-# 可执行评测数据集（V24-05）
+# 可执行评测数据集（V2.5）
 
 与 `cases/` 剧本不同：本目录提供**标准输入**与**密封参考答案**。
 
@@ -8,6 +8,12 @@
 | `*/sealed_reference/` | **仅人工审核者** | 参考事实与评分；**禁止**粘贴进被测会话 |
 | `*/SCORE.md` | 审核者 | 六项指标与 MUST 勾选 |
 
-实施顺序：E01 → E05/E06 → E02–E04。
+| 案例 | 状态 |
+|------|------|
+| **E01** | 正向：UNSW 8543 + 48 UOC RPL（真实课号/来源已核查） |
+| **E01-negative** | 原缺陷数据（72/96 + 虚构课号）→ 预期阻断 |
+| E05 | 目标模糊（含课程信号摘录） |
+| E06 | 缺材料→恢复（阶段 2 复用 E01 materials） |
+| E02–E04 | 仍多为剧本，完整数据集待补 |
 
-运行步骤见 [../operator-checklist-v24.md](../operator-checklist-v24.md)。
+人工跑法：[../operator-handoff/V25-OPERATOR-RUNBOOK.md](../operator-handoff/V25-OPERATOR-RUNBOOK.md)。

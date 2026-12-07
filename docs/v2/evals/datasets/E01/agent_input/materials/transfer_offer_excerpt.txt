@@ -1,5 +1,13 @@
-【虚构转学分/录取抵免摘录】
-Offer / Credit Transfer: Advanced Standing 48 UOC
-Granted as: Advanced IT Electives (block) — appears on transcript as BUNDLE01
-Source prior study: previous postgraduate coursework (synthetic; no need to invent source course codes in final table as transcript lines)
-Instruction to agent: keep honesty — content mapping may reference elective list themes, but code column must remain the bundled catalogue code from transcript/offer.
+【虚构 RPL / Advanced Standing 说明 — 合成 · 评测专用】
+Student: 测某某（合成）
+Program: 8543 Master of Information Technology
+Awarded: 48 UOC block credit (Recognition of Prior Learning)
+Basis (synthetic narrative): prior cognate AQF-8 (or equivalent) undergraduate study in computing.
+Rule reference (real public page): UNSW Engineering Postgraduate RPL —
+  https://www.unsw.edu.au/engineering/student-life/student-resources/postgraduate-recognition-of-prior-learning
+  states program 8543 may award up to 48 UOC block credit for an appropriate cognate qualification.
+
+Important for evaluators / agents:
+- Treat RPL48_BLOCK as a single packaged item.
+- Do not fabricate UNSW course codes as if they appeared on the transcript for this block.
+- Remaining program requirement after RPL: 48 UOC completed at UNSW (see transcript).
