@@ -2,7 +2,7 @@
 
 <div align="center">
   <h3>留服专业复核材料助手</h3>
-  <p>开源 Agent Skill：协助整理留服（CSCSE）学历认证「专业领域 / 一级学科」复核材料。<br>覆盖本科、硕士、博士 · 支持 Cursor / Codex / Claude Code</p>
+  <p>开源 Agent Skill：协助整理留服（CSCSE）学历认证「专业领域 / 一级学科」复核材料。<br>覆盖本科、硕士、博士 · 主路径 Cursor / Codex / Claude Code（其他客户端见下文，未实测不宣称兼容）</p>
   <p><em>留学生留服复核救命锦囊✨第一次认证多半是国外专业直译，考公考编 / 入职却要国内一级学科？</em></p>
 </div>
 
@@ -19,6 +19,7 @@
 
 - [它是什么](#它是什么)
 - [安装](#安装)
+- [客户端与降级](#客户端与降级)
 - [第一次使用：适不适合你](#第一次使用适不适合你)
 - [`/cscse-review`：留服专业复核材料](#cscse-review留服专业复核材料)
 - [事实边界](#事实边界)
@@ -91,9 +92,35 @@ git clone https://github.com/ZephyrFZS/cscse-review.git ~/.claude/skills/cscse-r
 cd /path/to/cscse-review/scripts
 pip install python-docx pyyaml
 cp case.example.yaml case.yaml   # 先复制示例再改成你的内容
-python3 check_consistency.py case.yaml --allowed 你的课号1,你的课号2
+python3 check_consistency.py case.yaml --allowed 你的课号1,你的课号2 --strict
 python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材料.docx
 ```
+
+## 客户端与降级
+
+### 已文档化主路径 vs 候选
+
+| 状态 | 客户端 | 含义 |
+|------|--------|------|
+| 主路径 | Cursor、OpenAI Codex、Claude Code | 安装目录与用法写在上文；作者环境可跑脚本测试。**不等于**每台机器、每次对话都已做完整 Agent 评测 |
+| 候选 | 腾讯 WorkBuddy、阿里 QoderWork、豆包等 | 产品规划里希望降低门槛；WorkBuddy 公开文档支持上传含 `SKILL.md` 的 ZIP，但**本仓库未做端到端兼容验收**，不能写「已支持」 |
+
+能力细表与 Agent 话术见 [`references/client-adapters.md`](references/client-adapters.md)。
+
+### 「降级」是什么（给普通人）
+
+AI 所在的 App **不一定**能上网查官网、不一定能跑 Python、不一定能直接给你 Word 文件。这时会**降级**：
+
+- 仍然按同一套诚实规则帮你整理（不编造课号、不保证通过）；  
+- 但可能只给你 **Markdown/文本草稿**，并标明 **「部分完成」**；  
+- **不会**假装「已经程序校验通过」或「Word 终稿已交付」。
+
+| 缺什么 | 你会得到什么 |
+|--------|----------------|
+| 不能联网 | 请你上传官网/目录截图或 PDF，按你提供的文件写 |
+| 不能跑脚本 | 结构化文稿 + 请你稍后在电脑上跑校验（或自己对照清单） |
+| 不能生成 Word | 同等结构的文本，你自行粘贴进 Word |
+| 材料仍不齐 | 只给草稿和缺口清单，不叫你「可以交了」 |
 
 ## 第一次使用：适不适合你
 
@@ -104,7 +131,7 @@ python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材�
 | 只想改姓名、证件号等笔误，或改学习地点 / 合作办学标注 | **不要用**本 Skill，按留服系统对应复核入口自行办理 |
 | 想确认某次招考「能不能报」 | 本工具**不代替**招录单位认定；只帮整理复核材料 |
 | 学历层次是本科 / 硕士 / 博士 | 可以；流程会按层次分支 |
-| 只会用豆包等国内聊天 AI、不会用 Cursor 等 | 当前版本需先装到 Cursor / Codex / Claude Code；后续可能补充「粘贴提示词」方案 |
+| 只会用豆包等、或想用 WorkBuddy 等办公 Agent | 可先试主路径三端；国内端为**候选**（见「客户端与降级」），未验收前请按降级预期使用 |
 
 ## `/cscse-review`：留服专业复核材料
 
@@ -201,14 +228,16 @@ cscse-review/
 ├── course-sources.md             # 国外课描检索方法
 ├── qs300-course-sources.md       # 国外高校 handbook 预存链接（仅加速打开官网）
 ├── examples.md                   # 虚构样例结构
-├── references/                   # 按需加载：详细流程 / 案例 Schema / 异常 / 模糊目标
+├── references/                   # 流程 / Schema / 异常 / 模糊目标 / 客户端降级
+├── docs/v2/                      # V2 阶段记录与 evals 评测架
 ├── agents/
-│   └── openai.yaml               # Codex 等客户端元数据（若适用）
+│   └── openai.yaml               # Codex 等元数据（若适用）
 └── scripts/
-    ├── build_review_docx.py      # 可选：生成 Word
-    ├── check_consistency.py      # 可选：一致性检查
+    ├── case_validate.py          # 生产/测试共享校验
+    ├── build_review_docx.py      # 可选：生成 Word（默认严格闸门）
+    ├── check_consistency.py      # 可选：一致性检查（--strict）
     ├── case.example.yaml         # 虚构案例模板（勿填真实隐私后公开提交）
-    └── tests/                    # 虚构案例自动化测试
+    └── tests/                    # 自动化测试（含 docx 产物层）
 ```
 
 不用把上表全读完：正常使用时 AI 会按 `SKILL.md` 自动参照相关文件。

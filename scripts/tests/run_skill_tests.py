@@ -205,6 +205,17 @@ def main() -> int:
         ("v2_evals_docs", (EVALS / "README.md").is_file() and (EVALS / "coverage-matrix.md").is_file()),
         ("v2_agent_playbooks", (EVALS / "playbooks" / "P1-master-clear-target.md").is_file()),
         ("v2_baseline_compare", (EVALS / "baseline-comparison.md").is_file()),
+        (
+            "v2_client_adapters",
+            (root / "references" / "client-adapters.md").is_file()
+            and "降级" in (root / "references" / "client-adapters.md").read_text(encoding="utf-8")
+            and "client-adapters.md" in skill,
+        ),
+        (
+            "v2_no_false_compat",
+            "未宣称" in (root / "README.md").read_text(encoding="utf-8")
+            or "待验证" in (root / "references" / "client-adapters.md").read_text(encoding="utf-8"),
+        ),
     ]
 
     files = sorted(FIX.glob("*.yaml"))

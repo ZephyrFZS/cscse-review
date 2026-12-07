@@ -28,15 +28,13 @@ metadata:
 
 ## 运行环境
 
-| 客户端 | 技能目录 | 触发 |
+| 客户端 | 技能目录 | 说明 |
 |--------|----------|------|
-| Cursor Agent | `~/.cursor/skills/cscse-review` | 描述匹配或点名 |
-| OpenAI Codex | `~/.codex/skills/cscse-review` | 同上；可选 `/cscse-review` |
-| Claude Code | `~/.claude/skills/cscse-review` | 同上 |
+| Cursor / Codex / Claude Code | `~/.cursor|codex|claude/skills/cscse-review` | 文档化主路径；脚本与测试在作者环境可跑 |
+| WorkBuddy 等国内办公 Agent | 见 [references/client-adapters.md](references/client-adapters.md) | **候选**；端到端兼容**未宣称** |
 
-- 提问用普通对话（不依赖专有 UI）。  
-- 脚本：`scripts/`，当前环境 `python3`；缺依赖则提示安装。  
-- 产出：用户指定目录，或 `复核材料/01_提交材料/` + `复核材料/02_过程资料/`（含 Agent 维护的 case.yaml，Schema 见 [references/case-schema.md](references/case-schema.md)）。
+- 提问用普通对话。脚本：`scripts/`；缺 `python3`/联网/Word 时读 client-adapters **降级**，不假装校验已过。  
+- 产出：`复核材料/01_提交材料/` + `02_过程资料/`（case.yaml 见 [references/case-schema.md](references/case-schema.md)）。
 
 ## MUST（强制 — 违反则不得交付终稿）
 
@@ -74,7 +72,7 @@ metadata:
 4. 正式检索与对应：读 [references/workflow.md](references/workflow.md) 第 3–6 步；国外入口优先 [qs300-course-sources.md](qs300-course-sources.md) **预存**链接（**不是**认证论据，勿写 QS 名次）；匹配不到就向用户要大纲或立刻停（见 exceptions）。  
 5. 核对（`scripts/check_consistency.py --strict`）+ **确认点 B** → 生成（`build_review_docx.py` 默认生成前/后闸门；[templates.md](templates.md)）→ 复查上传提醒。  
 
-卡住时：关键事实不足 → L3/L4；不要用程序规则冒充语义真实性。
+卡住时：关键事实不足 → L3/L4；客户端缺能力 → 降级（部分完成），**不要**用程序规则冒充语义真实性，也**不要**在无脚本时声称「校验已通过」。
 
 ## 按需加载索引（D126）
 
@@ -91,6 +89,7 @@ metadata:
 | 虚构样例 | [examples.md](examples.md) |
 | 脚本与测试（含统一校验 `case_validate`） | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
 | 评测（L1–L3 自动化；L4 Agent 剧本） | [docs/v2/evals/](docs/v2/evals/) |
+| 客户端能力矩阵与**降级**（无网/无脚本/无 Word） | [references/client-adapters.md](references/client-adapters.md) |
 
 官方依据入口与目录核查方法见 `reference.md`；分层次写法见 `templates.md`。
 
