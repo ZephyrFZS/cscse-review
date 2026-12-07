@@ -88,7 +88,8 @@ metadata:
 | QS 高校 handbook 预存链接 | [qs300-course-sources.md](qs300-course-sources.md) |
 | 虚构样例 | [examples.md](examples.md) |
 | 脚本与测试（含统一校验 `case_validate`） | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
-| 评测（L1–L3 自动化；L4 Agent 剧本） | [docs/v2/evals/](docs/v2/evals/) |
+| 评测（L1–L3；L4 跑法见 l4-runbook） | [docs/v2/evals/](docs/v2/evals/) |
+| V2 实施总进度 | [docs/v2/PROGRESS.md](docs/v2/PROGRESS.md) |
 | 客户端能力矩阵与**降级**（无网/无脚本/无 Word） | [references/client-adapters.md](references/client-adapters.md) |
 
 官方依据入口与目录核查方法见 `reference.md`；分层次写法见 `templates.md`。

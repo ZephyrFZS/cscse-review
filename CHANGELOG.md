@@ -2,6 +2,13 @@
 
 格式参考 Keep a Changelog。版本号为仓库发布标签，**不等于**留服官方能力认证。
 
+## [Unreleased]
+
+### 文档 / 评测架
+
+- 新增 `docs/v2/PROGRESS.md` 总进度板（阶段 01–07 与发布后工作流）
+- L4 框架：`evals/l4-runbook.md`、`scorecard.md`、`QUEUE.md`、`new_l4_result.py`（仍无实测对话结果）
+
 ## [2.0.0] — 2026-12-07
 
 首个 V2 产品化发布（相对阶段 01 基线 `f072f12`）。

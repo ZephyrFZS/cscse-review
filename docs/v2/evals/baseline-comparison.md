@@ -16,13 +16,15 @@
 
 ## 未验证：Agent 对照（D141）
 
+跑法框架：[l4-runbook.md](l4-runbook.md)。结果目录：`agent-results/runs/`（当前应为空或仅有脚手架）。
+
 | 组 | 定义 | 状态 |
 |----|------|------|
 | A 普通 AI | 无本 Skill | **未执行** |
 | B Skill V1.0 | 检出 `f072f12` 或等价说明 | **未执行** |
-| C Skill V2.0 | 当前 main | **未执行** |
+| C Skill V2.0 | `v2.0.0` / 当前 main | **未执行** |
 
-未取得 L4 数据前，**不设定**「错误率下降 x%」类量化验收阈值（D144）。待 P1/P2 各至少跑通 1 次并填 [agent-results/](agent-results/) 后再写目标草案。
+未取得 L4 数据前，**不设定**「错误率下降 x%」类量化验收阈值（D144）。待最小包（P1×C + P4×C）跑通并更新 [STATUS](agent-results/STATUS.md) 后再写目标草案。
 
 ## 指标记录模板（跑 L4 时填）
 

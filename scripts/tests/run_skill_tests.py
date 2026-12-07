@@ -222,6 +222,18 @@ def main() -> int:
             and (root / "CHANGELOG.md").is_file()
             and "2.0.0" in (root / "VERSION").read_text(encoding="utf-8"),
         ),
+        (
+            "v2_progress_board",
+            (root / "docs" / "v2" / "PROGRESS.md").is_file()
+            and "L4" in (root / "docs" / "v2" / "PROGRESS.md").read_text(encoding="utf-8"),
+        ),
+        (
+            "v2_l4_runbook",
+            (EVALS / "l4-runbook.md").is_file()
+            and (EVALS / "scorecard.md").is_file()
+            and (EVALS / "agent-results" / "QUEUE.md").is_file()
+            and (ROOT / "tests" / "new_l4_result.py").is_file(),
+        ),
     ]
 
     files = sorted(FIX.glob("*.yaml"))

@@ -18,6 +18,8 @@
 
 当前发布：**v2.0.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
 
+实施总进度（阶段是否做完、L4 是否已跑）：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。
+
 ## 目录
 
 - [它是什么](#它是什么)

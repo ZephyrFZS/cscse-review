@@ -1,0 +1,41 @@
+# V2 实施总进度
+
+- 产品方案：仓库外 `cscse-review-v2-product-plan.md`（D001–D159）
+- 代码核心：https://github.com/ZephyrFZS/cscse-review
+- 当前发布：**v2.0.0**（tag / [Release](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.0.0)）
+- 本文件：阶段完成度与「已写进文档 vs 尚未实测」对照；**有阶段 changelog ≠ 上层评测已做完**
+
+## 阶段 01–07（产品实施顺序）
+
+| 阶段 | 主题 | 状态 | 文档 | 代码/发布要点 |
+|------|------|------|------|----------------|
+| 01 | 基线与差距 | ✅ | [01-baseline-gap-plan.md](01-baseline-gap-plan.md) | 基线 `f072f12`；39p/16 fixtures |
+| 02 | 核心指令与知识 | ✅ | [02-phase-changelog.md](02-phase-changelog.md) | 精简 SKILL；references 拆分 |
+| 03 | 案例与证据 | ✅ | [03-phase-changelog.md](03-phase-changelog.md) | case-schema；待核实；01/02 目录 |
+| 04 | 校验与生成 | ✅ | [04-phase-changelog.md](04-phase-changelog.md) | `case_validate`；build `--strict` |
+| 05 | 测试与评测架 | ✅（L1–L3） | [05-phase-changelog.md](05-phase-changelog.md) | fixtures→24；evals 目录；**L4 未跑** |
+| 06 | 客户端与降级 | ✅（文档） | [06-phase-changelog.md](06-phase-changelog.md) | client-adapters；候选未验收 |
+| 07 | README 与发布 | ✅ | [07-phase-changelog.md](07-phase-changelog.md) | VERSION / CHANGELOG；Release v2.0.0 |
+
+发布时确定性回归：`63 passed, 0 failed, 24 total`（见根目录 [CHANGELOG.md](../../CHANGELOG.md)）。
+
+## 发布后进行中
+
+| 工作流 | 状态 | 入口 |
+|--------|------|------|
+| **L4 Agent 评测框架** | 🟡 框架已搭、对话**未执行** | [evals/l4-runbook.md](evals/l4-runbook.md) |
+| L4 实测填表 | ⬜ 未开始 | [evals/agent-results/STATUS.md](evals/agent-results/STATUS.md) |
+| 国内端（WorkBuddy 等）实测 | ⬜ 未开始 | [../references/client-adapters.md](../references/client-adapters.md) |
+| 短学制等覆盖缺口 | ⬜ 见覆盖矩阵 ☐ | [evals/coverage-matrix.md](evals/coverage-matrix.md) |
+
+## 文档是否已随更新
+
+| 更新类型 | 是否已落文档 |
+|----------|----------------|
+| 各阶段做了什么 | ✅ `docs/v2/0x-phase-changelog.md` |
+| 版本与 Release 说明 | ✅ `VERSION`、`CHANGELOG.md`、GitHub Release |
+| README 用户路径/降级/未验收客户端 | ✅ 根 `README.md` |
+| 单页总进度（本文件） | ✅ 本轮补齐（此前分散在各 changelog） |
+| L4 跑法与记分板 | ✅ 本轮搭框架（见 evals） |
+
+**诚实边界：** 阶段文档写的是「仓库改了什么」；Agent 是否在真实对话里遵守规则，只能看 L4 结果表，不能看脚本全绿代替。
