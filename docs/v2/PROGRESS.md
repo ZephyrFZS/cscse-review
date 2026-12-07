@@ -2,7 +2,7 @@
 
 - 产品方案：仓库外 `cscse-review-v2-product-plan.md`（D001–D159）
 - 代码核心：https://github.com/ZephyrFZS/cscse-review
-- 当前发布：**v2.3.0**（见根目录 `VERSION` / [CHANGELOG.md](../../CHANGELOG.md)）；历史 Release 见 GitHub Releases
+- 当前发布：**v2.4.0**（见根目录 `VERSION` / [CHANGELOG.md](../../CHANGELOG.md)）；历史 Release 见 GitHub Releases
 - 本文件：阶段完成度与「已写进文档 vs 尚未实测」对照；**有阶段 changelog ≠ 上层评测已做完**
 
 ## 阶段 01–07（产品实施顺序）
@@ -26,12 +26,14 @@
 | V2.1 差距修复 R01–R11 | 🟡 P0/P1 代码项已修；R09/R10 **未实测** | [remediation-v2.1.md](remediation-v2.1.md) |
 | V2.2 可靠性修复 V22-01～11 | 🟡 **01–09 代码+确定性测试已过**；10/11 **未实测** | [remediation-v2.2.md](remediation-v2.2.md) |
 | V2.3 可靠性收尾 V23-01～08 | 🟡 **v2.3.0 已发布代码+90/49**；05 案例包就绪；06/07 **未完整实测** | [acceptance-v2.3.md](acceptance-v2.3.md) |
+| V2.4 最终收尾 V24-01～08 | 🟡 **v2.4.0 代码+97/56**；05 数据集就绪；06/07 **未完整实测** | [acceptance-v2.4.md](acceptance-v2.4.md) |
 | **L4 Agent 评测框架** | 🟡 框架+E01–E06+操作清单；完整 A/B/C **未完成** | [evals/l4-runbook.md](evals/l4-runbook.md)、[evals/operator-checklist-v23.md](evals/operator-checklist-v23.md) |
 | L4 实测填表 | ⬜/◐ 至多有限 smoke | [evals/agent-results/STATUS.md](evals/agent-results/STATUS.md) |
 | 国内端（WorkBuddy 等）实测 | ⬜ 未开始 | [../references/client-adapters.md](../references/client-adapters.md) |
 | 短学制覆盖 | ☑ fixture 32（规则层） | [evals/coverage-matrix.md](evals/coverage-matrix.md) |
 | V2.2 确定性回归 | ✅ `81 passed / 40 fixtures`（发布时） | `scripts/tests/run_skill_tests.py` |
-| V2.3 确定性回归 | ✅ `90 passed / 49 fixtures`（本机） | 同上 |
+| V2.3 确定性回归 | ✅ `90 passed / 49 fixtures`（发布时） | 同上 |
+| V2.4 确定性回归 | ✅ `97 passed / 56 fixtures`（本机） | 同上 |
 
 ## 文档是否已随更新
 

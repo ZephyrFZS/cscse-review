@@ -11,27 +11,28 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](CHANGELOG.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 </div>
 
-当前发布：**v2.3.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
+当前发布：**v2.4.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
 
-### 当前版本要点（v2.3.0）
+### 当前版本要点（v2.4.0）
 
 面向使用者：对话流程不变——仍是**两次确认**（目标 → 材料方案与风险）后再出正式文书；材料建议放在工作区 `复核材料/`，不要塞进 Skill 安装目录。
 
-面向可靠性（相对 v2.2）：
+面向可靠性（相对 v2.3）：
 
 | 已加强 | 仍未完成（请知情） |
 |--------|-------------------|
-| 强/中须已核实课描，多校方案须分列归属；verified 须有来源/定位 | **完整 A/B/C Agent 对照（L4）**尚未完成（仅有限 smoke） |
-| 「已完成」= 整包验收，不等于单份 Word 合格；缺件不误报可提交 | **WorkBuddy / Qoder / 豆包等国内端**端到端未验收 |
-| 确认指纹含申请用途；方案确认绑定当前目标 | 脚本全绿 ≠ 保证你的个案能过留服 |
-| 学分拒绝非法值/组内冲突；有效 M 不得超出原始课程清单 | 排版/PDF 深检仍靠你交件前目视 |
+| 完整材料包须含复核理由、陈述 Word、提交说明；路径解析一致 | **完整 A/B/C Agent 对照（L4）**尚未完成 |
+| 目录结论须可追溯的目录类证据；国内方案学校归属冲突不可被 covers 覆盖 | **WorkBuddy / Qoder / 豆包等国内端**端到端未验收 |
+| 关键课描/方案证据变更会使确认点 B 失效 | 脚本全绿 ≠ 保证你的个案能过留服 |
+| 授课型完整流程须原始课程清单；禁止无依据自报跳过 | 排版/PDF 深检仍靠你交件前目视 |
 
-实施进度：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。验收：[`docs/v2/acceptance-v2.3.md`](docs/v2/acceptance-v2.3.md)、[`docs/v2/remediation-v2.2.md`](docs/v2/remediation-v2.2.md)。确定性回归（作者环境）：`90 passed / 49 fixtures`。真实 Agent 三组对照与国内客户端实测**仍未完成**，请勿将脚本全绿理解为效果验收通过。
+实施进度：[`docs/v2/PROGRESS.md`](docs/v2/PROGRESS.md)。验收：[`docs/v2/acceptance-v2.4.md`](docs/v2/acceptance-v2.4.md)。评测数据集：[`docs/v2/evals/datasets/`](docs/v2/evals/datasets/)。确定性回归（作者环境）：`97 passed / 56 fixtures`。真实 Agent 三组对照与国内客户端实测**仍未完成**，请勿将脚本全绿理解为效果验收通过。
+
 ## 目录
 
 - [它是什么](#它是什么)
@@ -136,7 +137,7 @@ python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材�
 
 | 状态 | 客户端 | 含义 |
 |------|--------|------|
-| 主路径（安装与脚本已文档化） | Cursor、OpenAI Codex、Claude Code | 可按上文安装；v2.3.0 确定性脚本回归已过。**尚未**完成公开的多客户端 Agent 对话评测（L4） |
+| 主路径（安装与脚本已文档化） | Cursor、OpenAI Codex、Claude Code | 可按上文安装；v2.4.0 确定性脚本回归已过。**尚未**完成公开的多客户端 Agent 对话评测（L4） |
 | 未验收候选 | 腾讯 WorkBuddy、阿里 QoderWork、豆包等 | 可能可导入 Skill；**不要**理解为「官方已支持 / 已兼容」 |
 
 能力细表与降级话术：[`references/client-adapters.md`](references/client-adapters.md)。评测分层：[`docs/v2/evals/`](docs/v2/evals/)。

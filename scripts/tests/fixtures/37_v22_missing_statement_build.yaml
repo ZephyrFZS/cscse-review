@@ -12,7 +12,7 @@ confirmations:
     fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
-    fingerprint: ffe7f94947bb8b58
+    fingerprint: 111409d8d111b042
 applicant:
   name_zh: 测
   name_en: T
@@ -45,6 +45,13 @@ evidence:
   status: verified
   locator: 正文/课程设置（示意）
   school: A
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
 allowed_codes:
 - CS1
 mappings:
@@ -63,15 +70,20 @@ credit_required: 96
 courses:
 - code: CS1
   credits: 6
-catalogue_checked: true
 delivery_manifest:
-- name: 复核理由
+- role: review_reason
+  name: 复核理由
   path: 01_提交材料/复核理由.txt
   required: true
-  present: true
   phase: post
-- name: 个人陈述Word
+- role: statement
+  name: 个人陈述
   path: 01_提交材料/个人陈述.docx
   required: true
-  present: true
   phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post
+catalogue_evidence_id: E_CAT

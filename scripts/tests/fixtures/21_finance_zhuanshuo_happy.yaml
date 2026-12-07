@@ -1,15 +1,14 @@
-# 正向：金融专硕（0251），非计算机场景
 case_id: 21_finance_zhuanshuo_happy
 expect: pass
 degree_level: 硕士
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
-catalogue_year: "2022"
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
 cert_within_12_months: true
 purpose: 入职资格审核
 request:
   discipline: 金融
   foreign_major_zh_literal: 金融科技
-  discipline_code: "0251"
+  discipline_code: '0251'
   degree_type: 专硕
   target_major: 金融（金融科技）
   cross_faculty_confirmed: false
@@ -18,22 +17,24 @@ foreign:
   program: Master of FinTech
   total_uoc: 60
 domestic:
-  - name: 示例985商学院
-    level: 硕士
-    plan_code: "0251"
-    plan_title: 金融专业学位硕士研究生培养方案
-allowed_codes: [FIN501, FIN502]
+- name: 示例985商学院
+  level: 硕士
+  plan_code: '0251'
+  plan_title: 金融专业学位硕士研究生培养方案
+allowed_codes:
+- FIN501
+- FIN502
 mappings:
-  - code: FIN501
-    title_zh: 公司金融
-    mode: 国外修读
-    strength: 强
-    domestic_0: 公司金融（课号）
-  - code: FIN502
-    title_zh: 金融市场
-    mode: 国外修读
-    strength: 中
-    domestic_0: 金融市场学（课号）
+- code: FIN501
+  title_zh: 公司金融
+  mode: 国外修读
+  strength: 强
+  domestic_0: 公司金融（课号）
+- code: FIN502
+  title_zh: 金融市场
+  mode: 国外修读
+  strength: 中
+  domestic_0: 金融市场学（课号）
 credit_sum: 60
 credit_required: 60
 personal_statement: 申请补充专业领域为金融，并将专业名称调整为金融（金融科技）。

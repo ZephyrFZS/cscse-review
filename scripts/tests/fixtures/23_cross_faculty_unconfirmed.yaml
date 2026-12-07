@@ -11,7 +11,7 @@ confirmations:
     fingerprint: eef6cf6292ff5b1e
   package_risk:
     confirmed: true
-    fingerprint: 34cf85bc24aeeab0
+    fingerprint: 26536b56f8b8c7ef
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -28,6 +28,13 @@ evidence:
   type: transcript
   source: y.pdf
   status: verified
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
 domestic:
 - name: 示例校
   level: 硕士
@@ -47,15 +54,20 @@ expect_error: cross_faculty
 courses:
 - code: CS1
   credits: 6
-catalogue_checked: true
 delivery_manifest:
-- name: 复核理由
+- role: review_reason
+  name: 复核理由
   path: 01_提交材料/复核理由.txt
   required: true
-  present: true
   phase: post
-- name: 个人陈述Word
+- role: statement
+  name: 个人陈述
   path: 01_提交材料/个人陈述.docx
   required: true
-  present: true
   phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post
+catalogue_evidence_id: E_CAT

@@ -11,7 +11,7 @@ confirmations:
     fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
-    fingerprint: ffe7f94947bb8b58
+    fingerprint: 00621d9b17d9b66d
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -45,6 +45,13 @@ evidence:
   source: planB
   status: verified
   locator: 正文/课程设置（示意）
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
 allowed_codes:
 - CS1
 mappings:
@@ -68,6 +75,7 @@ personal_statement: 申请补充专业领域为计算机科学与技术。
 review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
 credit_required: 96
-expect_error: delivery_status
+expect_error: 草稿
 credit_basis: mappings_only
-catalogue_checked: true
+credit_basis_note: 测试
+catalogue_evidence_id: E_CAT

@@ -1,4 +1,3 @@
-# V22-06：无法解析的学分数值不得静默跳过
 case_id: 39_v22_illegal_credits
 expect: fail
 expect_error: 无法解析学分
@@ -7,7 +6,7 @@ catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
 cert_within_12_months: true
 request:
   discipline: 计算机科学与技术
-  discipline_code: '0812'
+  discipline_code: 0812
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
 domestic:

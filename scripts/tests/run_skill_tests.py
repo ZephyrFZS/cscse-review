@@ -259,9 +259,9 @@ def main() -> int:
             "v2_release_files",
             (root / "VERSION").is_file()
             and (root / "CHANGELOG.md").is_file()
-            and "2.3.0" in (root / "VERSION").read_text(encoding="utf-8")
-            and "2.3.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
-            and (root / "docs" / "v2" / "acceptance-v2.3.md").is_file(),
+            and "2.4.0" in (root / "VERSION").read_text(encoding="utf-8")
+            and "2.4.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
+            and (root / "docs" / "v2" / "acceptance-v2.4.md").is_file(),
         ),
         (
             "v2_progress_board",

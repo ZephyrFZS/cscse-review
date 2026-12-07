@@ -1,4 +1,3 @@
-# V22-07：present=true 但文件不存在 → delivery_files 闸门失败
 case_id: 40_v22_delivery_present_lie
 expect: fail
 expect_error: 文件不存在

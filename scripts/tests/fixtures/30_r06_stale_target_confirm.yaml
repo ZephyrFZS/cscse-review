@@ -12,7 +12,7 @@ confirmations:
     fingerprint: '0000000000000000'
   package_risk:
     confirmed: true
-    fingerprint: dbf8014a7146d704
+    fingerprint: 8974bff02e7a349e
 request:
   discipline: 软件工程
   discipline_code: 0835
@@ -46,6 +46,13 @@ evidence:
   source: planB
   status: verified
   locator: 正文/课程设置（示意）
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
 allowed_codes:
 - CS1
 mappings:
@@ -63,16 +70,22 @@ personal_statement: 申请补充专业领域为软件工程。
 review_reason: 申请补充专业领域为软件工程。
 credit_sum: 96
 credit_required: 96
-catalogue_checked: true
 delivery_manifest:
-- name: 复核理由
+- role: review_reason
+  name: 复核理由
   path: 01_提交材料/复核理由.txt
   required: true
-  present: true
   phase: post
-- name: 个人陈述Word
+- role: statement
+  name: 个人陈述
   path: 01_提交材料/个人陈述.docx
   required: true
-  present: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
   phase: post
 credit_basis: mappings_only
+credit_basis_note: 测试夹具示意
+catalogue_evidence_id: E_CAT

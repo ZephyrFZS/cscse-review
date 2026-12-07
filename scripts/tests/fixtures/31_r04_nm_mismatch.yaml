@@ -1,26 +1,27 @@
-# R04：自报 M 把待核实算进去 → 应失败
 case_id: 31_r04_nm_mismatch
 expect: fail
-expect_error: "m_mapped"
+expect_error: m_mapped
 degree_level: 硕士
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
 cert_within_12_months: true
 request:
   discipline: 教育学
-  discipline_code: "0401"
+  discipline_code: '0401'
   degree_type: 学硕
 domestic:
-  - name: A
-    level: 硕士
-    plan_code: "0401"
-allowed_codes: [ED1, ED2]
+- name: A
+  level: 硕士
+  plan_code: '0401'
+allowed_codes:
+- ED1
+- ED2
 mappings:
-  - code: ED1
-    strength: 强
-    domestic_0: 教育学原理
-  - code: ED2
-    strength: 待核实
-    domestic_0: "—"
+- code: ED1
+  strength: 强
+  domestic_0: 教育学原理
+- code: ED2
+  strength: 待核实
+  domestic_0: —
 n_courses: 2
 m_mapped: 2
 personal_statement: 申请补充专业领域为教育学。

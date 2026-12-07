@@ -20,16 +20,27 @@ confirmations:
     fingerprint: ""   # 用户确认 B 后写入 compute_package_fingerprint()
 risk_flags: []
 # short_program: {kind: official_short, note: "录取通知载明 1.5 年制（示意）"}
+# 生成前不要假报 present/已完成；整包验收后再标已完成
 delivery_manifest:
   - name: 过程-case
-    path: "复核材料/02_过程资料/case.yaml"
+    path: "02_过程资料/case.yaml"
     required: true
     present: false
     phase: pre
-  - name: 提交-陈述Word
-    path: "复核材料/01_提交材料/个人陈述.docx"
+  - role: review_reason
+    name: 复核理由
+    path: "01_提交材料/复核理由.txt"
     required: true
-    present: false
+    phase: post
+  - role: statement
+    name: 个人陈述
+    path: "01_提交材料/个人陈述.docx"
+    required: true
+    phase: post
+  - role: submit_guide
+    name: 提交说明
+    path: "01_提交材料/提交说明.txt"
+    required: true
     phase: post
 output_dirs:
   submit: "复核材料/01_提交材料"
@@ -43,6 +54,7 @@ applicant:
   sign_date: "2026年1月1日"
 catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
 catalogue_year: "2022"
+catalogue_evidence_id: E_CAT
 purpose: 拟参加公务员及事业单位编制考试
 request:
   discipline: 计算机科学与技术
@@ -112,6 +124,13 @@ evidence:
     excerpt: "学术硕士课程…（示意）"
     locator: "课程设置"
     school: 上海交通大学
+    status: verified
+  - id: E_CAT
+    type: catalogue
+    source: "https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
+    year_or_version: "2022"
+    excerpt: "计算机科学与技术（一级学科）"
+    locator: "目录正文 0812"
     status: verified
 facts:
   - text: "国外项目为 Master of Information Technology"

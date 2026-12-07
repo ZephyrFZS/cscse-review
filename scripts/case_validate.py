@@ -154,6 +154,25 @@ def compute_package_fingerprint(case: dict) -> str:
             }
         )
     n, mcount = compute_nm(case)
+    # 关键证据（课描/方案/目录）状态与内容摘要变更使 B 失效（V24-03）；不含普通路径别名无关项
+    crit_ev = []
+    for e in case.get("evidence") or []:
+        if not isinstance(e, dict):
+            continue
+        et = (e.get("type") or "").strip()
+        if et not in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES | CATALOGUE_TYPES:
+            continue
+        crit_ev.append(
+            {
+                "id": str(e.get("id") or "").strip(),
+                "type": et,
+                "status": str(e.get("status") or "").strip(),
+                "source": str(e.get("source") or "").strip(),
+                "excerpt": str(e.get("excerpt") or "").strip()[:120],
+                "locator": str(e.get("locator") or "").strip()[:80],
+            }
+        )
+    crit_ev.sort(key=lambda x: x["id"])
     payload = {
         "target_fp": compute_target_fingerprint(case),
         "domestic": domestic,
@@ -163,6 +182,7 @@ def compute_package_fingerprint(case: dict) -> str:
         "nm": [n, mcount],
         "credit_sum": case.get("credit_sum"),
         "credit_required": case.get("credit_required"),
+        "crit_ev": crit_ev,
     }
     risk_flags = case.get("risk_flags") or case.get("risks")
     if risk_flags:
@@ -176,11 +196,49 @@ def _evidence_has_source(ev: dict) -> bool:
 
 
 def _evidence_locatable(ev: dict) -> bool:
-    return bool(
-        str(ev.get("locator") or "").strip()
-        or str(ev.get("excerpt") or "").strip()
-        or str(ev.get("year_or_version") or "").strip()
-    )
+    """年份单独不足；须有 locator 或摘录（V24-02）。"""
+    return bool(str(ev.get("locator") or "").strip() or str(ev.get("excerpt") or "").strip())
+
+
+CATALOGUE_TYPES = {
+    "catalogue",
+    "catalogue_entry",
+    "moe_catalogue",
+    "目录",
+    "学科目录",
+    "official_catalogue",
+}
+
+# 完整材料包必需角色（full 任务；可用 role 或名称/路径关键词推断）
+PACKAGE_REQUIRED_ROLES = ("review_reason", "statement", "submit_guide")
+
+
+def _infer_delivery_role(item: dict) -> str:
+    role = str(item.get("role") or "").strip().lower()
+    if role:
+        return role
+    blob = f"{item.get('name') or ''} {item.get('path') or ''}"
+    if any(k in blob for k in ("复核理由", "review_reason", "理由.txt")):
+        return "review_reason"
+    if any(k in blob for k in ("个人陈述", "陈述", "statement", ".docx")):
+        return "statement"
+    if any(k in blob for k in ("提交说明", "上传", "submit", "清单")):
+        return "submit_guide"
+    return ""
+
+
+def resolve_delivery_path(path: str, base_dir=None):
+    """统一相对/绝对路径；避免 base 已是「复核材料」时再拼接同名前缀。"""
+    from pathlib import Path
+
+    p = Path(str(path))
+    if p.is_absolute():
+        return p
+    base = Path(base_dir) if base_dir else Path(".")
+    parts = p.parts
+    if parts and parts[0] == "复核材料" and base.name == "复核材料":
+        p = Path(*parts[1:]) if len(parts) > 1 else Path(".")
+    return (base / p).resolve() if base.exists() else (base / p)
 
 
 def _domestic_school_name(case: dict, key: str) -> str:
@@ -195,19 +253,26 @@ def _domestic_school_name(case: dict, key: str) -> str:
 
 
 def _plan_covers_school(ev: dict, *, key: str, school: str, require_attribution: bool) -> bool:
-    """培养方案证据是否归属到指定国内列。多校有效列时禁止无归属泛化证据冒充。"""
-    covers = ev.get("covers") or []
-    if key in covers or key.replace("domestic_", "domestic[") in covers:
-        return True
-    idx = key.replace("domestic_", "")
-    if f"domestic_{idx}" in covers or f"domestic[{idx}]" in covers:
-        return True
+    """培养方案证据是否归属到指定国内列。显式学校冲突时 covers 不得覆盖（V24-02）。"""
     ev_school = str(ev.get("school") or ev.get("university") or "").strip()
     if school and ev_school:
-        return ev_school == school or school in ev_school or ev_school in school
+        school_ok = ev_school == school or school in ev_school or ev_school in school
+        if not school_ok:
+            return False
+    covers = ev.get("covers") or []
+    idx = key.replace("domestic_", "").replace("domestic[", "").replace("]", "")
+    cover_hit = (
+        key in covers
+        or key.replace("domestic_", "domestic[") in covers
+        or f"domestic_{idx}" in covers
+        or f"domestic[{idx}]" in covers
+    )
+    if cover_hit:
+        return True
+    if school and ev_school:
+        return True
     if require_attribution:
         return False
-    # 单列场景：允许未标注 school 的方案证据
     return not ev_school or not school
 
 
@@ -371,7 +436,7 @@ def validate_case(
                         f"evidence: verified 课描/方案证据缺少 locator/excerpt/版本定位（id={eid}）"
                     )
 
-        # 目录证据：已完成必须可追溯；final 有 ID 则校验状态与类型
+        # 目录证据：已完成须可追溯条目（catalogue_checked 布尔值不足，V24-02）
         cat_eid = str(case.get("catalogue_evidence_id") or "").strip()
         if cat_eid:
             ev = by_id.get(cat_eid)
@@ -382,9 +447,18 @@ def validate_case(
                     errs.append(f"evidence_ref: 目录证据未 verified id={cat_eid}")
                 if not _evidence_has_source(ev):
                     errs.append(f"evidence_ref: 目录证据缺少 source id={cat_eid}")
-        elif delivery == "已完成" and not case.get("catalogue_checked"):
+                et = (ev.get("type") or "").strip()
+                if et not in CATALOGUE_TYPES:
+                    errs.append(
+                        f"evidence_ref: 目录证据类型不适用 type={et!r} id={cat_eid}"
+                        f"（须为 catalogue/目录 等，不能用成绩单/认证书冒充）"
+                    )
+                if purpose == "final" and not _evidence_locatable(ev):
+                    errs.append(f"evidence_ref: 目录证据缺少条目定位/摘录 id={cat_eid}")
+        elif delivery == "已完成" or (purpose == "final" and full_final and task == "full"):
             errs.append(
-                "evidence: 已完成须 catalogue_evidence_id 或 catalogue_checked=true（目录结论须可追溯）"
+                "evidence: 正式目录结论须 catalogue_evidence_id 指向已核实目录类证据"
+                "（仅 catalogue_checked=true 不足）"
             )
 
         for fact in case.get("facts") or []:
@@ -564,22 +638,44 @@ def validate_case(
     elif case.get("require_allowed_codes"):
         errs.append("transcript_setup: 缺少 allowed_codes / --allowed（终稿须提供成绩单课号集合）")
 
-    # 授课型正式案例：有映射时应有 courses[]（研究型/明确 mappings_only 除外）
+    # 授课型原始清单（V24-04）：禁止无依据自报 mappings_only / research_track 绕过
     courses = case.get("courses")
-    if (
-        purpose == "final"
-        and full_final
-        and level in {"本科", "硕士"}
-        and not (case.get("modules") or [])
-        and not case.get("research_track")
-        and str(case.get("credit_basis") or "").strip() != "mappings_only"
-        and (case.get("mappings") or [])
-        and not (isinstance(courses, list) and courses)
-    ):
-        errs.append(
-            "credits: 正式授课型案例缺少 courses[] 原始修读清单（研究型请标 research_track/modules；"
-            "仅映射统计请设 credit_basis=mappings_only）"
-        )
+    has_courses = isinstance(courses, list) and bool(courses)
+    maps_list = [m for m in (case.get("mappings") or []) if isinstance(m, dict)]
+    taught_codes = any(str(m.get("code") or "").strip() for m in maps_list)
+    cb = str(case.get("credit_basis") or "").strip()
+    rt = bool(case.get("research_track"))
+    modules = case.get("modules") or []
+    if purpose == "final" and full_final and level in {"本科", "硕士"} and task == "full":
+        if cb == "mappings_only":
+            if not str(case.get("credit_basis_note") or "").strip():
+                errs.append(
+                    "credits: credit_basis=mappings_only 须填写 credit_basis_note 依据，"
+                    "不得无故跳过 courses[]"
+                )
+        elif rt:
+            has_research_ev = any(
+                (e.get("type") or "").strip() in {"research_proof", "论文", "研究证明", "thesis"}
+                and (e.get("status") or "").strip() == "verified"
+                for e in (case.get("evidence") or [])
+                if isinstance(e, dict)
+            )
+            if not modules and not has_research_ev:
+                errs.append(
+                    "credits: research_track 须有 modules 或 verified 研究类证据，不得空壳跳过 courses[]"
+                )
+            if taught_codes and not has_courses:
+                errs.append(
+                    "credits: research_track 仍含授课映射课号时须提供 courses[]（或去掉课号映射）"
+                )
+        elif taught_codes and not has_courses and not modules:
+            errs.append(
+                "credits: 正式授课型完整流程缺少 courses[] 原始修读清单"
+            )
+        elif not maps_list and not modules and not rt:
+            errs.append(
+                "credits: 完整授课型案例缺少 mappings 或培养环节，不得空壳标正式完成"
+            )
 
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)
@@ -595,7 +691,8 @@ def validate_case(
                     f"nm: {label} 中 N/M={tn}/{tm} 与统计 {n_stat}/{m_stat} 不一致"
                 )
 
-    # V23-02：生成前只查 pre；已完成须有整包清单（Word 合格 ≠ 整包完成）
+    # V24-01：生成前只查 pre；已完成须覆盖完整包角色（Word 合格 ≠ 整包完成）
+    # post.present 不作为生成前闸门；已完成时以角色齐全为准，真实文件由 validate_delivery_files 验收
     manifest = case.get("delivery_manifest") or []
     if need_gate and full_final:
         for item in manifest:
@@ -606,27 +703,25 @@ def validate_case(
                 errs.append(
                     f"delivery: 缺少生成前置材料 {item.get('name') or item.get('path') or item}"
                 )
-        if delivery == "已完成":
+        if delivery == "已完成" and task == "full":
             if not manifest:
                 errs.append(
                     "delivery: 已完成须非空 delivery_manifest（整包验收；单份 Word 合格不足）"
                 )
             else:
-                posts = [
-                    i
+                roles = {
+                    _infer_delivery_role(i)
                     for i in manifest
                     if isinstance(i, dict)
                     and i.get("required")
                     and str(i.get("phase") or "post").strip() == "post"
-                ]
-                if not posts:
-                    errs.append("delivery: 已完成清单缺少 phase=post 的必需交付项")
-                for item in posts:
-                    if not item.get("present"):
-                        errs.append(
-                            f"delivery: 整包未完成（post 项 present=false）："
-                            f"{item.get('name') or item.get('path')}"
-                        )
+                }
+                missing = [r for r in PACKAGE_REQUIRED_ROLES if r not in roles]
+                if missing:
+                    errs.append(
+                        "delivery: 完整材料包缺少必需项 "
+                        f"{missing}（须含复核理由/个人陈述Word/提交说明；仅 Word 不足）"
+                    )
 
     return errs
 
@@ -793,7 +888,9 @@ def extract_docx_text(path) -> str:
 
 
 def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
-    """Post-generation / package check: required post paths must be real non-empty files."""
+    """Post-generation / package check: required post paths must be real non-empty files.
+    以真实文件为准，不信任 present 自报（V24-01）。
+    """
     from pathlib import Path
 
     errs: list[str] = []
@@ -808,34 +905,43 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
         if not path:
             errs.append("delivery: required post item missing path")
             continue
-        p = Path(path)
-        if not p.is_absolute():
-            p = base / p
-        claimed = bool(item.get("present"))
+        p = resolve_delivery_path(str(path), base)
         exists = p.exists()
-        if claimed and not exists:
+        if item.get("present") and not exists:
             errs.append(f"delivery: present=true 但文件不存在 {p}")
-        if item.get("required") and not exists:
+        if not exists:
             errs.append(f"delivery: 必需文件不存在 {p}")
             continue
-        if exists and p.is_dir():
+        if p.is_dir():
             errs.append(f"delivery: 路径是目录而非文件 {p}")
             continue
-        if exists and p.is_file() and p.stat().st_size == 0:
+        if p.is_file() and p.stat().st_size == 0:
             errs.append(f"delivery: 文件为空 {p}")
             continue
-        if exists and str(p).endswith(".docx"):
+        if str(p).endswith(".docx"):
             try:
                 text = extract_docx_text(p)
                 if not (text or "").strip():
                     errs.append(f"delivery: Word 无可读正文 {p}")
             except Exception as e:  # noqa: BLE001
                 errs.append(f"delivery: 文件不可读 {p}: {e}")
-        if exists and str(p).endswith(".txt"):
+        if str(p).endswith(".txt"):
             try:
                 raw = p.read_text(encoding="utf-8")
                 if not raw.strip():
                     errs.append(f"delivery: TXT 为空 {p}")
             except Exception as e:  # noqa: BLE001
                 errs.append(f"delivery: TXT 不可读 {p}: {e}")
+    # 完整包角色（有清单时）
+    if case.get("delivery_manifest") and str(case.get("task_type") or "full").strip().lower() == "full":
+        roles = {
+            _infer_delivery_role(i)
+            for i in case.get("delivery_manifest") or []
+            if isinstance(i, dict)
+            and i.get("required")
+            and str(i.get("phase") or "post").strip() == "post"
+        }
+        missing = [r for r in PACKAGE_REQUIRED_ROLES if r not in roles]
+        if missing:
+            errs.append(f"delivery: 整包角色不完整，缺少 {missing}")
     return errs

@@ -1,15 +1,14 @@
-# 正向：教育学学硕（0401）
 case_id: 22_education_happy
 expect: pass
 degree_level: 硕士
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
-catalogue_year: "2022"
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
 cert_within_12_months: true
 purpose: 考编
 request:
   discipline: 教育学
   foreign_major_zh_literal: 教育领导力
-  discipline_code: "0401"
+  discipline_code: '0401'
   degree_type: 学硕
   target_major: 教育学（教育领导力）
 foreign:
@@ -17,22 +16,24 @@ foreign:
   program: Master of Education (Leadership)
   total_uoc: 48
 domestic:
-  - name: 示例师范985
-    level: 硕士
-    plan_code: "0401"
-    plan_title: 教育学学术型硕士研究生培养方案
-allowed_codes: [EDU601, EDU602]
+- name: 示例师范985
+  level: 硕士
+  plan_code: '0401'
+  plan_title: 教育学学术型硕士研究生培养方案
+allowed_codes:
+- EDU601
+- EDU602
 mappings:
-  - code: EDU601
-    title_zh: 教育原理
-    mode: 国外修读
-    strength: 强
-    domestic_0: 教育学原理（课号）
-  - code: EDU602
-    title_zh: 课程与教学
-    mode: 国外修读
-    strength: 中
-    domestic_0: 课程与教学论（课号）
+- code: EDU601
+  title_zh: 教育原理
+  mode: 国外修读
+  strength: 强
+  domestic_0: 教育学原理（课号）
+- code: EDU602
+  title_zh: 课程与教学
+  mode: 国外修读
+  strength: 中
+  domestic_0: 课程与教学论（课号）
 credit_sum: 48
 credit_required: 48
 personal_statement: 申请补充专业领域为教育学，并将专业名称调整为教育学（教育领导力）。

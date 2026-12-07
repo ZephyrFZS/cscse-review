@@ -10,7 +10,7 @@ confirmations:
     fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
-    fingerprint: eaf608f728947f00
+    fingerprint: 73b0d027e34157dc
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -67,17 +67,23 @@ mappings:
 personal_statement: 申请补充专业领域为计算机科学与技术（信息技术）。
 review_reason: 申请补充。
 delivery_manifest:
-- name: 理由
+- role: review_reason
+  name: 复核理由
   path: 01_提交材料/复核理由.txt
   required: true
-  present: true
   phase: post
-- name: word
+- role: statement
+  name: 个人陈述
   path: 01_提交材料/个人陈述.docx
   required: true
-  present: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
   phase: post
 case_id: 43_v23_verified_no_source
 expect: fail
 expect_error: 缺少 source
 purpose: final
+credit_basis_note: 测试夹具示意

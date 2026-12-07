@@ -33,6 +33,8 @@
 
 | V23 证据归属 / 整包 / 指纹用途 / 学分边界 | | ☑ | fixtures 41–49 |
 | V23 六类案例包 | | ☑ 文档 | `evals/cases/E01–E06` |
-| V23 三组对照操作清单 | | ☑ 文档 | `operator-checklist-v23.md`；**实测未完成** |
+| V24 标准数据集 E01/E05/E06 | | ☑ 输入+密封参考 | `evals/datasets/`；**L4 实测未完成** |
+| V24 整包角色/目录类型/证据指纹 | | ☑ | fixtures 50–56 |
+| 三组对照操作清单 | | ☑ 文档 | `operator-checklist-v24.md` |
 
-工程类（0854 等）可复用 01 结构。V2.3 确定性层 fixtures **01–49**（`90 passed`）；优先缺口仍是 **完整 Agent L4 对照** 与国内客户端实测。
+工程类可复用 01 结构。V2.4 确定性层 fixtures **01–56**（`97 passed`）；优先缺口：**E01×A/B/C 实测** 与 WorkBuddy/Qoder。

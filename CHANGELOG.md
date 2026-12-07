@@ -6,7 +6,30 @@
 
 （无）
 
+## [2.4.0] — 2026-12-07
+
+V2.4 最终可靠性收尾与验收准备（对照 `cscse-review-v2.4-final-acceptance-plan.md`）。
+
+### 修复 / 加固
+
+- V24-01～04：整包角色与路径、目录证据类型/归属、关键证据进确认指纹、授课 courses 约束
+- fixtures → 56（+50–56）；确定性回归 `97 passed`
+
+### 评测与兼容（诚实边界）
+
+- V24-05：E01/E05/E06 **可执行数据集**（agent_input 与 sealed_reference 分离）
+- V24-06/07：操作清单已备；**完整 L4 A/B/C 与国内端实测未完成**
+- 验收记录：`docs/v2/acceptance-v2.4.md`
+
+### 回归（本机实测）
+
+```text
+Summary: 97 passed, 0 failed, 56 total
+```
+
 ## [2.3.0] — 2026-12-07
+
+
 
 V2.3 可靠性收尾与验收准备（对照 `cscse-review-v2.3-acceptance-plan.md`）。
 

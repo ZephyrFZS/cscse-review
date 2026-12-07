@@ -118,7 +118,12 @@ confirmations:
 | `present` | 自报是否存在（生成后以真实文件为准交叉检查） |
 | `phase` | `pre`=生成前置（缺则阻断正式生成）；`post`=生成后整包验收（不得把本次待生成 Word 当成 pre） |
 
-**Word 合格 ≠ 整包完成：** `delivery_status=已完成` 要求非空清单且 post 必需项 `present=true`；真实文件须为非空、非目录、可读。生成器在 Word 正文通过但整包缺件时保留 Word 并报 `PACKAGE_INCOMPLETE`（退出码 2）。
+**Word 合格 ≠ 整包完成：**
+
+- 生成阶段常用 `待确认`；**不要**为出 Word 提前假报 `已完成` / `present=true`。
+- `delivery_status=已完成` 表示整包验收通过：清单须覆盖角色 `review_reason` / `statement` / `submit_guide`（可用 `role` 或名称推断）；真实文件由 `validate_delivery_files` 检查（非空、非目录、可读；路径避免「复核材料」重复拼接）。
+- Word 正文通过但整包缺件：保留 Word，报 `PACKAGE_INCOMPLETE`（退出码 2），状态用「部分完成」，不得宣称可交全包。
+- 目录结论须 `catalogue_evidence_id` 指向 **catalogue/目录类** verified 证据；仅 `catalogue_checked=true` 不足。
 
 ### mappings 证据（V22-02/03）
 

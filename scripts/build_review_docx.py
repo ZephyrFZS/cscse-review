@@ -411,16 +411,17 @@ def main() -> None:
                 print("-", e, file=sys.stderr)
             sys.exit(1)
 
-    # 未标注终稿：校验通过 + 非调试 + delivery=已完成
-    # --mode final 仍须通过 final 校验；若 delivery 非已完成则强制草稿标注（防状态绕过）
-    status_ok = delivery == "已完成"
+    # V24-01：未标注终稿取决于确认/证据/正文闸门，不要求提前虚报 delivery=已完成
+    # 「已完成」仅表示整包验收通过；生成阶段常用「待确认」
     if args.mode == "draft":
-        status_ok = False
-    is_draft = bool(pre_errs) or debug_bypass or not status_ok
-    if not status_ok and not pre_errs and not debug_bypass:
-        pre_errs = [
-            f"delivery_status: {delivery or '（缺省）'} 不得输出未标注终稿；完成确认与校验后标「已完成」"
-        ]
+        is_draft = True
+    else:
+        is_draft = bool(pre_errs) or debug_bypass
+    if delivery == "草稿" and not pre_errs and not debug_bypass and args.mode != "draft":
+        # 显式草稿状态：仍允许生成，但强制草稿标注
+        is_draft = True
+        if not pre_errs:
+            pre_errs = ["delivery_status: 当前为「草稿」，输出带草稿标注（确认与整包验收后可出正式件）"]
 
     courses_path = Path(args.courses)
     courses = json.loads(courses_path.read_text(encoding="utf-8")) if courses_path.exists() else {}
@@ -482,14 +483,21 @@ def main() -> None:
     post_files = validate_delivery_files(case, base_dir=base if not work else Path(work).parent)
     if post_files:
         print(
-            "PACKAGE_INCOMPLETE: Word 已生成且通过正文校验，但材料包未完成，不得标「已完成」/直接提交",
+            "PACKAGE_INCOMPLETE: Word 已生成且通过正文校验，但材料包未完成；"
+            "请保持/改为「部分完成」，不得标「已完成」或宣称可直接交全包",
             file=sys.stderr,
         )
         for e in post_files:
             print("-", e, file=sys.stderr)
         sys.exit(2)
 
-    print("OK: 生成前/后校验通过（仍须人工对照 templates 与证据）")
+    if delivery == "已完成":
+        print("OK: Word 与材料包验收通过（仍须人工对照 templates 与证据）")
+    else:
+        print(
+            "OK: Word 正文校验通过；delivery_status 尚未「已完成」——"
+            "请在整包文件齐备后更新状态（当前可用「待确认」/「部分完成」）",
+        )
 
 
 if __name__ == "__main__":
