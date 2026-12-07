@@ -213,8 +213,14 @@ def main() -> int:
         ),
         (
             "v2_no_false_compat",
-            "未宣称" in (root / "README.md").read_text(encoding="utf-8")
+            "未验收" in (root / "README.md").read_text(encoding="utf-8")
             or "待验证" in (root / "references" / "client-adapters.md").read_text(encoding="utf-8"),
+        ),
+        (
+            "v2_release_files",
+            (root / "VERSION").is_file()
+            and (root / "CHANGELOG.md").is_file()
+            and "2.0.0" in (root / "VERSION").read_text(encoding="utf-8"),
         ),
     ]
 

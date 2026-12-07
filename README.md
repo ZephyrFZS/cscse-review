@@ -11,14 +11,18 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 </div>
+
+当前发布：**v2.0.0**（详见 [CHANGELOG.md](CHANGELOG.md)）。核心仓库仅此 GitHub；其他渠道若转发请用同一版本，勿各改一套业务逻辑。
 
 ## 目录
 
 - [它是什么](#它是什么)
 - [安装](#安装)
+- [更新](#更新)
 - [客户端与降级](#客户端与降级)
 - [第一次使用：适不适合你](#第一次使用适不适合你)
 - [`/cscse-review`：留服专业复核材料](#cscse-review留服专业复核材料)
@@ -42,7 +46,7 @@
 
 ## 安装
 
-本 Skill 同时支持 **Cursor、Codex、Claude Code**。装好后建议**新开一轮对话**再开始使用。
+**主路径**客户端：Cursor、Codex、Claude Code（安装见下）。装好后建议**新开一轮对话**再开始使用。其他 App 见 [客户端与降级](#客户端与降级)，未验收前请当「试用 + 降级」。
 
 ### 更省事：让 AI 帮你装
 
@@ -84,6 +88,18 @@ git clone https://github.com/ZephyrFZS/cscse-review.git ~/.codex/skills/cscse-re
 git clone https://github.com/ZephyrFZS/cscse-review.git ~/.claude/skills/cscse-review
 ```
 
+## 更新
+
+已用 `git clone` 安装时，在对应 skills 目录执行：
+
+```bash
+git pull
+```
+
+ZIP 安装：重新下载 [最新 Release](https://github.com/ZephyrFZS/cscse-review/releases) 或仓库 ZIP，解压覆盖同名文件夹（先备份你自己的 `复核材料/`，勿把个人材料放进 Skill 目录）。
+
+版本号见仓库根目录 [`VERSION`](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)。
+
 ### 可选：本地脚本（进阶，可跳过）
 
 不会敲命令不影响正常使用。需要自己生成 Word 时：
@@ -102,10 +118,10 @@ python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材�
 
 | 状态 | 客户端 | 含义 |
 |------|--------|------|
-| 主路径 | Cursor、OpenAI Codex、Claude Code | 安装目录与用法写在上文；作者环境可跑脚本测试。**不等于**每台机器、每次对话都已做完整 Agent 评测 |
-| 候选 | 腾讯 WorkBuddy、阿里 QoderWork、豆包等 | 产品规划里希望降低门槛；WorkBuddy 公开文档支持上传含 `SKILL.md` 的 ZIP，但**本仓库未做端到端兼容验收**，不能写「已支持」 |
+| 主路径（安装与脚本已文档化） | Cursor、OpenAI Codex、Claude Code | 可按上文安装；作者环境脚本测试全绿。**尚未**完成公开的多客户端 Agent 对话评测（L4） |
+| 未验收候选 | 腾讯 WorkBuddy、阿里 QoderWork、豆包等 | 可能可导入 Skill；**不要**理解为「官方已支持 / 已兼容」 |
 
-能力细表与 Agent 话术见 [`references/client-adapters.md`](references/client-adapters.md)。
+能力细表与降级话术：[`references/client-adapters.md`](references/client-adapters.md)。评测分层：[`docs/v2/evals/`](docs/v2/evals/)。
 
 ### 「降级」是什么（给普通人）
 
@@ -222,6 +238,7 @@ AI 所在的 App **不一定**能上网查官网、不一定能跑 Python、不�
 cscse-review/
 ├── SKILL.md                      # Agent 核心指令（MUST、两确认点、按需加载索引）
 ├── README.md                     # 本说明（面向使用者）
+├── VERSION / CHANGELOG.md        # 发布版本
 ├── LICENSE                       # MIT
 ├── reference.md                  # 【官方】入口与【产品经验】策略、审核清单
 ├── templates.md                  # 文书模板与生成禁用词
