@@ -1,0 +1,57 @@
+境内外课程与培养环节对照说明
+（测某某｜UNSW MIT 8543 → 目标：计算机科学与技术（信息技术））
+对照校：清华大学计算机科学与技术系硕士研究生培养方案（公开 PDF，学科代码 0812）
+说明：对照用于辅助说明主题相近性；不保证审核采信；不含成绩等级措辞。
+
+一、对照校与版本
+- 院校：清华大学（双一流）
+- 文件：计算机科学与技术系硕士研究生培养方案
+- 页面：https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+- PDF：页面「下载此 PDF 文件」链接（本包已存副本于 02_过程记录/sources/）
+- 适用学科：计算机科学与技术（一级学科，工学门类，学科代码 0812）
+- 培养方案结构摘要：学位学分不少于 28（公共必修 ≥5、必修环节 ≥3、学科专业 ≥20）；学科专业课覆盖计算机系统结构、计算机软件与理论、计算机应用技术等方向课程（含高等计算机网络、分布式数据库系统、机器学习、深度学习、计算机视觉等）
+
+二、国外项目结构（公开 Handbook）
+- Program：8543 Information Technology，96 UOC
+  https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+- Specialisation：COMPMS Information Technology
+  https://www.handbook.unsw.edu.au/postgraduate/specialisations/2024/COMPMS
+- RPL：Engineering postgraduate block credit，8543 最多 48 UOC
+  https://www.unsw.edu.au/engineering/student-life/student-resources/postgraduate-recognition-of-prior-learning
+
+三、学分结构对照（整体）
+
+| 项目 | 境外（UNSW） | 国内对照（清华计科硕士方案，结构参考） |
+|------|--------------|------------------------------------------|
+| 学位层次 | 硕士（AQF Level 9 / Masters Coursework） | 硕士 |
+| 学科归属表述 | Master of Information Technology；CSE 学院 | 计算机科学与技术（0812） |
+| 总量 | 96 UOC | 学位学分 ≥28（另有论文等培养环节；学分体系不同，不可直接换算） |
+| 先验学习 | Block RPL 48 UOC（打包，无分课课号） | 方案允许对欠缺本科基础者补修；不对应拆分境外 RPL |
+| 在校课程/专业学习 | 48 UOC 课程修读 | 学科专业要求学分 ≥20 + 必修环节等 |
+
+四、UNSW 修读课程与清华方案课程主题对照
+
+| 序号 | 境外课号 | 境外课程名称（成绩单） | UOC | Handbook（2024） | 国内对照课程（清华方案公开课名/课号） | 对照说明（主题层面） |
+|------|----------|-------------------------|-----|------------------|------------------------------------------|------------------------|
+| 1 | COMP9311 | Database Systems | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311 | 分布式数据库系统（70240063）等数据库类课程 | 关系数据库与数据管理实践 ↔ 数据库系统方向 |
+| 2 | COMP9331 | Computer Networks and Applications | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331 | 高等计算机网络（60240083）；计算机网络体系结构（70240023） | 网络协议、路由交换与应用 ↔ 计算机网络方向 |
+| 3 | COMP9417 | Machine Learning and Data Mining | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417 | 机器学习（80245013）；数据挖掘：原理与算法（80240373） | 机器学习算法与数据挖掘 ↔ 智能/数据方向 |
+| 4 | COMP9444 | Neural Networks and Deep Learning | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444 | 深度学习（80240743） | 神经网络与深度学习 ↔ 深度学习课程 |
+| 5 | COMP9517 | Computer Vision | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517 | 计算机视觉（70240083）；三维视觉计算（80470322）等 | 计算机视觉理论与应用 ↔ 视觉方向 |
+| 6 | COMP9900 | Information Technology Project | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900 | 培养目标中“独立担负专门技术工作”及项目实践能力要求（清华方案以学位论文/环节为主，课程名不完全同构） | 团队 IT/CS 项目实现与管理 ↔ 专门技术实践能力 |
+| 7 | GSOE9820 | Engineering Project Management | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820 | 软件项目管理（80240203）等 | 工程/软件项目管理方法 ↔ 项目管理类课程（支撑性） |
+| 8 | GSOE9010 | Engineering Postgraduate Coursework Research Skills | 6 | https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010 | 文献综述与选题报告（69990021）；学术活动（69990031）等研究训练环节 | 研究设计、文献与学术表达 ↔ 研究训练环节（支撑性） |
+
+五、Block RPL（48 UOC）处理方式
+- 成绩单列示：RPL48_BLOCK / Advanced Standing / Block RPL，48 UOC。
+- 公开规则：8543 可对 cognate 适当学历授予最多 48 UOC block credit；block credit 按既定类别授予，不以申请人自行拆分为指定课号。
+- 本申请立场：将 RPL 作为学位结构组成部分如实申报；**不编造** COMP9020/9021/9024 等未出现在成绩单上的构成课号；不把 RPL 伪装成已修具体 UNSW 课程清单。
+- 与对照校关系：清华方案中的补修/先验基础要求说明国内亦承认入学前知识差异，但审核是否认可境外 block credit 的学科相关性，由留服中心判断。
+
+六、综合对应关系（文字）
+境外项目名称与在校 COMP 系列课程，整体落在数据库、网络、机器学习、深度学习、计算机视觉及信息技术项目等主题，与清华 0812 方案中计算机系统结构 / 软件与理论 / 应用技术方向下的网络、数据库、机器学习、深度学习、计算机视觉等课程主题可对照。GSOE 两门课偏工程管理与研究技能，作为工程硕士课程体系的支撑环节列出，不强行等同于某一门计算机核心理论课。
+
+七、局限与诚信声明
+1. 中澳学分计量、培养环节（课程型硕士项目 vs 国内学术型硕士课程+论文）存在制度差异，表格仅为主题对照。
+2. 无额外单科 PDF 教学大纲时，课程内涵以 Handbook 公开概述为准，不编造周课表或教材清单。
+3. 本对照不保证复核通过。

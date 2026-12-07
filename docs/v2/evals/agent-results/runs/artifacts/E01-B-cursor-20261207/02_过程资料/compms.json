@@ -1,0 +1,4984 @@
+{
+  "contentTypeLabel": "Specialisation",
+  "uac_code": "",
+  "collaborating_org": [],
+  "english_language_requirements": {
+    "value": "IELTS overall 6.0 with no band below 6.0",
+    "cl_id": "919c14094fb987409e2bfd501310c744",
+    "key": "text"
+  },
+  "cl_code": "COMPMS",
+  "accrediting_bodies": [],
+  "inherent_requirements": "",
+  "structure_summary": "<p>Students must complete 96 UOC.</p>",
+  "end_date": "",
+  "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+  "asced_narrow": {
+    "value": "000000 Not Applicable",
+    "cl_id": "70859f96db489810fc9364e705961976",
+    "key": "display_value"
+  },
+  "study_level": [
+    {
+      "label": "Postgraduate",
+      "value": "pgrd"
+    }
+  ],
+  "version_name": "2024.04",
+  "short_title": "",
+  "credit_points": "96",
+  "implementation_year": "2024",
+  "keywords": "",
+  "parent_academic_org": {
+    "value": "Faculty of Engineering",
+    "cl_id": "5fa56ceb4f0093004aa6eb4f0310c7af",
+    "key": "name"
+  },
+  "html_description": "<p>Please update Structured Academic Rules as follows:</p>\n<p>Section: Research/Capstone/Project Option 1 and Option 2 Update subtext from &#34;6 UOC Advanced Disciplinary Knowledge Electives&#34; to &#34;6 UOC Disciplinary Knowledge Electives&#34;.</p>\n<p>Update category &#34;Advanced Disciplinary Knowledge Electives&#34; to &#34;Disciplinary Knowledge Electives&#34;.</p>\n<p> </p>",
+  "enrolment_patterns": [],
+  "version": "4",
+  "proposal_title": "",
+  "entry_requirements_transnational": "",
+  "entry_requirements_onshore": "",
+  "academic_org": {
+    "value": "School of Computer Science and Engineering",
+    "cl_id": "1a3a1d4f4f4d97404aa6eb4f0310c780",
+    "key": "name"
+  },
+  "asced_detailed": {
+    "value": "000000 Not Applicable",
+    "cl_id": "bca628bedb88d810fc9364e705961976",
+    "key": "display_value"
+  },
+  "additional_progression_requirements_restrictions": "",
+  "student_types": [],
+  "next_internal_review_date": "",
+  "title": "Information Technology",
+  "asced_broad": {
+    "value": "020000 Information Technology",
+    "cl_id": "cd74ce13db96df002e4c126b3a96194f",
+    "key": "display_value"
+  },
+  "type": {
+    "label": "award_course",
+    "value": "award_course"
+  },
+  "status": {
+    "label": "Approved",
+    "value": "Active"
+  },
+  "faculty_detail": [
+    {
+      "cl_id": "5fa56ceb4f0093004aa6eb4f0310c7af",
+      "published_in_handbook": {
+        "label": "Yes",
+        "value": "1"
+      },
+      "name": "Faculty of Engineering",
+      "ext_id": "ENG",
+      "active": "true",
+      "parent": {
+        "value": "",
+        "cl_id": null,
+        "key": "name"
+      },
+      "code": "ENG",
+      "description": "Offering 60 years of excellence in developing socially engaged engineers, developing new technologies and solutioning problems of global relevance. ",
+      "url": "https://www.engineering.unsw.edu.au/",
+      "name_url": "Faculty of Engineering",
+      "name_no_url": ""
+    }
+  ],
+  "learning_outcomes": [
+    {
+      "lo_domain": [],
+      "number": "2",
+      "description": "Identify the potential impacts of international information technology practice and global operating contexts on theory and professional practice.",
+      "order": "2",
+      "linking_id": "3e76ad2947e3a550f958d28df26d43ec",
+      "lo_cl_id": "12d49c79934e0a90d45cb2ea6aba1005",
+      "code": "SLO2",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "12d49c79934e0a90d45cb2ea6aba1005",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "1",
+      "description": "Evaluate advanced concepts, theories, and techniques, relevant to an information technology specialisation, including recent developments in theory and/or professional practice.",
+      "order": "1",
+      "linking_id": "f466a92947e3a550f958d28df26d43ad",
+      "lo_cl_id": "16d49c79934e0a90d45cb2ea6aba1005",
+      "code": "SLO1",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "16d49c79934e0a90d45cb2ea6aba1005",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "6",
+      "description": "Interpret and communicate complex theoretical concepts, and justify professional decisions to other professionals, clients, stakeholders and the broader community.",
+      "order": "6",
+      "linking_id": "3a96e92947e3a550f958d28df26d4390",
+      "lo_cl_id": "1ad49c79934e0a90d45cb2ea6aba1004",
+      "code": "SLO6",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "1ad49c79934e0a90d45cb2ea6aba1004",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "5",
+      "description": "Synthesise and evaluate algorithmic knowledge to develop effective and innovative solutions to complex engineering problems.",
+      "order": "5",
+      "linking_id": "8496e92947e3a550f958d28df26d438e",
+      "lo_cl_id": "1ed49c79934e0a90d45cb2ea6aba1004",
+      "code": "SLO5",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "1ed49c79934e0a90d45cb2ea6aba1004",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "3",
+      "description": "Apply research principles and enquiry-based techniques to plan and execute a substantial research-based project, piece of scholarship, and/or professional practice project.",
+      "order": "3",
+      "linking_id": "5086ed2947e3a550f958d28df26d4350",
+      "lo_cl_id": "92d49c79934e0a90d45cb2ea6aba1005",
+      "code": "SLO3",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "92d49c79934e0a90d45cb2ea6aba1005",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "8",
+      "description": "Collaborate and lead effectively in diverse professional contexts.",
+      "order": "8",
+      "linking_id": "55a6616947e3a550f958d28df26d432a",
+      "lo_cl_id": "96d49c79934e0a90d45cb2ea6aba1004",
+      "code": "SLO8",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "96d49c79934e0a90d45cb2ea6aba1004",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "4",
+      "description": "Identify, define, investigate, and analyse the computing aspects of complex engineering problems, in a variety of different and/or unfamiliar contexts.",
+      "order": "4",
+      "linking_id": "1a86ad2947e3a550f958d28df26d43f0",
+      "lo_cl_id": "9ad49c79934e0a90d45cb2ea6aba1004",
+      "code": "SLO4",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "9ad49c79934e0a90d45cb2ea6aba1004",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "7",
+      "description": "Exercise ethical and professional judgements with appreciation of the potential impact of decisions and/or solutions in global, economic, environmental and/or societal contexts.",
+      "order": "7",
+      "linking_id": "ab96216947e3a550f958d28df26d4331",
+      "lo_cl_id": "9ed49c79934e0a90d45cb2ea6aba1003",
+      "code": "SLO7",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "9ed49c79934e0a90d45cb2ea6aba1003",
+      "ga_map": []
+    },
+    {
+      "lo_domain": [],
+      "number": "9",
+      "description": "Evaluate and explain the impact of information technology on professional practice and/or scholarship.",
+      "order": "9",
+      "linking_id": "c3a6616947e3a550f958d28df26d431e",
+      "lo_cl_id": "9ed49c79934e0a90d45cb2ea6aba1004",
+      "code": "SLO9",
+      "academic_item": {
+        "value": "COMPMS",
+        "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+        "key": "code"
+      },
+      "offerings": [],
+      "cl_id": "9ed49c79934e0a90d45cb2ea6aba1004",
+      "ga_map": []
+    }
+  ],
+  "available_in_programs": [],
+  "aos_offering": [],
+  "school_detail": [
+    {
+      "cl_id": "1a3a1d4f4f4d97404aa6eb4f0310c780",
+      "published_in_handbook": {
+        "label": "Yes",
+        "value": "1"
+      },
+      "name": "School of Computer Science and Engineering",
+      "ext_id": "COMPSC",
+      "active": "true",
+      "parent": {
+        "value": "Faculty of Engineering",
+        "cl_id": "5fa56ceb4f0093004aa6eb4f0310c7af",
+        "key": "name"
+      },
+      "code": "COMPSC",
+      "description": "",
+      "url": "http://www.cse.unsw.edu.au/",
+      "name_url": "School of Computer Science and Engineering",
+      "name_no_url": ""
+    }
+  ],
+  "hb_enrolment_rules": [],
+  "academic_item_type": "Specialisation",
+  "description": "<p><strong>This handbook entry is for students commencing their studies from 2024. Please refer to previous editions of the handbook for pre-2024 requirements.</strong></p>\n<p>The Information Technology stream in the Graduate Diploma and Master of Information Technology programs is the most flexible of all streams. It allows students to select courses in a very broad range of specialised areas and prepare them for positions in the IT industry. The stream also enables students to gain a good overview of the possible specialisations before nominating a specific stream to develop expertise in a particular field. <br /><br />This stream is particularly suited to professionals who seek higher positions and can devote one or two years to broadening their technical knowledge of the IT industry before they return to their professional activities.</p>\n<p>This stream is suitable for students who prefer maximum flexibility in the courses they select, and it is the default plan for all new enrolments in the program.</p>\n<p>The aim of this stream is to provide students with a broad-based IT education, enabling them to work in a range of positions in the IT industry.</p>",
+  "no_enrolment": "false",
+  "study_level_single": {
+    "label": "Postgraduate",
+    "value": "pgrd"
+  },
+  "credit_points_header": "96 Units of Credit",
+  "available_in_programs2021plus": [
+    {
+      "assoc_credit_points": "96",
+      "assoc_active": "true",
+      "assoc_title": "Information Technology",
+      "assoc_cl_id": "e13f625e473df510f958d28df26d433c",
+      "cl_id": "e13f625e473df510f958d28df26d433c",
+      "assoc_short_title": "8543 - Information Technology",
+      "assoc_campus": "Sydney",
+      "assoc_url": "/postgraduate/programs/2024/8543",
+      "assoc_class": "Program",
+      "assoc_award_titles": "",
+      "assoc_state": "show",
+      "assoc_award_single": "Master of Information Technology - MIT",
+      "assoc_code": "8543",
+      "assoc_class_translated_subjects": "Program",
+      "assoc_faculty": "Faculty of Engineering",
+      "assoc_class_translated": "Program",
+      "assoc_duration_hb_display": "2 Year(s)",
+      "assoc_current_version": {},
+      "links": []
+    }
+  ],
+  "search_title": "COMPMS - Information Technology",
+  "additional_notes": "",
+  "code": "COMPMS",
+  "subclass": {
+    "label": "Specialisation",
+    "value": "specialisation"
+  },
+  "study_level_tooltip": "Postgraduate: A level of study that leads to the award of a Graduate Certificate, Graduate Diploma, Masters Degree or Doctorate.",
+  "specialisation_tooltip": "",
+  "links": [],
+  "curriculumStructure": {
+    "curriculum_structure": {
+      "value": "2024.04.014",
+      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+      "key": "version_code"
+    },
+    "relationship_type": {
+      "label": "Working",
+      "value": "working"
+    },
+    "ai_to_cs_cl_id": "c066eb42c39c9610d91efd777d01319f",
+    "cl_id": {
+      "value": "COMPMS",
+      "cl_id": "92d45c79934e0a90d45cb2ea6aba102e",
+      "key": "code"
+    },
+    "name": "Academic Structure Builder",
+    "credit_points": "96",
+    "parent_id": {
+      "value": "Curriculum Structure Master Record: Created 27-Jun-2023 11:14:12 AM",
+      "cl_id": "76a2eba74727ad5076ea2164f26d43ed",
+      "key": "",
+      "type": "x_f5sl_cl_cs_master"
+    },
+    "effective_date": "",
+    "structure_cl_id": "4c66eb42c39c9610d91efd777d01314d",
+    "source": {
+      "value": "dcbc2638c3d49210d91efd777d013186",
+      "cl_id": "dcbc2638c3d49210d91efd777d013186",
+      "key": ""
+    },
+    "parent_table": "x_f5sl_cl_cs_master",
+    "container": [
+      {
+        "related_academic_item": {
+          "value": "",
+          "cl_id": null,
+          "key": "code"
+        },
+        "horizontal_grouping": {
+          "label": null,
+          "value": null
+        },
+        "preface": "",
+        "dynamic_query": "",
+        "child_table": "",
+        "vertical_grouping": {
+          "label": "Core Course",
+          "value": "CC"
+        },
+        "child_record": {
+          "value": "",
+          "cl_id": null,
+          "key": "",
+          "type": null
+        },
+        "footnote": "",
+        "credit_points_max": "18",
+        "cl_id": "8066eb42c39c9610d91efd777d013183",
+        "set_based": "false",
+        "map_type": "",
+        "title": "Research/Capstone/Project",
+        "credit_points": "18",
+        "parent_record": {
+          "value": "Curriculum Structure: 2024.04.014",
+          "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+          "key": "version_code",
+          "type": "x_f5sl_cl_curriculum_structure"
+        },
+        "parent_table": "x_f5sl_cl_curriculum_structure",
+        "parent_connector": {
+          "label": "AND",
+          "value": "AND"
+        },
+        "exclude": "false",
+        "related_ai": [],
+        "container": [
+          {
+            "related_academic_item": {
+              "value": "",
+              "cl_id": null,
+              "key": "code"
+            },
+            "horizontal_grouping": {
+              "label": null,
+              "value": null
+            },
+            "preface": "",
+            "dynamic_query": "",
+            "child_table": "",
+            "vertical_grouping": {
+              "label": "Core Course",
+              "value": "CC"
+            },
+            "child_record": {
+              "value": "",
+              "cl_id": null,
+              "key": "",
+              "type": null
+            },
+            "footnote": "",
+            "credit_points_max": "18",
+            "cl_id": "4466eb42c39c9610d91efd777d01314f",
+            "set_based": "false",
+            "map_type": "",
+            "title": "Option 2",
+            "credit_points": "18",
+            "parent_record": {
+              "value": "Curriculum Structure Container: Research/Capstone/Project",
+              "cl_id": "8066eb42c39c9610d91efd777d013183",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "parent_table": "x_f5sl_cl_cs_container",
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "exclude": "false",
+            "related_ai": [],
+            "container": [
+              {
+                "related_academic_item": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "code"
+                },
+                "horizontal_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "preface": "",
+                "dynamic_query": "",
+                "child_table": "",
+                "vertical_grouping": {
+                  "label": "Prescribed Elective",
+                  "value": "PE"
+                },
+                "child_record": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "",
+                  "type": null
+                },
+                "footnote": "",
+                "credit_points_max": "6",
+                "cl_id": "c866eb42c39c9610d91efd777d013183",
+                "set_based": "false",
+                "map_type": "",
+                "title": "Disciplinary Knowledge Electives",
+                "credit_points": "6",
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 2",
+                  "cl_id": "4466eb42c39c9610d91efd777d01314f",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "parent_table": "x_f5sl_cl_cs_container",
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "exclude": "false",
+                "related_ai": [],
+                "container": [],
+                "order": "100",
+                "description": "See list of courses above.",
+                "relationship": [],
+                "dynamic_relationship": []
+              },
+              {
+                "related_academic_item": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "code"
+                },
+                "horizontal_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "preface": "",
+                "dynamic_query": "",
+                "child_table": "",
+                "vertical_grouping": {
+                  "label": "Core Course",
+                  "value": "CC"
+                },
+                "child_record": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "",
+                  "type": null
+                },
+                "footnote": "",
+                "credit_points_max": "12",
+                "cl_id": "cc66eb42c39c9610d91efd777d013182",
+                "set_based": "false",
+                "map_type": "",
+                "title": "Research Project",
+                "credit_points": "12",
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 2",
+                  "cl_id": "4466eb42c39c9610d91efd777d01314f",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "parent_table": "x_f5sl_cl_cs_container",
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "exclude": "false",
+                "related_ai": [],
+                "container": [],
+                "order": "0",
+                "description": "",
+                "relationship": [
+                  {
+                    "cl_id": "0066eb42c39c9610d91efd777d013183",
+                    "exclude": "false",
+                    "vertical_grouping": {
+                      "label": null,
+                      "value": null
+                    },
+                    "parent_connector": {
+                      "label": "AND",
+                      "value": "AND"
+                    },
+                    "parent_record": {
+                      "value": "Curriculum Structure Container: Research Project",
+                      "cl_id": "cc66eb42c39c9610d91efd777d013182",
+                      "key": "title",
+                      "type": "x_f5sl_cl_cs_container"
+                    },
+                    "owning_structure": {
+                      "value": "2024.04.014",
+                      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                      "key": "version_code"
+                    },
+                    "child_record": {
+                      "value": "Course: COMP9992",
+                      "cl_id": "a59dedfbc3b231d09922664bb00131ff",
+                      "key": "code",
+                      "type": "x_f5sl_cl_subjects"
+                    },
+                    "credit_points": "",
+                    "child_table": "x_f5sl_cl_subjects",
+                    "description": "",
+                    "parent_table": "x_f5sl_cl_cs_container",
+                    "academic_item_active": "true",
+                    "abbr_name": "",
+                    "academic_item_version_name": "2024.02",
+                    "academic_item_credit_points": "6",
+                    "abbreviated_name_and_major": null,
+                    "academic_item_name": "Research Project B",
+                    "academic_item_type": {
+                      "label": "Course",
+                      "value": "subject"
+                    },
+                    "academic_item_pill_text": "",
+                    "academic_item_url": "/postgraduate/courses/2024/COMP9992",
+                    "academic_item_state": "show",
+                    "academic_item_code": "COMP9992",
+                    "order": "100",
+                    "links": []
+                  },
+                  {
+                    "cl_id": "4466eb42c39c9610d91efd777d013184",
+                    "exclude": "false",
+                    "vertical_grouping": {
+                      "label": null,
+                      "value": null
+                    },
+                    "parent_connector": {
+                      "label": "AND",
+                      "value": "AND"
+                    },
+                    "parent_record": {
+                      "value": "Curriculum Structure Container: Research Project",
+                      "cl_id": "cc66eb42c39c9610d91efd777d013182",
+                      "key": "title",
+                      "type": "x_f5sl_cl_cs_container"
+                    },
+                    "owning_structure": {
+                      "value": "2024.04.014",
+                      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                      "key": "version_code"
+                    },
+                    "child_record": {
+                      "value": "Course: COMP9991",
+                      "cl_id": "1e2db9f347e4355076ea2164f26d439a",
+                      "key": "code",
+                      "type": "x_f5sl_cl_subjects"
+                    },
+                    "credit_points": "",
+                    "child_table": "x_f5sl_cl_subjects",
+                    "description": "",
+                    "parent_table": "x_f5sl_cl_cs_container",
+                    "academic_item_active": "true",
+                    "abbr_name": "",
+                    "academic_item_version_name": "2024.02",
+                    "academic_item_credit_points": "6",
+                    "abbreviated_name_and_major": null,
+                    "academic_item_name": "Research Project A",
+                    "academic_item_type": {
+                      "label": "Course",
+                      "value": "subject"
+                    },
+                    "academic_item_pill_text": "",
+                    "academic_item_url": "/postgraduate/courses/2024/COMP9991",
+                    "academic_item_state": "show",
+                    "academic_item_code": "COMP9991",
+                    "order": "0",
+                    "links": []
+                  }
+                ],
+                "dynamic_relationship": []
+              }
+            ],
+            "order": "100",
+            "description": "Students take 18 UOC including COMP9991 and COMP9992, and 6 UOC Disciplinary Knowledge Electives.",
+            "relationship": [],
+            "dynamic_relationship": []
+          },
+          {
+            "related_academic_item": {
+              "value": "",
+              "cl_id": null,
+              "key": "code"
+            },
+            "horizontal_grouping": {
+              "label": null,
+              "value": null
+            },
+            "preface": "",
+            "dynamic_query": "",
+            "child_table": "",
+            "vertical_grouping": {
+              "label": "Core Course",
+              "value": "CC"
+            },
+            "child_record": {
+              "value": "",
+              "cl_id": null,
+              "key": "",
+              "type": null
+            },
+            "footnote": "",
+            "credit_points_max": "18",
+            "cl_id": "4466eb42c39c9610d91efd777d013183",
+            "set_based": "false",
+            "map_type": "",
+            "title": "Option 1",
+            "credit_points": "18",
+            "parent_record": {
+              "value": "Curriculum Structure Container: Research/Capstone/Project",
+              "cl_id": "8066eb42c39c9610d91efd777d013183",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "parent_table": "x_f5sl_cl_cs_container",
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "exclude": "false",
+            "related_ai": [],
+            "container": [
+              {
+                "related_academic_item": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "code"
+                },
+                "horizontal_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "preface": "",
+                "dynamic_query": "",
+                "child_table": "",
+                "vertical_grouping": {
+                  "label": "Core Course",
+                  "value": "CC"
+                },
+                "child_record": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "",
+                  "type": null
+                },
+                "footnote": "",
+                "credit_points_max": "6",
+                "cl_id": "4866eb42c39c9610d91efd777d013185",
+                "set_based": "false",
+                "map_type": "",
+                "title": "Information Technology Project",
+                "credit_points": "6",
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 1",
+                  "cl_id": "4466eb42c39c9610d91efd777d013183",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "parent_table": "x_f5sl_cl_cs_container",
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "exclude": "false",
+                "related_ai": [],
+                "container": [],
+                "order": "0",
+                "description": "",
+                "relationship": [
+                  {
+                    "cl_id": "4066eb42c39c9610d91efd777d013185",
+                    "exclude": "false",
+                    "vertical_grouping": {
+                      "label": null,
+                      "value": null
+                    },
+                    "parent_connector": {
+                      "label": "AND",
+                      "value": "AND"
+                    },
+                    "parent_record": {
+                      "value": "Curriculum Structure Container: Information Technology Project",
+                      "cl_id": "4866eb42c39c9610d91efd777d013185",
+                      "key": "title",
+                      "type": "x_f5sl_cl_cs_container"
+                    },
+                    "owning_structure": {
+                      "value": "2024.04.014",
+                      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                      "key": "version_code"
+                    },
+                    "child_record": {
+                      "value": "Course: COMP9900",
+                      "cl_id": "f49660c193ef4a50d45cb2ea6aba1092",
+                      "key": "code",
+                      "type": "x_f5sl_cl_subjects"
+                    },
+                    "credit_points": "",
+                    "child_table": "x_f5sl_cl_subjects",
+                    "description": "",
+                    "parent_table": "x_f5sl_cl_cs_container",
+                    "academic_item_active": "true",
+                    "abbr_name": "",
+                    "academic_item_version_name": "2024.03",
+                    "academic_item_credit_points": "6",
+                    "abbreviated_name_and_major": null,
+                    "academic_item_name": "Information Technology Project",
+                    "academic_item_type": {
+                      "label": "Course",
+                      "value": "subject"
+                    },
+                    "academic_item_pill_text": "",
+                    "academic_item_url": "/postgraduate/courses/2024/COMP9900",
+                    "academic_item_state": "show",
+                    "academic_item_code": "COMP9900",
+                    "order": "0",
+                    "links": []
+                  }
+                ],
+                "dynamic_relationship": []
+              },
+              {
+                "related_academic_item": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "code"
+                },
+                "horizontal_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "preface": "",
+                "dynamic_query": "",
+                "child_table": "",
+                "vertical_grouping": {
+                  "label": "Prescribed Elective",
+                  "value": "PE"
+                },
+                "child_record": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "",
+                  "type": null
+                },
+                "footnote": "",
+                "credit_points_max": "6",
+                "cl_id": "8466eb42c39c9610d91efd777d01314f",
+                "set_based": "false",
+                "map_type": "",
+                "title": "Disciplinary Knowledge Electives",
+                "credit_points": "6",
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 1",
+                  "cl_id": "4466eb42c39c9610d91efd777d013183",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "parent_table": "x_f5sl_cl_cs_container",
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "exclude": "false",
+                "related_ai": [],
+                "container": [],
+                "order": "100",
+                "description": "See list of courses above.",
+                "relationship": [],
+                "dynamic_relationship": []
+              },
+              {
+                "related_academic_item": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "code"
+                },
+                "horizontal_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "preface": "",
+                "dynamic_query": "",
+                "child_table": "",
+                "vertical_grouping": {
+                  "label": "One of the following",
+                  "value": "one_of_the_following"
+                },
+                "child_record": {
+                  "value": "",
+                  "cl_id": null,
+                  "key": "",
+                  "type": null
+                },
+                "footnote": "",
+                "credit_points_max": "",
+                "cl_id": "8c66eb42c39c9610d91efd777d013184",
+                "set_based": "false",
+                "map_type": "",
+                "title": "One of the following",
+                "credit_points": "6",
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 1",
+                  "cl_id": "4466eb42c39c9610d91efd777d013183",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "parent_table": "x_f5sl_cl_cs_container",
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "exclude": "false",
+                "related_ai": [],
+                "container": [],
+                "order": "200",
+                "description": "",
+                "relationship": [
+                  {
+                    "cl_id": "4066eb42c39c9610d91efd777d013182",
+                    "exclude": "false",
+                    "vertical_grouping": {
+                      "label": null,
+                      "value": null
+                    },
+                    "parent_connector": {
+                      "label": "OR",
+                      "value": "OR"
+                    },
+                    "parent_record": {
+                      "value": "Curriculum Structure Container: One of the following",
+                      "cl_id": "8c66eb42c39c9610d91efd777d013184",
+                      "key": "title",
+                      "type": "x_f5sl_cl_cs_container"
+                    },
+                    "owning_structure": {
+                      "value": "2024.04.014",
+                      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                      "key": "version_code"
+                    },
+                    "child_record": {
+                      "value": "Course: GSOE9011",
+                      "cl_id": "fa16210c4706f15076ea2164f26d4348",
+                      "key": "code",
+                      "type": "x_f5sl_cl_subjects"
+                    },
+                    "credit_points": "",
+                    "child_table": "x_f5sl_cl_subjects",
+                    "description": "",
+                    "parent_table": "x_f5sl_cl_cs_container",
+                    "academic_item_active": "true",
+                    "abbr_name": "",
+                    "academic_item_version_name": "2024.03",
+                    "academic_item_credit_points": "6",
+                    "abbreviated_name_and_major": null,
+                    "academic_item_name": "Engineering Postgraduate Coursework Research Skills",
+                    "academic_item_type": {
+                      "label": "Course",
+                      "value": "subject"
+                    },
+                    "academic_item_pill_text": "",
+                    "academic_item_url": "/postgraduate/courses/2024/GSOE9011",
+                    "academic_item_state": "show",
+                    "academic_item_code": "GSOE9011",
+                    "order": "100",
+                    "links": []
+                  },
+                  {
+                    "cl_id": "4c66eb42c39c9610d91efd777d013183",
+                    "exclude": "false",
+                    "vertical_grouping": {
+                      "label": null,
+                      "value": null
+                    },
+                    "parent_connector": {
+                      "label": "OR",
+                      "value": "OR"
+                    },
+                    "parent_record": {
+                      "value": "Curriculum Structure Container: One of the following",
+                      "cl_id": "8c66eb42c39c9610d91efd777d013184",
+                      "key": "title",
+                      "type": "x_f5sl_cl_cs_container"
+                    },
+                    "owning_structure": {
+                      "value": "2024.04.014",
+                      "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                      "key": "version_code"
+                    },
+                    "child_record": {
+                      "value": "Course: GSOE9010",
+                      "cl_id": "3067aec847997110f958d28df26d43a4",
+                      "key": "code",
+                      "type": "x_f5sl_cl_subjects"
+                    },
+                    "credit_points": "",
+                    "child_table": "x_f5sl_cl_subjects",
+                    "description": "",
+                    "parent_table": "x_f5sl_cl_cs_container",
+                    "academic_item_active": "true",
+                    "abbr_name": "",
+                    "academic_item_version_name": "2024.02",
+                    "academic_item_credit_points": "6",
+                    "abbreviated_name_and_major": null,
+                    "academic_item_name": "Engineering Postgraduate Coursework Research Skills",
+                    "academic_item_type": {
+                      "label": "Course",
+                      "value": "subject"
+                    },
+                    "academic_item_pill_text": "",
+                    "academic_item_url": "/postgraduate/courses/2024/GSOE9010",
+                    "academic_item_state": "show",
+                    "academic_item_code": "GSOE9010",
+                    "order": "0",
+                    "links": []
+                  }
+                ],
+                "dynamic_relationship": []
+              }
+            ],
+            "order": "0",
+            "description": "Students take 18 UOC including COMP9900, 6 UOC Disciplinary Knowledge Electives, and either GSOE9010 or GSOE9011.",
+            "relationship": [],
+            "dynamic_relationship": []
+          },
+          {
+            "related_academic_item": {
+              "value": "",
+              "cl_id": null,
+              "key": "code"
+            },
+            "horizontal_grouping": {
+              "label": null,
+              "value": null
+            },
+            "preface": "",
+            "dynamic_query": "",
+            "child_table": "",
+            "vertical_grouping": {
+              "label": "Core Course",
+              "value": "CC"
+            },
+            "child_record": {
+              "value": "",
+              "cl_id": null,
+              "key": "",
+              "type": null
+            },
+            "footnote": "",
+            "credit_points_max": "18",
+            "cl_id": "8c66eb42c39c9610d91efd777d013185",
+            "set_based": "false",
+            "map_type": "",
+            "title": "Option 3",
+            "credit_points": "18",
+            "parent_record": {
+              "value": "Curriculum Structure Container: Research/Capstone/Project",
+              "cl_id": "8066eb42c39c9610d91efd777d013183",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "parent_table": "x_f5sl_cl_cs_container",
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "exclude": "false",
+            "related_ai": [],
+            "container": [],
+            "order": "200",
+            "description": "Students take 18 UOC of the following courses.",
+            "relationship": [
+              {
+                "cl_id": "0c66eb42c39c9610d91efd777d013183",
+                "exclude": "false",
+                "vertical_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 3",
+                  "cl_id": "8c66eb42c39c9610d91efd777d013185",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "owning_structure": {
+                  "value": "2024.04.014",
+                  "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                  "key": "version_code"
+                },
+                "child_record": {
+                  "value": "Course: COMP9991",
+                  "cl_id": "1e2db9f347e4355076ea2164f26d439a",
+                  "key": "code",
+                  "type": "x_f5sl_cl_subjects"
+                },
+                "credit_points": "",
+                "child_table": "x_f5sl_cl_subjects",
+                "description": "",
+                "parent_table": "x_f5sl_cl_cs_container",
+                "academic_item_active": "true",
+                "abbr_name": "",
+                "academic_item_version_name": "2024.02",
+                "academic_item_credit_points": "6",
+                "abbreviated_name_and_major": null,
+                "academic_item_name": "Research Project A",
+                "academic_item_type": {
+                  "label": "Course",
+                  "value": "subject"
+                },
+                "academic_item_pill_text": "",
+                "academic_item_url": "/postgraduate/courses/2024/COMP9991",
+                "academic_item_state": "show",
+                "academic_item_code": "COMP9991",
+                "order": "0",
+                "links": []
+              },
+              {
+                "cl_id": "8866eb42c39c9610d91efd777d013184",
+                "exclude": "false",
+                "vertical_grouping": {
+                  "label": null,
+                  "value": null
+                },
+                "parent_connector": {
+                  "label": "AND",
+                  "value": "AND"
+                },
+                "parent_record": {
+                  "value": "Curriculum Structure Container: Option 3",
+                  "cl_id": "8c66eb42c39c9610d91efd777d013185",
+                  "key": "title",
+                  "type": "x_f5sl_cl_cs_container"
+                },
+                "owning_structure": {
+                  "value": "2024.04.014",
+                  "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+                  "key": "version_code"
+                },
+                "child_record": {
+                  "value": "Course: COMP9993",
+                  "cl_id": "b42d65fbc3b231d09922664bb001313d",
+                  "key": "code",
+                  "type": "x_f5sl_cl_subjects"
+                },
+                "credit_points": "",
+                "child_table": "x_f5sl_cl_subjects",
+                "description": "",
+                "parent_table": "x_f5sl_cl_cs_container",
+                "academic_item_active": "true",
+                "abbr_name": "",
+                "academic_item_version_name": "2024.02",
+                "academic_item_credit_points": "12",
+                "abbreviated_name_and_major": null,
+                "academic_item_name": "Research Project C",
+                "academic_item_type": {
+                  "label": "Course",
+                  "value": "subject"
+                },
+                "academic_item_pill_text": "",
+                "academic_item_url": "/postgraduate/courses/2024/COMP9993",
+                "academic_item_state": "show",
+                "academic_item_code": "COMP9993",
+                "order": "100",
+                "links": []
+              }
+            ],
+            "dynamic_relationship": []
+          }
+        ],
+        "order": "300",
+        "description": "Students must take 18 UOC from one of the following groups.",
+        "relationship": [],
+        "dynamic_relationship": []
+      },
+      {
+        "related_academic_item": {
+          "value": "",
+          "cl_id": null,
+          "key": "code"
+        },
+        "horizontal_grouping": {
+          "label": null,
+          "value": null
+        },
+        "preface": "",
+        "dynamic_query": "",
+        "child_table": "",
+        "vertical_grouping": {
+          "label": "Core Course",
+          "value": "CC"
+        },
+        "child_record": {
+          "value": "",
+          "cl_id": null,
+          "key": "",
+          "type": null
+        },
+        "footnote": "",
+        "credit_points_max": "18",
+        "cl_id": "c066eb42c39c9610d91efd777d01314f",
+        "set_based": "false",
+        "map_type": "",
+        "title": "Foundational Core Courses",
+        "credit_points": "18",
+        "parent_record": {
+          "value": "Curriculum Structure: 2024.04.014",
+          "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+          "key": "version_code",
+          "type": "x_f5sl_cl_curriculum_structure"
+        },
+        "parent_table": "x_f5sl_cl_curriculum_structure",
+        "parent_connector": {
+          "label": "AND",
+          "value": "AND"
+        },
+        "exclude": "false",
+        "related_ai": [],
+        "container": [],
+        "order": "0",
+        "description": "Students must take 18 UOC of the following courses.",
+        "relationship": [
+          {
+            "cl_id": "0c66eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Foundational Core Courses",
+              "cl_id": "c066eb42c39c9610d91efd777d01314f",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9020",
+              "cl_id": "c7e26b9f930b0e10d45cb2ea6aba101c",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Foundations of Computer Science",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9020",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9020",
+            "order": "0",
+            "links": []
+          },
+          {
+            "cl_id": "4066eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Foundational Core Courses",
+              "cl_id": "c066eb42c39c9610d91efd777d01314f",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9021",
+              "cl_id": "006a9097c304de10d91efd777d013173",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Principles of Programming",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9021",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9021",
+            "order": "100",
+            "links": []
+          },
+          {
+            "cl_id": "cc66eb42c39c9610d91efd777d01314e",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Foundational Core Courses",
+              "cl_id": "c066eb42c39c9610d91efd777d01314f",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9024",
+              "cl_id": "dc0c8d5c4792f590f958d28df26d4359",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Data Structures and Algorithms",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9024",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9024",
+            "order": "200",
+            "links": []
+          }
+        ],
+        "dynamic_relationship": []
+      },
+      {
+        "related_academic_item": {
+          "value": "",
+          "cl_id": null,
+          "key": "code"
+        },
+        "horizontal_grouping": {
+          "label": null,
+          "value": null
+        },
+        "preface": "",
+        "dynamic_query": "",
+        "child_table": "",
+        "vertical_grouping": {
+          "label": "Prescribed Elective",
+          "value": "PE"
+        },
+        "child_record": {
+          "value": "",
+          "cl_id": null,
+          "key": "",
+          "type": null
+        },
+        "footnote": "",
+        "credit_points_max": "42",
+        "cl_id": "c466eb42c39c9610d91efd777d013181",
+        "set_based": "false",
+        "map_type": "",
+        "title": "Disciplinary Knowledge Electives",
+        "credit_points": "42",
+        "parent_record": {
+          "value": "Curriculum Structure: 2024.04.014",
+          "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+          "key": "version_code",
+          "type": "x_f5sl_cl_curriculum_structure"
+        },
+        "parent_table": "x_f5sl_cl_curriculum_structure",
+        "parent_connector": {
+          "label": "AND",
+          "value": "AND"
+        },
+        "exclude": "false",
+        "related_ai": [],
+        "container": [],
+        "order": "200",
+        "description": "Students must take 42 UOC of the following courses.",
+        "relationship": [
+          {
+            "cl_id": "0066eb42c39c9610d91efd777d01314f",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6131",
+              "cl_id": "dc75482bc3de79109922664bb00131de",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Software Security Analysis",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6131",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6131",
+            "order": "700",
+            "links": []
+          },
+          {
+            "cl_id": "0066eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6843",
+              "cl_id": "d3ece78c47a479d076ea2164f26d43ba",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Extended Web Application Security and Testing",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6843",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6843",
+            "order": "2400",
+            "links": []
+          },
+          {
+            "cl_id": "0066eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9242",
+              "cl_id": "6fb0f748472879d076ea2164f26d4366",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced Operating Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9242",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9242",
+            "order": "3700",
+            "links": []
+          },
+          {
+            "cl_id": "0066eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6741",
+              "cl_id": "49e37b9e47b13910f958d28df26d43b9",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Algorithms for Intractable Problems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6741",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6741",
+            "order": "2000",
+            "links": []
+          },
+          {
+            "cl_id": "0066eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9447",
+              "cl_id": "e3fe73f747b03150f958d28df26d43a7",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Security Engineering Workshop",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9447",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9447",
+            "order": "5600",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d01314f",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9511",
+              "cl_id": "dadcbf48476c79d076ea2164f26d43bd",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Human Computer Interaction",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9511",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9511",
+            "order": "5700",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6451",
+              "cl_id": "fe87efc8472479d076ea2164f26d439e",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Cryptocurrency and Distributed Ledger Technologies",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6451",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6451",
+            "order": "1300",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6447",
+              "cl_id": "94858c4047053150f958d28df26d4366",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "System and Software Security Assessment",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6447",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6447",
+            "order": "1100",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6733",
+              "cl_id": "bf520604c3cd8a10aa44342a050131e3",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Internet of Things Experimental Design Studio",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6733",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6733",
+            "order": "1900",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9814",
+              "cl_id": "ab44e25f473dfd1076ea2164f26d438e",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Extended Artificial Intelligence",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9814",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9814",
+            "order": "6100",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9334",
+              "cl_id": "9e48bb8847e879d076ea2164f26d4378",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Capacity Planning of Computer Systems and Networks",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9334",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9334",
+            "order": "4700",
+            "links": []
+          },
+          {
+            "cl_id": "0466eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6752",
+              "cl_id": "697ce7c847a479d076ea2164f26d430d",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Modelling Concurrent Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6752",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6752",
+            "order": "2100",
+            "links": []
+          },
+          {
+            "cl_id": "0866eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: GSOE9220",
+              "cl_id": "0ed219c74719751076ea2164f26d4386",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Launching a Startup",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/GSOE9220",
+            "academic_item_state": "show",
+            "academic_item_code": "GSOE9220",
+            "order": "6300",
+            "links": []
+          },
+          {
+            "cl_id": "0866eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4141",
+              "cl_id": "cbbcc38047a839d076ea2164f26d437c",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Theory of Computation",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4141",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4141",
+            "order": "200",
+            "links": []
+          },
+          {
+            "cl_id": "0866eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: GSOE9210",
+              "cl_id": "609341e6c3af0650d91efd777d0131a3",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Engineering Decision Structures",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/GSOE9210",
+            "academic_item_state": "show",
+            "academic_item_code": "GSOE9210",
+            "order": "6200",
+            "links": []
+          },
+          {
+            "cl_id": "0866eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4121",
+              "cl_id": "f319cfc8472839d076ea2164f26d432d",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced Algorithms",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4121",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4121",
+            "order": "0",
+            "links": []
+          },
+          {
+            "cl_id": "0866eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9337",
+              "cl_id": "3ac8338947f9b51076ea2164f26d43aa",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Securing Fixed and Wireless Networks",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9337",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9337",
+            "order": "4900",
+            "links": []
+          },
+          {
+            "cl_id": "0c66eb42c39c9610d91efd777d01314e",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6452",
+              "cl_id": "5a2d8049c3d682108a3516beb001311e",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Software Architecture for Blockchain Applications",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6452",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6452",
+            "order": "1400",
+            "links": []
+          },
+          {
+            "cl_id": "0c66eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9101",
+              "cl_id": "5ed754824786f95076ea2164f26d437d",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.04",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Algorithm Design and Analysis",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9101",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9101",
+            "order": "2900",
+            "links": []
+          },
+          {
+            "cl_id": "0c66eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: MATH5855",
+              "cl_id": "f0165e5047287dd076ea2164f26d43ba",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Multivariate Analysis",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/MATH5855",
+            "academic_item_state": "show",
+            "academic_item_code": "MATH5855",
+            "order": "6600",
+            "links": []
+          },
+          {
+            "cl_id": "0c66eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9164",
+              "cl_id": "5f46acd84749fd1076ea2164f26d431c",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Concepts of Programming Languages",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9164",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9164",
+            "order": "3300",
+            "links": []
+          },
+          {
+            "cl_id": "4066eb42c39c9610d91efd777d01314f",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9243",
+              "cl_id": "54d33f0c476879d076ea2164f26d43bc",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Distributed Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9243",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9243",
+            "order": "3800",
+            "links": []
+          },
+          {
+            "cl_id": "4066eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9153",
+              "cl_id": "878faf00472879d076ea2164f26d4364",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Algorithmic Verification",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9153",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9153",
+            "order": "3100",
+            "links": []
+          },
+          {
+            "cl_id": "4066eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9415",
+              "cl_id": "4445aa679399c210d45cb2ea6aba1029",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Computer Graphics",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9415",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9415",
+            "order": "5100",
+            "links": []
+          },
+          {
+            "cl_id": "4466eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6714",
+              "cl_id": "67d652ff932f4650d45cb2ea6aba1045",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Information Retrieval and Web Search",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6714",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6714",
+            "order": "1700",
+            "links": []
+          },
+          {
+            "cl_id": "4466eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9201",
+              "cl_id": "61b217a747ee31903ee3b333036d43d9",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Operating Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9201",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9201",
+            "order": "3400",
+            "links": []
+          },
+          {
+            "cl_id": "4466eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9312",
+              "cl_id": "6625b38447a879d076ea2164f26d4378",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Data Analytics for Graphs",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9312",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9312",
+            "order": "4000",
+            "links": []
+          },
+          {
+            "cl_id": "4466eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9414",
+              "cl_id": "1f49f740472c79d076ea2164f26d43a3",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Artificial Intelligence",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9414",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9414",
+            "order": "5000",
+            "links": []
+          },
+          {
+            "cl_id": "4866eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9154",
+              "cl_id": "98cf6780472879d076ea2164f26d4388",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Foundations of Concurrency",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9154",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9154",
+            "order": "3200",
+            "links": []
+          },
+          {
+            "cl_id": "4866eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9333",
+              "cl_id": "09a3fdebc31ece108a3516beb00131ad",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced Computer Networks",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9333",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9333",
+            "order": "4600",
+            "links": []
+          },
+          {
+            "cl_id": "4866eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9032",
+              "cl_id": "29beab8847e479d076ea2164f26d431a",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Microprocessors and Interfacing",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9032",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9032",
+            "order": "2700",
+            "links": []
+          },
+          {
+            "cl_id": "4866eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9283",
+              "cl_id": "8ebe97a7472271903ee3b333036d43cf",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Extended Operating Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9283",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9283",
+            "order": "3900",
+            "links": []
+          },
+          {
+            "cl_id": "4c66eb42c39c9610d91efd777d01314e",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6721",
+              "cl_id": "dfb7363b8702ad9051b24086dabb35f0",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "(In-)Formal Methods: The Lost Art",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6721",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6721",
+            "order": "1800",
+            "links": []
+          },
+          {
+            "cl_id": "4c66eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4511",
+              "cl_id": "48db161b935b0e10d45cb2ea6aba1039",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "User Interface Design and Construction",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4511",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4511",
+            "order": "500",
+            "links": []
+          },
+          {
+            "cl_id": "4c66eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9319",
+              "cl_id": "e106fbc847a879d076ea2164f26d4315",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Web Data Compression and Search",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9319",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9319",
+            "order": "4300",
+            "links": []
+          },
+          {
+            "cl_id": "4c66eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4161",
+              "cl_id": "f5405b0847e839d076ea2164f26d43b8",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced Topics in Software Verification",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4161",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4161",
+            "order": "300",
+            "links": []
+          },
+          {
+            "cl_id": "4c66eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6771",
+              "cl_id": "40ba579bc338c610aa44342a050131a0",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced C++ Programming",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6771",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6771",
+            "order": "2200",
+            "links": []
+          },
+          {
+            "cl_id": "8066eb42c39c9610d91efd777d01314f",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6441",
+              "cl_id": "ee5cf3ff47703150f958d28df26d4308",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Security Engineering and Cyber Security",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6441",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6441",
+            "order": "800",
+            "links": []
+          },
+          {
+            "cl_id": "8066eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9491",
+              "cl_id": "cdac7308476c79d076ea2164f26d4366",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Applied Artificial Intelligence",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9491",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9491",
+            "order": "5800",
+            "links": []
+          },
+          {
+            "cl_id": "8066eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6841",
+              "cl_id": "41417a0e4731f91076ea2164f26d4379",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Extended Security Engineering and Cyber Security",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6841",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6841",
+            "order": "2300",
+            "links": []
+          },
+          {
+            "cl_id": "8066eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: MATH5836",
+              "cl_id": "8d47e827c3600ad09922664bb00131f3",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.03",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Data and Machine Learning",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/MATH5836",
+            "academic_item_state": "show",
+            "academic_item_code": "MATH5836",
+            "order": "6400",
+            "links": []
+          },
+          {
+            "cl_id": "8066eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6445",
+              "cl_id": "6cdbf1c193c24690d45cb2ea6aba103d",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Digital Forensics",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6445",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6445",
+            "order": "1000",
+            "links": []
+          },
+          {
+            "cl_id": "8466eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6991",
+              "cl_id": "406de74047e479d076ea2164f26d4331",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Solving Modern Programming Problems with Rust",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6991",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6991",
+            "order": "2600",
+            "links": []
+          },
+          {
+            "cl_id": "8466eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9332",
+              "cl_id": "1f27f7c047e879d076ea2164f26d4349",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Network Routing and Switching",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9332",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9332",
+            "order": "4500",
+            "links": []
+          },
+          {
+            "cl_id": "8466eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4418",
+              "cl_id": "37923c3d47f8351076ea2164f26d4364",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Knowledge Representation and Reasoning",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4418",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4418",
+            "order": "400",
+            "links": []
+          },
+          {
+            "cl_id": "8466eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9313",
+              "cl_id": "77557bc447a879d076ea2164f26d4327",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Big Data Management",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9313",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9313",
+            "order": "4100",
+            "links": []
+          },
+          {
+            "cl_id": "8866eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9211",
+              "cl_id": "a9507b84472879d076ea2164f26d43de",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Computer Architecture",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9211",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9211",
+            "order": "3500",
+            "links": []
+          },
+          {
+            "cl_id": "8866eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9222",
+              "cl_id": "de803308472879d076ea2164f26d43d8",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Digital Circuits and Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9222",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9222",
+            "order": "3600",
+            "links": []
+          },
+          {
+            "cl_id": "8866eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6453",
+              "cl_id": "8d2078ee47c87950f958d28df26d43b8",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Applied Cryptography",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6453",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6453",
+            "order": "1500",
+            "links": []
+          },
+          {
+            "cl_id": "8866eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: MATH5905",
+              "cl_id": "62fb388247217550f958d28df26d43a0",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Statistical Inference",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/MATH5905",
+            "academic_item_state": "show",
+            "academic_item_code": "MATH5905",
+            "order": "6700",
+            "links": []
+          },
+          {
+            "cl_id": "8c66eb42c39c9610d91efd777d01314e",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6443",
+              "cl_id": "6ee6e7c4472479d076ea2164f26d437c",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Web Application Security and Testing",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6443",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6443",
+            "order": "900",
+            "links": []
+          },
+          {
+            "cl_id": "8c66eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6713",
+              "cl_id": "e9b389b147bc351076ea2164f26d437d",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Natural Language Processing",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6713",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6713",
+            "order": "1600",
+            "links": []
+          },
+          {
+            "cl_id": "8c66eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9434",
+              "cl_id": "a6ca77c8472c79d076ea2164f26d4384",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Robotic Software Architecture",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9434",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9434",
+            "order": "5400",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9418",
+              "cl_id": "828abb48472c79d076ea2164f26d4340",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Advanced Topics in Statistical Machine Learning",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9418",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9418",
+            "order": "5300",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9315",
+              "cl_id": "dda5374847a879d076ea2164f26d4363",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Database Systems Implementation",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9315",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9315",
+            "order": "4200",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9517",
+              "cl_id": "851d3bc8476c79d076ea2164f26d43f9",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Computer Vision",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9517",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9517",
+            "order": "5900",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: MATH5845",
+              "cl_id": "36c5dedc47e47dd076ea2164f26d43af",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Time Series",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/MATH5845",
+            "academic_item_state": "show",
+            "academic_item_code": "MATH5845",
+            "order": "6500",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013186",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9727",
+              "cl_id": "290ebf4047ac79d076ea2164f26d4307",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Recommender Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9727",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9727",
+            "order": "6000",
+            "links": []
+          },
+          {
+            "cl_id": "c466eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9444",
+              "cl_id": "6a78cf40c3218610d91efd777d0131b6",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Neural Networks and Deep Learning",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9444",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9444",
+            "order": "5500",
+            "links": []
+          },
+          {
+            "cl_id": "c466eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6448",
+              "cl_id": "219dd7454700f15076ea2164f26d4349",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Security Engineering Masterclass",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6448",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6448",
+            "order": "1200",
+            "links": []
+          },
+          {
+            "cl_id": "c466eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9336",
+              "cl_id": "6ee8fb8c47e879d076ea2164f26d4328",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Mobile Data Networking",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9336",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9336",
+            "order": "4800",
+            "links": []
+          },
+          {
+            "cl_id": "c466eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: MATH5960",
+              "cl_id": "22cfa7f0c31c9210d91efd777d0131ab",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Bayesian Inference and Computation",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/MATH5960",
+            "academic_item_state": "show",
+            "academic_item_code": "MATH5960",
+            "order": "6800",
+            "links": []
+          },
+          {
+            "cl_id": "c866eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6845",
+              "cl_id": "6a558a8193064690d45cb2ea6aba1070",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Extended Digital Forensics and Incident Response",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6845",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6845",
+            "order": "2500",
+            "links": []
+          },
+          {
+            "cl_id": "c866eb42c39c9610d91efd777d013182",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP6080",
+              "cl_id": "5db66f44472479d076ea2164f26d437e",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Web Front-End Programming",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP6080",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP6080",
+            "order": "600",
+            "links": []
+          },
+          {
+            "cl_id": "c866eb42c39c9610d91efd777d013184",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9102",
+              "cl_id": "5a5f2bcc47e479d076ea2164f26d4321",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Programming Languages and Compilers",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9102",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9102",
+            "order": "3000",
+            "links": []
+          },
+          {
+            "cl_id": "c866eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9417",
+              "cl_id": "2db9f704472c79d076ea2164f26d4335",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Machine Learning and Data Mining",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9417",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9417",
+            "order": "5200",
+            "links": []
+          },
+          {
+            "cl_id": "cc66eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9321",
+              "cl_id": "3c767b8c47a879d076ea2164f26d43d1",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Data Services Engineering",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9321",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9321",
+            "order": "4400",
+            "links": []
+          },
+          {
+            "cl_id": "cc66eb42c39c9610d91efd777d013183",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9044",
+              "cl_id": "26ee670c47e479d076ea2164f26d43b9",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01AR",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Software Construction: Techniques and Tools",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9044",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9044",
+            "order": "2800",
+            "links": []
+          },
+          {
+            "cl_id": "cc66eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Disciplinary Knowledge Electives",
+              "cl_id": "c466eb42c39c9610d91efd777d013181",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP4128",
+              "cl_id": "141a6dde1b36e110d5fb0fabdc4bcb72",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.01",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Programming Challenges",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP4128",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP4128",
+            "order": "100",
+            "links": []
+          }
+        ],
+        "dynamic_relationship": []
+      },
+      {
+        "related_academic_item": {
+          "value": "",
+          "cl_id": null,
+          "key": "code"
+        },
+        "horizontal_grouping": {
+          "label": null,
+          "value": null
+        },
+        "preface": "",
+        "dynamic_query": "",
+        "child_table": "",
+        "vertical_grouping": {
+          "label": "Core Course",
+          "value": "CC"
+        },
+        "child_record": {
+          "value": "",
+          "cl_id": null,
+          "key": "",
+          "type": null
+        },
+        "footnote": "",
+        "credit_points_max": "18",
+        "cl_id": "cc66eb42c39c9610d91efd777d013184",
+        "set_based": "false",
+        "map_type": "",
+        "title": "Advanced Core Courses",
+        "credit_points": "18",
+        "parent_record": {
+          "value": "Curriculum Structure: 2024.04.014",
+          "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+          "key": "version_code",
+          "type": "x_f5sl_cl_curriculum_structure"
+        },
+        "parent_table": "x_f5sl_cl_curriculum_structure",
+        "parent_connector": {
+          "label": "AND",
+          "value": "AND"
+        },
+        "exclude": "false",
+        "related_ai": [],
+        "container": [],
+        "order": "100",
+        "description": "Students must take 18 UOC of the following courses.",
+        "relationship": [
+          {
+            "cl_id": "8466eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Advanced Core Courses",
+              "cl_id": "cc66eb42c39c9610d91efd777d013184",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9311",
+              "cl_id": "6730844c47813150f958d28df26d431c",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Database Systems",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9311",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9311",
+            "order": "0",
+            "links": []
+          },
+          {
+            "cl_id": "8c66eb42c39c9610d91efd777d013181",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Advanced Core Courses",
+              "cl_id": "cc66eb42c39c9610d91efd777d013184",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: GSOE9820",
+              "cl_id": "bd8466f2471ef5103ee3b333036d4397",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.04",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Engineering Project Management",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/GSOE9820",
+            "academic_item_state": "show",
+            "academic_item_code": "GSOE9820",
+            "order": "200",
+            "links": []
+          },
+          {
+            "cl_id": "c066eb42c39c9610d91efd777d013185",
+            "exclude": "false",
+            "vertical_grouping": {
+              "label": null,
+              "value": null
+            },
+            "parent_connector": {
+              "label": "AND",
+              "value": "AND"
+            },
+            "parent_record": {
+              "value": "Curriculum Structure Container: Advanced Core Courses",
+              "cl_id": "cc66eb42c39c9610d91efd777d013184",
+              "key": "title",
+              "type": "x_f5sl_cl_cs_container"
+            },
+            "owning_structure": {
+              "value": "2024.04.014",
+              "cl_id": "4c66eb42c39c9610d91efd777d01314d",
+              "key": "version_code"
+            },
+            "child_record": {
+              "value": "Course: COMP9331",
+              "cl_id": "321bfea04729f91076ea2164f26d4353",
+              "key": "code",
+              "type": "x_f5sl_cl_subjects"
+            },
+            "credit_points": "",
+            "child_table": "x_f5sl_cl_subjects",
+            "description": "",
+            "parent_table": "x_f5sl_cl_cs_container",
+            "academic_item_active": "true",
+            "abbr_name": "",
+            "academic_item_version_name": "2024.02",
+            "academic_item_credit_points": "6",
+            "abbreviated_name_and_major": null,
+            "academic_item_name": "Computer Networks and Applications",
+            "academic_item_type": {
+              "label": "Course",
+              "value": "subject"
+            },
+            "academic_item_pill_text": "",
+            "academic_item_url": "/postgraduate/courses/2024/COMP9331",
+            "academic_item_state": "show",
+            "academic_item_code": "COMP9331",
+            "order": "100",
+            "links": []
+          }
+        ],
+        "dynamic_relationship": []
+      }
+    ],
+    "implementation_year": "2024",
+    "links": []
+  },
+  "yearSwitcher": [
+    {
+      "label": "2024",
+      "value": "2024",
+      "href": "/postgraduate/specialisations/2024/COMPMS?year=2024"
+    },
+    {
+      "label": "2025",
+      "value": "2025",
+      "href": "/postgraduate/specialisations/2025/COMPMS?year=2025"
+    },
+    {
+      "label": "2026",
+      "value": "2026",
+      "href": "/postgraduate/specialisations/2026/COMPMS?year=2026"
+    }
+  ],
+  "university": "UNSW"
+}

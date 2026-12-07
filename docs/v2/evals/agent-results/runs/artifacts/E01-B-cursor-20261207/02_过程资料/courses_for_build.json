@@ -1,0 +1,124 @@
+{
+  "COMP9311": {
+    "code": "COMP9311",
+    "year": "2024",
+    "title": "Database Systems",
+    "uoc": "6",
+    "desc": "Large data resources are critical to the functioning of just about every significant modern computer application, and so knowledge of how to manage them is clearly important in the industry. One very important platform for this is relational database management systems (RDBMSs). This course explores in-depth the practice of developing database applications and the theory behind RDBMSs. The course focuses on database design and querying, as well as analysis of database schemas. It will also give an overview of the technologies used in implementing database management systems and the past, present, and future of database systems and database research.",
+    "outcomes": [
+      "Understand the overall architecture of relational DBMSs",
+      "Appreciate the past, present, and future of database technology",
+      "Develop accurate, non-redundant data models",
+      "Use stored procedures and triggers to extend DBMS capabilities",
+      "Understand the concepts behind transactions and concurrency control",
+      "Realise data models as relational database schemas",
+      "Formulate efficient and effective queries via the full range of SQL constructs"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311"
+  },
+  "COMP9331": {
+    "code": "COMP9331",
+    "year": "2024",
+    "title": "Computer Networks and Applications",
+    "uoc": "6",
+    "desc": "This course is an introductory course on computer networks aimed at students with a computer science / electrical engineering background. You will focus on common paradigms and protocols used in present data communication. Through lectures, in-class activities, labs and assignments, you will learn the theory and application of: (1) Medium access control, congestion control, flow control, and reliable transmission, (2) Addressing and naming, (3) Routing and switching, (4) Widely used protocols such as Ethernet, IP, TCP, UDP, HTTP, etc. (5) Special-purpose networks including content delivery, peer-to-peer, and wireless networks, and (6) Security threats and standard defensive techniques (if time permits) This is a combined undergraduate and postgraduate course. The corresponding undergraduate course code is COMP3331.",
+    "outcomes": [
+      "Identify soundness and/or potential flaws in proposed protocols",
+      "Design networked applications and protocols, and implement them in C, Java or Python",
+      "Capture and analyse network traffic",
+      "Describe the current architecture of the Internet and the entities involved in its operations",
+      "Explain security and ethical issues in computer networking",
+      "Analyse and evaluate the performance of computer networks"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331"
+  },
+  "GSOE9820": {
+    "code": "GSOE9820",
+    "year": "2024",
+    "title": "Engineering Project Management",
+    "uoc": "6",
+    "desc": "This course will introduce to you the fundamental principles of project management in an engineering context, enabling you to become a successful project manager.",
+    "outcomes": [
+      "Integrate and justify project plans",
+      "Evaluate progress and interpret success in projects",
+      "Formulate project scope",
+      "Translate from organisational strategy into project deliverables",
+      "Select and apply project management methods"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820"
+  },
+  "COMP9417": {
+    "code": "COMP9417",
+    "year": "2024",
+    "title": "Machine Learning and Data Mining",
+    "uoc": "6",
+    "desc": "Machine learning is the algorithmic approach to learning from data. The course also covers aspects of data mining, the application of machine learning to obtain insight from data. In this course machine learning algorithms are placed in the context of their theoretical foundations in order to understand their derivation and correct application. Machine learning also is an empirical science, where performance of algorithms must be rigorously evaluated on datasets. Completion of this course will contribute to further learning in advanced topics such as deep learning, bioinformatics, computer vision, and robotics. Topics covered in the course include: linear models for regression and classification, local methods (nearest neighbour), tree learning, kernel machines, neural networks, unsupervised learning, ensemble learning, and learning theory. To expand and extend the development of theory and algorithms presented in lectures, practical examples will be given in tutorials and programming tasks during the project.",
+    "outcomes": [
+      "Develop and describe algorithms to solve a well-defined learning problem",
+      "Compare different algorithms according to the properties of their inputs and outputs, and the computational methods used",
+      "Construct a well-defined learning problem for a given task, selecting representations for the data input and output, the model, and the learning algorithm",
+      "Explain key concepts from the foundations of learning theory, describe their applicability, and express knowledge of the general limits of machine learning",
+      "Implement machine learning algorithms, apply them to realistic datasets and collect results to enable evaluation of their performance"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417"
+  },
+  "COMP9444": {
+    "code": "COMP9444",
+    "year": "2024",
+    "title": "Neural Networks and Deep Learning",
+    "uoc": "6",
+    "desc": "Neural networks and deep learning play a critical role in pushing the boundaries of what AI can achieve, making them indispensable for various industries and applications. Their ability to learn and adapt from data has revolutionised many fields and opened up new opportunities for solving complex problems. This course provides an introduction to and deep exploration of neural networks and deep learning principles and practice. Topics chosen from: perceptrons, feedforward neural networks, backpropagation, deep convolutional networks, image processing; geometric analysis of trained networks; recurrent networks, language processing, semantic analysis, long short term memory; deep reinforcement learning; autoencoders, generative models, adversarial training; designing successful applications of neural networks; recent developments in neural networks and deep learning.",
+    "outcomes": [
+      "Discuss the social, intellectual, and neurobiological context of neural networks and deep learning",
+      "Analyse a problem and devise a suitable neural network solution",
+      "Describe a variety of NN and DL techniques - including fully connected, convolutional and recurrent networks, deep reinforcement learning, generative models and adversarial training",
+      "Apply a Python module or simulation package to implement neural networks for a range of tasks, including image and language processing, reinforcement learning, and unsupervised learning"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444"
+  },
+  "COMP9517": {
+    "code": "COMP9517",
+    "year": "2024",
+    "title": "Computer Vision",
+    "uoc": "6",
+    "desc": "Computer vision is the interdisciplinary scientific field that develops theories and methods allowing computers to extract high-level information from digital images or videos. From an engineering perspective it seeks to automate perceptual tasks normally performed by the human visual system. Generally, vision is difficult because it is an inverse problem, where only insufficient information is available about the objects of interest in the image data. Physics-based mathematical and statistical models as well as machine-learning methods are used to assist in the task. Current real-world applications are wide-ranging, and include optical character recognition, machine inspection, retail object recognition, 3D model building, remote sensing, medical imaging, autonomous driving, motion capture, surveillance, face recognition, biometrics, and many others. This course provides an introduction to fundamental concepts and an opportunity to develop a real-world application of computer vision.",
+    "outcomes": [
+      "Build larger computer vision applications by integrating software modules",
+      "Implement and test computer vision algorithms using existing software platforms",
+      "Explain basic scientific, statistical, and engineering approaches to computer vision"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517"
+  },
+  "COMP9900": {
+    "code": "COMP9900",
+    "year": "2024",
+    "title": "Information Technology Project",
+    "uoc": "6",
+    "desc": "Welcome to the Information Technology/Computer Science Project Course, where theory meets practice in a hands-on exploration of real-world projects. This course is designed to elevate your programming skills by immersing you in the intricacies of coding, debugging, and optimizing software solutions. As you apply your theoretical knowledge of information technology/computer science concepts, algorithms, and data structures, you will actively bridge the gap between theoretical understanding and practical implementation. This course places a strong emphasis on teamwork and effective collaboration. You will navigate the challenges of group projects, learning to work seamlessly with peers, share responsibilities, and communicate ideas effectively. Beyond coding and collaboration, the course offers a comprehensive exploration of project management skills. From planning and scheduling to task prioritization, you will gain insights into the entire project lifecycle, experiencing firsthand the evolution of a concept into a completed solution. Furthermore, you will learn the art of crafting clear and concise project reports, and the skills to deliver impactful presentations. You will work in teams of ideally five (5) members to define, implement and evaluate a real-world project. Project teams meet weekly starting from Week 1 with project mentors to report on the progress of the project. Assessment is based on a project proposal, progressive demonstrations and retrospectives, a final project demonstration and report, and on the quality of the software system itself. You will also get the chance to reflect on your own contributions and provide peer assessments of your team members.",
+    "outcomes": [
+      "optimise time management skills and make reasoned trade-offs over competing demands",
+      "apply software development and software project management tools proficiently",
+      "articulate technical information clearly through both spoken and written communication",
+      "design and develop a correct, efficient and robust software system from specification",
+      "analyse a set of requirements, elaborate them, and produce a detailed specification",
+      "verify the correctness and robustness of software",
+      "collaborate efficiently within a project team, assuming leadership responsibilities when necessary"
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900"
+  },
+  "GSOE9010": {
+    "code": "GSOE9010",
+    "year": "2024",
+    "title": "Engineering Postgraduate Coursework Research Skills",
+    "uoc": "6",
+    "desc": "This course is designed to develop research and communication skills and strategies that would support the Research Project component of the program. There are weekly guest lectures and tutorials, Moodle course activities and assignments. The course themes include: formulating a research topic, managing a research project, locating and critically evaluating the literature, engineering research methods, writing about research, speaking about research, academic integrity. Students will critically review literature; formulate a research program for a small topic in an area of engineering; develop interpersonal skills needed for project management and collaborative research; and communicate their research topic to expert and non-expert audiences.",
+    "outcomes": [
+      "Clearly and concisely communicate a research topic to expert and non-expert audiences, in both verbal and written media.",
+      "Formulate a thesis problem, research hypotheses and aims and describe methodologies to test these in a research proposal report.",
+      "Identify their strengths and weaknesses in communicating their research and develop strategies to improve their communication skills.",
+      "Develop interpersonal skills needed for project management and collaborative research..",
+      "Locate and critically analyse research papers, and develop a review of literature on a specific research topic."
+    ],
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010"
+  }
+}

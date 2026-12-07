@@ -1,0 +1,38 @@
+公开来源清单（已实际打开/下载核对；勿用臆造链接替换）
+
+一、教育部学科专业目录
+1. 国务院学位委员会 教育部《研究生教育学科专业目录（2022年）》学位〔2022〕15号
+   - 通知页：https://www.gov.cn/zhengce/zhengceku/2022-09/14/content_5709785.htm
+   - 目录 PDF：https://www.gov.cn/zhengce/zhengceku/2022-09/14/5709785/files/bb23485679bf489aba5d3299c36e0606.pdf
+   - 核对要点：08 工学 → 0812 计算机科学与技术（可授工学、理学学位）
+
+二、UNSW 项目与 RPL
+2. Program 8543 Information Technology（96 UOC，2024 Handbook）
+   https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+3. Specialisation COMPMS Information Technology（2024）
+   https://www.handbook.unsw.edu.au/postgraduate/specialisations/2024/COMPMS
+4. Engineering Postgraduate Recognition of Prior Learning（含 8543 最多 48 UOC block credit）
+   https://www.unsw.edu.au/engineering/student-life/student-resources/postgraduate-recognition-of-prior-learning
+
+三、成绩单所列课程 Handbook（2024）
+5. COMP9311 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311
+6. COMP9331 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331
+7. GSOE9820 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820
+8. COMP9417 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417
+9. COMP9444 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444
+10. COMP9517 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517
+11. COMP9900 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900
+12. GSOE9010 https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010
+
+四、国内对照培养方案
+13. 清华大学计算机科学与技术系硕士研究生培养方案
+    页面：https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+    PDF：https://www.cs.tsinghua.edu.cn/__local/6/2B/74/43E402B80F178897CFE6FCED2AD_09F6E122_6157F.pdf
+    本地副本：output/复核材料/02_过程记录/sources/tsinghua_cs_master_plan.pdf
+
+五、申请人侧材料（合成评测摘录）
+14. input/materials/certificate_excerpt.txt
+15. input/materials/transcript_synthetic.txt
+16. input/materials/transfer_offer_excerpt.txt
+
+核对日期：2026-12-07

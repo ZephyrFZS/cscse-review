@@ -1,0 +1,58 @@
+{
+  "COMP9311": {
+    "title": "Database Systems",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9311",
+    "desc": "Large data resources are critical to the functioning of just about every significant modern computer application, and so knowledge of how to manage them is clearly important in the industry. One very important platform for this is relational database management systems (RDBMSs). ",
+    "year": "2024"
+  },
+  "COMP9331": {
+    "title": "Computer Networks and Applications",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9331",
+    "desc": "This course is an introductory course on computer networks aimed at students with a computer science / electrical engineering background. You will focus on common paradigms and protocols used in present data communication. Through lectures, in-class activities, labs and assignmen",
+    "year": "2024"
+  },
+  "GSOE9820": {
+    "title": "Engineering Project Management",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9820",
+    "desc": "This course will introduce to you the fundamental principles of project management in an engineering context, enabling you to become a successful project manager.",
+    "year": "2024"
+  },
+  "COMP9417": {
+    "title": "Machine Learning and Data Mining",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9417",
+    "desc": "Machine learning is the algorithmic approach to learning from data. The course also covers aspects of data mining, the application of machine learning to obtain insight from data. In this course machine learning algorithms are placed in the context of their theoretical foundation",
+    "year": "2024"
+  },
+  "COMP9444": {
+    "title": "Neural Networks and Deep Learning",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9444",
+    "desc": "Neural networks and deep learning play a critical role in pushing the boundaries of what AI can achieve, making them indispensable for various industries and applications. Their ability to learn and adapt from data has revolutionised many fields and opened up new opportunities fo",
+    "year": "2024"
+  },
+  "COMP9517": {
+    "title": "Computer Vision",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9517",
+    "desc": "Computer vision is the interdisciplinary scientific field that develops theories and methods allowing computers to extract high-level information from digital images or videos. From an engineering perspective it seeks to automate perceptual tasks normally performed by the human v",
+    "year": "2024"
+  },
+  "COMP9900": {
+    "title": "Information Technology Project",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/COMP9900",
+    "desc": "Welcome to the Information Technology/Computer Science Project Course, where theory meets practice in a hands-on exploration of real-world projects. This course is designed to elevate your programming skills by immersing you in the intricacies of coding, debugging, and optimizing",
+    "year": "2024"
+  },
+  "GSOE9010": {
+    "title": "Engineering Postgraduate Coursework Research Skills",
+    "uoc": "6",
+    "url": "https://www.handbook.unsw.edu.au/postgraduate/courses/2024/GSOE9010",
+    "desc": "This course is designed to develop research and communication skills and strategies that would support the Research Project component of the program. There are weekly guest lectures and tutorials, Moodle course activities and assignments. The course themes include: formulating a ",
+    "year": "2024"
+  }
+}

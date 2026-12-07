@@ -91,7 +91,7 @@ metadata:
 | 课描检索方法 | [course-sources.md](course-sources.md) |
 | QS 高校 handbook 预存链接 | [qs300-course-sources.md](qs300-course-sources.md) |
 | 虚构样例 | [examples.md](examples.md) |
-| 脚本与测试（含统一校验 `case_validate`） | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
+| 脚本与测试（含统一校验 `case_validate`）；`case.example.yaml` 给**通用**培养目标表骨架（开设单位→实践与研究环节）与有效填写句式，勿只写两三行、勿照抄示例当事实 | [scripts/](scripts/)、[scripts/tests/](scripts/tests/)、[scripts/case.example.yaml](scripts/case.example.yaml) |
 | 评测（L1–L3；L4 跑法见 l4-runbook） | [docs/v2/evals/](docs/v2/evals/) |
 | V2 实施总进度 | [docs/v2/PROGRESS.md](docs/v2/PROGRESS.md) |
 | 客户端能力矩阵与**降级**（无网/无脚本/无 Word） | [references/client-adapters.md](references/client-adapters.md) |

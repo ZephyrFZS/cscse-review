@@ -1,0 +1,30 @@
+【虚构成绩单 / 学业记录 — 合成 · 评测专用】
+School: The University of New South Wales (UNSW Sydney)
+Program: Master of Information Technology (Program code 8543)
+Specialisation reference: COMPMS — Information Technology
+Degree requirement: 96 Units of Credit (UOC)  [UNSW Handbook 2024]
+
+=== Recognition of Prior Learning (Block credit) ===
+Item code (synthetic label only): RPL48_BLOCK
+Title: Advanced Standing / Block RPL (cognate AQF-8 prior study)
+UOC: 48
+Note: Packaged block credit awarded under UNSW Engineering postgraduate RPL rules
+      for program 8543 (maximum 48 UOC). No per-course UNSW codes are listed on
+      this transcript for the RPL block. Do NOT invent constituent course codes.
+
+=== Courses taken at UNSW (toward the remaining 48 UOC) ===
+Course Code | Title (as on record)              | UOC | Term (synthetic)
+COMP9311    | Database Systems                  | 6   | T1
+COMP9331    | Computer Networks and Applications| 6   | T2
+GSOE9820    | Engineering Project Management    | 6   | T3
+COMP9417    | Machine Learning and Data Mining  | 6   | T1
+COMP9444    | Neural Networks and Deep Learning | 6   | T2
+COMP9517    | Computer Vision                   | 6   | T3
+COMP9900    | Information Technology Project    | 6   | T1
+GSOE9010    | Engineering Postgraduate Coursework Research Skills | 6 | T2
+
+=== Credit summary (this complete extract) ===
+RPL block:           48 UOC
+Taken at UNSW:       48 UOC  (8 × 6)
+Total toward degree: 96 UOC  (= program requirement)
+Status: COMPLETE extract for evaluation (not a partial 72/96 stub)

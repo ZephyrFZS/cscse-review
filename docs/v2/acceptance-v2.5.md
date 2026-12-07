@@ -24,9 +24,9 @@ Summary: 101 passed, 0 failed, 60 total
 | **V25-01** | ✅ 已完成（数据集） | 原 E01 → `E01-negative`；新建正向 E01（UNSW 8543 + 48 UOC block RPL + 真实 COMP*/GSOE* 课号）；`DATA_VERIFICATION.md` + 密封参考隔离 |
 | **V25-02** | ✅ 已复现并修复 | 见 §2；fixtures 57–60 |
 | **V25-03** | ✅ E01-C 已冻结 | 独立会话产出交件包；快照 `docs/v2/evals/agent-results/runs/artifacts/E01-C-cursor-20261207/`；记录 `runs/E01-C-cursor-20261207.md` |
-| **V25-04** | ⏸ 需人工 | E01 A/B/C 对照未跑；禁止编造六项指标 |
+| **V25-04** | ✅ Cursor E01 A/B/C 已冻结 | 见 `evals/agent-results/runs/E01-{A,B,C}-cursor-20261207.md`；**禁止编造提升比例**；Codex/Claude/国内端未跑 |
 | **V25-05** | ⏸ 需人工 | WorkBuddy / QoderWork 本环境不可用；未宣称兼容通过 |
-| **V25-06** | ◐ 部分 | 确定性回归与文档已更新；产品价值/L4/客户端仍待人工回填后收口 |
+| **V25-06** | ◐ 部分 | Cursor L4 主路径已回填；国内端与跨客户端仍待收口；禁止编造提升比例 |
 
 ## 2. V25-02 复现与修复
 
@@ -65,9 +65,9 @@ Summary: 101 passed, 0 failed, 60 total
 |------|------|
 | 代码实现 | V25-02 已修；D001–D159 产品决策未改；无 RAG/多 Agent/后端扩张 |
 | 确定性测试 | 本机全绿（含 57–60）；**≠** L4 通过 |
-| 真实 Agent 评测 | ◐ **E01-C 已冻结**；A/B 与 E05/E06 未完成 |
+| 真实 Agent 评测 | ◐ **E01 A/B/C + E05-C + E06-C（Cursor）已冻结**；国内端未完成 |
 | 客户端兼容 | Cursor 工具链作者侧可用；WorkBuddy/Qoder **未测** |
-| 产品价值验证 | ◐ 仅有 C 组单臂证据；**待 A/B 对照后**再谈相对价值；不得宣称提升比例 |
+| 产品价值验证 | ◐ Cursor E01 三臂 + E05/E06 已记；**不得宣称提升比例**；待国内端 |
 
 ## 4. 停止条件
 

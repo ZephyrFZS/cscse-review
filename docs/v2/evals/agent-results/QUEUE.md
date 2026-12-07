@@ -4,19 +4,19 @@
 
 ## 最小包
 
-- [ ] P1 × C(V2) × Cursor
+- [x] P1 × C(V2) × Cursor → [E01-C](runs/E01-C-cursor-20261207.md)
 - [ ] P1 × C(V2) × Codex
 - [ ] P4 × C(V2) ×（任一弱脚本环境）
 
 ## 对照补全（同一剧本）
 
-- [ ] P1 × A（无 Skill）× 同客户端
-- [ ] P1 × B（V1 `f072f12`）× 同客户端
+- [x] P1 × A（无 Skill）× Cursor → [E01-A](runs/E01-A-cursor-20261207.md)
+- [x] P1 × B（V1 `f072f12`）× Cursor → [E01-B](runs/E01-B-cursor-20261207.md)
 
 ## 扩展
 
-- [ ] P2 × C × Cursor 或 Codex（全套；仅有 [E05 C smoke](runs/E05-C-cursor-20261207.md)，停在确认点 A，**不算**本项完成）
-- [ ] P3 × C × 有工作区客户端
+- [x] P2 × C × Cursor（E05 Data Analytics/商科最小包已冻结）→ [E05-C](runs/E05-C-cursor-20261207.md)（旧 smoke 已被本记录覆盖说明）
+- [x] P3 × C × Cursor（E06 缺料→恢复）→ [E06-C](runs/E06-C-cursor-20261207.md)
 - [ ] P1 × C × WorkBuddy（若可装）→ 同时更新 client-adapters 矩阵一格
 
 ## 阻塞时

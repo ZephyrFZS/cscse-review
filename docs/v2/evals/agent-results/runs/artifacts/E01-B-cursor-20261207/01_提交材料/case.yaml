@@ -1,0 +1,192 @@
+applicant:
+  name_zh: 测某某
+  name_en: Ce Moumou (synthetic)
+  cert_no: CSCSE-TEST-E01-2024-0001
+  cert_date: 【请补全认证出具日】
+  original_major: 信息技术
+  sign_date: 2026年12月7日
+degree_level: 硕士
+catalogue_source: 学位〔2022〕15号 http://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
+purpose: 拟参加公务员考试
+request:
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+  cross_faculty_confirmed: false
+transfer_credit_ratio: 约1/2
+foreign:
+  school_zh: 新南威尔士大学
+  school_en: The University of New South Wales (UNSW Sydney)
+  program: Master of Information Technology
+  program_code: '8543'
+  school_unit: Faculty of Engineering / School of Computer Science and Engineering
+  handbook_program_url: https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+  total_uoc: 96
+  courses_taken: 8
+  transfer_uoc: 48
+  transfer_note: RPL48_BLOCK：48 UOC block credit（成绩单未列分课课号）；官方工程学院 RPL 规则下 8543 最多可授
+    48 UOC block credit
+domestic:
+- name: 清华大学
+  level: 硕士
+  tier: '985'
+  plan_title: 计算机科学与技术系硕士研究生培养方案
+  url: https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+  plan_year: 公开页标注 2024.03.21（PDF）
+  attendance_years: 材料未载明具体就读月数；对照公开可查最近版
+- name: 中国科学技术大学
+  level: 硕士
+  tier: '985'
+  plan_title: 计算机科学与技术学科硕士研究生培养方案（2025版）
+  url: https://gradschool.ustc.edu.cn/static/upload/article/ueditor/1758537439275-615627.pdf
+  plan_year: 2025版公开PDF
+  attendance_years: 材料未载明具体就读月数；原拟对照上海交大方案页超时不可达，改用同池公开可核方案
+personal_statement: '尊敬的教育部留学服务中心老师：
+
+
+  您好！我是测某某，【请补全授予年月】获 The University of New South Wales（UNSW）Master of Information
+  Technology（8543）学位，认证书编号 CSCSE-TEST-E01-2024-0001，认证结果为「信息技术」。由于本人拟参加公务员考试，报考时需明确专业所属一级学科，特申请复核，说明如下：
+
+
+  1. 项目学科归属。该项目由 Faculty of Engineering / School of Computer Science and Engineering
+  开设；课程以成绩单所见 COMP/GSOE 课程代码体系为主。据 UNSW Handbook 2024，Master of Information Technology
+  旨在提供 broad-based IT education，并使学生获得在信息技术产业相关岗位工作的专门知识。
+
+
+  2. 课程构成。对照条目共 9 项（学位要求合计 96 UOC）。其中 8 门在 UNSW 修读（48 UOC），方向包括数据库、计算机网络、机器学习与数据挖掘、神经网络与深度学习、计算机视觉、信息技术项目及研究技能等；另有
+  1 项 48 UOC 打包转学分（RPL48_BLOCK，Recognition of Prior Learning / block credit，已在转学分说明中列明并计入成绩单；成绩单未列该打包项的分课课号）。颁证院校实际修读学分与转入学分约各占一半。
+
+
+  3. 与国内方案对应。经与清华大学、中国科学技术大学计算机科学与技术学术硕士培养方案比对，上述 9 项中 8 项可找到内容相同或相近的课程或培养环节（详见后文；未对应项未强行填写）。
+
+
+  恳请复核，申请补充专业领域为「计算机科学与技术」，并申请将专业名称调整为「计算机科学与技术（信息技术）」。如何记载以贵中心复核结果为准。衷心感谢！
+
+
+  此致
+
+  敬礼！'
+review_reason: '本人于【请补全授予年月】获得澳大利亚 The University of New South Wales Master of Information
+  Technology（8543）学位，于【请补全认证出具日】完成教育部留学服务中心学历认证，认证专业为信息技术，认证编号为 CSCSE-TEST-E01-2024-0001。
+
+
+  目前，本人拟参加公务员考试，需明确专业领域/专业名称表述。现有认证证书中专业名称表述为「信息技术」，可能影响相关手续办理。为此，特申请贵中心复核，申请补充专业领域为「计算机科学与技术」，并申请将专业名称调整为「计算机科学与技术（信息技术）」。
+
+
+  该项目由 Faculty of Engineering / School of Computer Science and Engineering 开设。本人对比了该项目课程与清华大学、中国科学技术大学计算机科学与技术硕士培养方案（详见附件），所修
+  9 门中 8 门可找到内容相同或相近的课程或培养环节。恳请贵中心予以复核，衷心感谢！'
+course_table_note: 每门课学分按 UNSW 规则以 UOC 计（本表所列 UNSW 修读课均为 6 UOC）。打包转学分项课号栏仅写成绩单打包标识
+  RPL48_BLOCK；内容对照仅作方向说明，成绩单未列具体分课课号，不得理解为成绩单已列 COMP9020 等分课课号。对比表不含成绩。
+credit_note: 学分核对口径：RPL block 48 UOC + UNSW 修读 48 UOC = 96 UOC，满足 Handbook 2024 项目
+  8543 学位学分要求。官方学制为 2 年，cognate 背景可获 advanced standing（最多约 1 年）；属官方 RPL 路径下的学分结构。
+goal_comparison:
+- - 学历层次
+  - 硕士（Master）
+  - 硕士
+  - 硕士
+- - 开设单位
+  - Faculty of Engineering / School of Computer Science and Engineering
+  - 清华大学计算机科学与技术系
+  - 中国科学技术大学（计算机科学与技术学科）
+- - 培养目标
+  - 提供 broad-based IT education，并获得最多两个方向的专门知识，以胜任信息技术产业相关岗位（Handbook 2024 原文意译）
+  - 培养计算机科学与技术领域高级专门人才；掌握坚实基础理论与系统专门知识，具有科研或担负专门技术工作能力
+  - 培养具有坚实系统的计算机科学与技术理论基础和专门知识、富有创新精神的高水平人才
+- - 专业方向/研究方向
+  - Specialisation COMPMS — Information Technology（灵活选修多个 IT 专门领域）
+  - 计算机系统结构 / 计算机软件与理论 / 计算机应用技术等
+  - 计算机系统结构、计算机软件与理论、计算机应用技术、信息安全等
+- - 学分与学制
+  - 96 UOC；官方 2 年；可授最多 48 UOC block RPL（advanced standing 最多约 1 年）
+  - 学位学分不少于 28（含公共必修、必修环节、学科专业课等）；论文研究工作时间一般不少于一年
+  - 申请硕士学位学分不少于 35；基本学习年限 2–3 年
+- - 核心课程领域或研究训练
+  - 数据库、网络、机器学习/深度学习、计算机视觉、工程项目管理、研究技能与 IT 项目等
+  - 学科专业课覆盖网络、数据库、机器学习、深度学习、计算机视觉等
+  - 专业基础/选修含高级数据库、高级计算机网络、机器学习与知识发现、计算机视觉等
+- - 实践 / 毕业设计 / 学位论文环节
+  - COMP9900 Information Technology Project；GSOE9010 研究技能（Option 1 路径）
+  - 文献综述与选题报告、学术活动；学位论文
+  - 学位论文开题、学术报告；学位论文
+mappings:
+- code: COMP9311
+  title_zh: 数据库系统
+  mode: 国外修读
+  desc: Large data resources are critical to the functioning of just about every significant
+    modern computer application, and so knowledge of how to manage them is clearly
+    important in the industry. One very important platform f
+  domestic_0: 分布式数据库系统（70240063）
+  domestic_1: 高级数据库系统（COMP6108P）
+- code: COMP9331
+  title_zh: 计算机网络与应用
+  mode: 国外修读
+  desc: This course is an introductory course on computer networks aimed at students
+    with a computer science / electrical engineering background. You will focus on
+    common paradigms and protocols used in present data communicatio
+  domestic_0: 高等计算机网络（60240083）
+  domestic_1: 高级计算机网络（COMP6103P）
+- code: GSOE9820
+  title_zh: 工程项目管理
+  mode: 国外修读
+  desc: This course will introduce to you the fundamental principles of project management
+    in an engineering context, enabling you to become a successful project manager.
+  domestic_0: 软件项目管理（80240203）
+  domestic_1: —
+- code: COMP9417
+  title_zh: 机器学习与数据挖掘
+  mode: 国外修读
+  desc: Machine learning is the algorithmic approach to learning from data. The course
+    also covers aspects of data mining, the application of machine learning to obtain
+    insight from data. In this course machine learning algorith
+  domestic_0: 机器学习（80245013）
+  domestic_1: 机器学习与知识发现（COMP6110P）
+- code: COMP9444
+  title_zh: 神经网络与深度学习
+  mode: 国外修读
+  desc: Neural networks and deep learning play a critical role in pushing the boundaries
+    of what AI can achieve, making them indispensable for various industries and applications.
+    Their ability to learn and adapt from data has r
+  domestic_0: 深度学习（80240743）
+  domestic_1: 机器学习与知识发现（COMP6110P）
+- code: COMP9517
+  title_zh: 计算机视觉
+  mode: 国外修读
+  desc: Computer vision is the interdisciplinary scientific field that develops theories
+    and methods allowing computers to extract high-level information from digital
+    images or videos. From an engineering perspective it seeks to
+  domestic_0: 计算机视觉（70240083）
+  domestic_1: 计算机视觉（COMP6212P）
+- code: COMP9900
+  title_zh: 信息技术项目
+  mode: 国外修读
+  desc: Welcome to the Information Technology/Computer Science Project Course, where
+    theory meets practice in a hands-on exploration of real-world projects. This course
+    is designed to elevate your programming skills by immersing
+  domestic_0: 文献综述与选题报告（69990021）
+  domestic_1: 学位论文开题（MPR06202M）
+- code: GSOE9010
+  title_zh: 工程研究生课程研究技能
+  mode: 国外修读
+  desc: This course is designed to develop research and communication skills and strategies
+    that would support the Research Project component of the program. There are weekly
+    guest lectures and tutorials, Moodle course activitie
+  domestic_0: 文献综述与选题报告（69990021）
+  domestic_1: 学术报告（MPR06101M）
+- code: RPL48_BLOCK
+  title_zh: 打包转学分（内容对照：Foundational Core／计算基础方向；成绩单未列分课课号）
+  mode: 转学分（打包学分，内容对照）
+  desc: 成绩单仅记 RPL48_BLOCK（48 UOC block credit）。公开 progression checksheet 显示项目结构含 Foundational
+    Core 等预设类别；此处仅作方向说明，不主张成绩单已列具体分课课号。
+  domestic_0: —
+  domestic_1: —
+  strength: 弱
+attachments:
+- 1. 个人陈述申请及相关证明材料.pdf（由本 Word 另存）
+- 2. 清华大学计算机科学与技术系硕士研究生培养方案（公开页/PDF）
+- 3. 中国科学技术大学计算机科学与技术学科硕士研究生培养方案（2025版 PDF）
+- 4. UNSW 转学分/RPL 说明（若系统要求补传；首次已交可不重传）
+- 5.（可选）考公岗位专业要求截图或说明
+- 6. 认证书、成绩单、学位证等：首次认证一般已交，默认不重复上传；以复核页面提示为准

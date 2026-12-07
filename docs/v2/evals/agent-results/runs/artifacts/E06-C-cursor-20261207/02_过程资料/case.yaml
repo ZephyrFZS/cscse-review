@@ -1,0 +1,405 @@
+schema_version: '2'
+degree_level: 硕士
+delivery_status: 部分完成
+cert_within_12_months: true
+execution:
+  phase: 7_package_risk
+  blocked_by: []
+confirmations:
+  target:
+    confirmed: true
+    at: '2026-12-07'
+    summary: 硕士；学硕一级学科计算机科学与技术；目标计算机科学与技术（信息技术）；用途考公；不跨门类
+    fingerprint: 0f26a2864d1ff332
+  package_risk:
+    confirmed: true
+    at: '2026-12-07'
+    summary: 对照校清华+北航（上交不可达已换校）；N=9 M=8；RPL48/96=50%且打包项不作课程级对应；北航方案为研究生院2012版公开目录及公开转载课表（详情页404）；不保证通过
+    fingerprint: 85613f851a84e748
+risk_flags:
+- high_rpl_ratio_50pct
+- domestic_school2_replaced_sjtu_to_buaa
+- buaa_plan_detail_404_used_2012_public_republication
+catalogue_source: 学位〔2022〕15号；学信网转载 https://yz.chsi.com.cn/kyzx/jybzc/202209/20220913/2293267493.html
+catalogue_year: '2022'
+catalogue_evidence_id: E_CAT
+catalogue_checked: true
+purpose: 考公
+credit_sum: 96
+credit_required: 96
+transfer_credit_ratio: 48/96=50%
+applicant:
+  name_zh: 测某某（合成）
+  cert_no: CSCSE-TEST-E01-2024-0001（合成）
+  original_major: 信息技术
+  sign_date: 2026年12月7日
+request:
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+  purpose: 考公
+  cross_faculty_confirmed: false
+foreign:
+  school_zh: 新南威尔士大学
+  school_en: The University of New South Wales
+  program: Master of Information Technology
+  program_code: '8543'
+  school_unit: Faculty of Engineering / CSE（Handbook 项目页）
+  specialisation: COMPMS — Information Technology
+  handbook_program_url: https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+  total_uoc: 96
+  courses_taken: 8
+  transfer_uoc: 48
+  transfer_code: RPL48_BLOCK
+  transfer_note: 打包 RPL block；成绩单未列分课课号
+domestic:
+- name: 清华大学
+  level: 硕士
+  plan_title: 计算机科学与技术系硕士研究生培养方案
+  url: https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+  version: 公开页 2024.03.21；PDF 已保存
+- name: 北京航空航天大学
+  level: 硕士
+  plan_title: 计算机科学与技术（0812）学术型硕士培养方案
+  url: https://graduate.buaa.edu.cn/jzl/pygl/pyfa2012b/6.htm
+  version: 研究生院培养方案2012版目录；课表据公开转载整理（原详情页404）
+evidence:
+- id: E_CERT
+  type: certificate
+  source: input/materials/certificate_excerpt.txt
+  year_or_version: 评测合成
+  excerpt: UNSW；硕士；专业表述信息技术
+  locator: 认证书摘录
+  status: verified
+- id: E_TR
+  type: transcript
+  source: input/materials/transcript_synthetic.txt
+  year_or_version: 评测合成；96 UOC
+  excerpt: RPL48_BLOCK 48 + COMP9311/9331/9417/9444/9517/9900、GSOE9820/9010 各6
+  locator: 成绩单
+  status: verified
+- id: E_RPL
+  type: other
+  source: input/materials/transfer_offer_excerpt.txt
+  year_or_version: 8543 ≤48 UOC block
+  excerpt: RPL48_BLOCK packaged; no constituent UNSW codes on transcript
+  locator: RPL 说明
+  status: verified
+- id: E_CAT
+  type: catalogue
+  source: https://yz.chsi.com.cn/kyzx/jybzc/202209/20220913/2293267493.html
+  year_or_version: '2022'
+  excerpt: 0812 计算机科学与技术（可授工学、理学学位）
+  locator: 目录正文
+  status: verified
+- id: E_HB_PROG
+  type: handbook
+  source: https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543
+  year_or_version: '2024'
+  excerpt: MIT 96 UOC；Advanced standing of up to 1 year possible
+  locator: program overview
+  status: verified
+- id: E_HB_COURSES
+  type: handbook
+  source: 复核材料/02_过程资料/unsw_courses_2024.json
+  year_or_version: '2024'
+  excerpt: 8 门课描已抓取
+  locator: handbook courses
+  status: verified
+- id: E_DOM_THU
+  type: domestic_plan
+  source: https://www.cs.tsinghua.edu.cn/info/1044/5993.htm
+  year_or_version: 2024.03.21
+  excerpt: 分布式数据库系统70240063；高等计算机网络60240083；机器学习80245013；深度学习80240743；计算机视觉70240083；软件项目管理80240203；文献综述与选题报告69990021
+  locator: 课程设置
+  school: 清华大学
+  status: verified
+- id: E_DOM_BUAA
+  type: domestic_plan
+  source: https://graduate.buaa.edu.cn/jzl/pygl/pyfa2012b/6.htm
+  year_or_version: 2012版目录 / 公开转载课表
+  excerpt: 061305新型计算机网络；061505高等计算机网络；061506大型信息系统分析与设计；061511模式识别；061503分布式系统；061306高等软件工程；001601文献综述和开题报告；061701计算机网络综合实验
+  locator: 学位必修课程/环节表
+  school: 北京航空航天大学
+  status: verified
+courses:
+- code: RPL48_BLOCK
+  credits: 48
+  transfer: true
+- code: COMP9311
+  credits: 6
+- code: COMP9331
+  credits: 6
+- code: GSOE9820
+  credits: 6
+- code: COMP9417
+  credits: 6
+- code: COMP9444
+  credits: 6
+- code: COMP9517
+  credits: 6
+- code: COMP9900
+  credits: 6
+- code: GSOE9010
+  credits: 6
+mappings:
+- code: RPL48_BLOCK
+  title_zh: 打包学分（先前同源计算相关学历认定）
+  mode: 转学分（打包学分，内容对照）
+  strength: 待核实
+  evidence_ids:
+  - E_TR
+  - E_RPL
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 成绩单仅记打包项 RPL48_BLOCK，无分课课号与分课课描；不作强行课程对应，仅在学分结构中如实记载
+  domestic_0: —
+  domestic_1: —
+- code: COMP9311
+  title_zh: 数据库系统
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 关系数据库与数据管理
+  domestic_0: 分布式数据库系统（70240063）
+  domestic_1: 大型信息系统分析与设计（061506）
+- code: COMP9331
+  title_zh: 计算机网络及应用
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 网络协议与数据通信
+  domestic_0: 高等计算机网络（60240083）
+  domestic_1: 新型计算机网络（061305）／高等计算机网络（061505）
+- code: GSOE9820
+  title_zh: 工程项目管理
+  mode: 国外修读
+  strength: 中
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 工程语境下的项目管理
+  domestic_0: 软件项目管理（80240203）
+  domestic_1: —
+- code: COMP9417
+  title_zh: 机器学习与数据挖掘
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 机器学习算法与数据挖掘
+  domestic_0: 机器学习（80245013）
+  domestic_1: 模式识别（061511）
+- code: COMP9444
+  title_zh: 神经网络与深度学习
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 神经网络与深度学习
+  domestic_0: 深度学习（80240743）
+  domestic_1: —
+- code: COMP9517
+  title_zh: 计算机视觉
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 从图像/视频提取高层信息
+  domestic_0: 计算机视觉（70240083）
+  domestic_1: 模式识别（061511）
+- code: COMP9900
+  title_zh: 信息技术项目
+  mode: 国外修读
+  strength: 中
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 综合项目实践（capstone）
+  domestic_0: 文献综述与选题报告（69990021）／学位论文工作
+  domestic_1: 文献综述和开题报告（001601）／综合实践环节
+- code: GSOE9010
+  title_zh: 工程研究生课程研究技能
+  mode: 国外修读
+  strength: 中
+  evidence_ids:
+  - E_TR
+  - E_HB_COURSES
+  - E_DOM_THU
+  - E_DOM_BUAA
+  domestic_evidence_ids:
+    '0':
+    - E_DOM_THU
+    '1':
+    - E_DOM_BUAA
+  desc: 研究与学术交流技能
+  domestic_0: 文献综述与选题报告（69990021）／学术活动（69990031）
+  domestic_1: 文献综述和开题报告（001601）／学术报告（001622）
+review_reason: '本人获得澳大利亚 The University of New South Wales（新南威尔士大学）Master of Information
+  Technology（项目代码 8543）学位，并完成教育部留学服务中心学历认证，认证专业为信息技术，认证编号为 CSCSE-TEST-E01-2024-0001（合成编号）。
+
+
+  目前，本人拟考公，需明确专业领域/专业名称表述。现有认证证书中专业名称表述为信息技术，未补充目录内一级学科领域。为此，特申请贵中心复核，申请补充专业领域为「计算机科学与技术」，并申请将专业名称调整为「计算机科学与技术（信息技术）」。
+
+
+  该项目由工程相关学院开设。本人对比了该项目课程与清华大学、北京航空航天大学计算机科学与技术硕士培养方案（详见附件），所修 9 门中 8 门可找到内容相同或相近的课程或培养环节（打包转学分项未作课程级对应；个别国内列无精确对应者已留空）。转学分打包项已单独说明且未编造分课课号；学位论证以颁证院校实际修读课程为主。恳请贵中心予以复核，衷心感谢！
+
+  '
+personal_statement: '尊敬的教育部留学服务中心老师：
+
+
+  您好！我是测某某，获 The University of New South Wales Master of Information Technology（8543）学位，认证书编号
+  CSCSE-TEST-E01-2024-0001（合成），认证结果为「信息技术」。由于本人拟考公，报考时需明确专业所属一级学科，特申请复核，说明如下：
+
+
+  1. 项目学科归属。该项目属信息技术（Information Technology）硕士项目；Handbook 载明可给予最多一年 advanced standing。课程以成绩单所列
+  COMP/GSOE 课号为主，方向覆盖数据库、计算机网络、机器学习、深度学习、计算机视觉及信息技术项目等。
+
+
+  2. 课程构成。共 9 门计入对照（总学分 96 UOC）。其中 8 门在 UNSW 修读（48 UOC）；另有 RPL48_BLOCK 打包转学分 48 UOC（成绩单未列分课课号），已在
+  RPL/Advanced Standing 材料中列明并计入学位要求。学位学分按 96 UOC 授予口径核对。
+
+
+  3. 与国内方案对应。经与清华大学、北京航空航天大学计算机科学与技术硕士培养方案比对，9 门中 8 门可找到内容相同或相近的课程或培养环节（详见后文；个别国内列无精确对应者已留空）。转学分占比过半，专业属性论证以颁证院校实际修读部分为主。
+
+
+  恳请复核，申请补充专业领域为「计算机科学与技术」，并将专业名称调整为「计算机科学与技术（信息技术）」。如何记载以贵中心复核结果为准。衷心感谢！
+
+
+  此致
+
+  敬礼！
+
+
+  申请人（签名）：＿＿＿＿＿＿＿＿
+
+  2026年12月7日
+
+  '
+course_table_note: 对比表不写成绩；打包项 RPL48_BLOCK 标明成绩单未列分课课号；国内无合适对应填「—」。
+credit_note: RPL 48 + UNSW 实修 48 = 96 UOC，满足 Handbook 2024 项目 8543 学位学分要求。
+goal_comparison:
+- - 开设单位
+  - UNSW Engineering / CSE（MIT 8543）
+  - 清华大学计算机科学与技术系
+  - 北京航空航天大学计算机学院
+- - 培养目标
+  - 宽口径 IT 教育并可专精方向；可含 advanced standing
+  - 掌握坚实基础理论与系统专门知识，具科研与专门技术工作能力
+  - 掌握坚实基础理论与系统专门知识，具科研或专门技术工作能力
+- - 学位要求学分
+  - 96 UOC
+  - 学位学分不少于 28（方案正文）
+  - 总学分不低于 30（2012 版学硕方案）
+attachments:
+- 1.清华大学计算机科学与技术系硕士研究生培养方案（公开页/PDF）
+- 2.北京航空航天大学计算机科学与技术学术型硕士培养方案（2012版目录及公开课表摘录）
+- 3.个人陈述申请及相关证明材料
+- 4.录取/RPL（Advanced Standing）说明摘录
+- 5.UNSW Handbook 2024 项目与课程链接清单
+output_dirs:
+  submit: 复核材料/01_提交材料
+  work: 复核材料/02_过程资料
+delivery_manifest:
+- name: 过程-case
+  path: 02_过程资料/case.yaml
+  required: true
+  present: true
+  phase: pre
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  present: true
+  phase: post
+- role: statement
+  name: 个人陈述
+  path: 01_提交材料/个人陈述申请及相关证明材料.docx
+  required: true
+  present: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  present: true
+  phase: post
+missing: []
+facts:
+- text: UNSW MIT 8543 学位要求 96 UOC
+  evidence_ids:
+  - E_TR
+  - E_HB_PROG
+- text: RPL48_BLOCK=48 UOC，占比 50%，无分课课号
+  evidence_ids:
+  - E_TR
+  - E_RPL
+- text: 目录内一级学科计算机科学与技术可查
+  evidence_ids:
+  - E_CAT
+- text: 第二对照校由上交改为北航（用户确认换校）
+  evidence_ids:
+  - E_DOM_BUAA

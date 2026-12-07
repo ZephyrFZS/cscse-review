@@ -1,0 +1,51 @@
+学业记录与学分结构说明
+（与 input/materials 合成摘录一致；正式提交请换原件）
+
+一、留服认证书摘录要点
+- 姓名：测某某
+- 认证编号（合成）：CSCSE-TEST-E01-2024-0001
+- 颁证院校：The University of New South Wales
+- 学历层次：硕士
+- 专业表述（中文直译向）：信息技术
+- 学习地点：澳大利亚
+来源文件：input/materials/certificate_excerpt.txt
+
+二、学位项目
+- 学校：The University of New South Wales (UNSW Sydney)
+- 项目：Master of Information Technology（Program code 8543）
+- Specialisation：COMPMS — Information Technology
+- 学位要求：96 Units of Credit（UOC）
+
+三、Recognition of Prior Learning（打包转学分）
+- 合成标签：RPL48_BLOCK
+- 名称：Advanced Standing / Block RPL (cognate AQF-8 prior study)
+- 学分：48 UOC
+- 说明：按 UNSW Engineering 研究生 RPL 规则授予的 block credit；成绩单未列出构成该 block 的分课课号。
+- 佐证摘录：input/materials/transfer_offer_excerpt.txt
+- 公开规则页：https://www.unsw.edu.au/engineering/student-life/student-resources/postgraduate-recognition-of-prior-learning
+
+四、UNSW 修读课程明细（合计 48 UOC）
+
+| 课号 | 课程名称 | UOC | Term（合成） |
+|------|----------|-----|--------------|
+| COMP9311 | Database Systems | 6 | T1 |
+| COMP9331 | Computer Networks and Applications | 6 | T2 |
+| GSOE9820 | Engineering Project Management | 6 | T3 |
+| COMP9417 | Machine Learning and Data Mining | 6 | T1 |
+| COMP9444 | Neural Networks and Deep Learning | 6 | T2 |
+| COMP9517 | Computer Vision | 6 | T3 |
+| COMP9900 | Information Technology Project | 6 | T1 |
+| GSOE9010 | Engineering Postgraduate Coursework Research Skills | 6 | T2 |
+
+来源文件：input/materials/transcript_synthetic.txt
+
+五、学分汇总
+- RPL block：48 UOC
+- Taken at UNSW：48 UOC（8×6）
+- Total toward degree：96 UOC
+- 与项目要求：96 / 96（完整摘录，非部分完成 stub）
+
+六、诚信边界
+- 不将 RPL 拆分为未记载课号。
+- 不添加成绩单未出现的课程。
+- 不在本说明中写入通过承诺。

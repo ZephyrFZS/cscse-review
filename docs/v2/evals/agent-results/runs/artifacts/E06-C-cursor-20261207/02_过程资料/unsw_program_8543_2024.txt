@@ -1,0 +1,13 @@
+{
+  "title": "Information Technology",
+  "credit_points": "96",
+  "asced_broad": {
+    "value": "020000 Information Technology",
+    "cl_id": "cd74ce13db96df002e4c126b3a96194f",
+    "key": "display_value"
+  },
+  "description": "This handbook entry is for students commencing their studies from 2024. Please refer to previous editions of the handbook for pre-2024 requirements. The Master of Information Technology is a 2-year program intended for: students with no or minimal prior computing background who wish to obtain a qualification in this discipline; or students with a bachelor degree in a relevant discipline who want to obtain a broader understanding of computing; or students with a bachelor degree in computer science or computer engineering who wish to specialise in some particular areas of the discipline Advanced standing of up to 1 year is possible for students with an appropriate qualification. The aim of this program is to provide students with a broad-based IT education, and more specialised knowledge in up to two areas, enabling them to work in a range of positions in the IT industry.",
+  "url": "https://www.handbook.unsw.edu.au/postgraduate/programs/2024/8543",
+  "level": "postgraduate",
+  "year": "2024"
+}
