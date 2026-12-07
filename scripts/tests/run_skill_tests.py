@@ -17,11 +17,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from case_validate import validate_case  # noqa: E402
+from case_validate import extract_docx_text, validate_case, validate_generated_text  # noqa: E402
 
 CHECK = ROOT / "check_consistency.py"
 BUILD = ROOT / "build_review_docx.py"
 FIX = Path(__file__).resolve().parent / "fixtures"
+EVALS = ROOT.parent / "docs" / "v2" / "evals"
 
 
 def run_check_cli_smoke(case: dict) -> list[str]:
@@ -91,6 +92,65 @@ def run_build_gate(case: dict, expect_blocked: bool) -> list[str]:
         return []
 
 
+def run_artifact_assertions(case: dict) -> list[str]:
+    """Layer-3: build docx and assert required / forbidden text (D138)."""
+    errs: list[str] = []
+    pre = validate_case(
+        case,
+        allowed_codes=case.get("allowed_codes"),
+        use_test_catalogue_whitelist=True,
+    )
+    if pre:
+        return [f"artifact_pre: {e}" for e in pre]
+
+    with tempfile.TemporaryDirectory() as td:
+        case_path = Path(td) / "case.yaml"
+        out_path = Path(td) / "artifact.docx"
+        case_path.write_text(yaml.safe_dump(case, allow_unicode=True), encoding="utf-8")
+        cmd = [
+            sys.executable,
+            str(BUILD),
+            str(case_path),
+            "-o",
+            str(out_path),
+            "--strict",
+            "--test-catalogue",
+        ]
+        allowed = case.get("allowed_codes") or []
+        if allowed:
+            cmd.extend(["--allowed", ",".join(str(x) for x in allowed)])
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+        if proc.returncode != 0 or not out_path.exists():
+            detail = ((proc.stdout or "") + (proc.stderr or "")).strip()
+            return [f"artifact_build: exit={proc.returncode} {detail[:300]}"]
+
+        text = extract_docx_text(out_path)
+        post = validate_generated_text(text)
+        errs.extend(post)
+
+        must_have = [
+            "国外学历学位认证复核申请",
+            "个人陈述",
+            "硕士",
+            "计算机科学与技术（信息技术）",
+            "申请",
+            "机器学习",
+        ]
+        for s in must_have:
+            if s not in text:
+                errs.append(f"artifact_missing: 产物缺少「{s}」")
+
+        must_not = ["强对应", "中对应", "弱对应", "保证通过", "高度一致", "QS 前", "【草稿"]
+        for s in must_not:
+            if s in text:
+                errs.append(f"artifact_forbidden: 产物含「{s}」")
+
+        # 弱映射不得把硬凑课名写进终稿单元格；「—」应存在
+        if "—" not in text and "-" not in text:
+            errs.append("artifact_dash: 弱/无对应应在表中出现「—」")
+    return errs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-v", action="store_true")
@@ -142,6 +202,9 @@ def main() -> int:
         ("v2_shared_validate", "case_validate" in (ROOT / "check_consistency.py").read_text(encoding="utf-8")),
         ("v2_build_strict", "--strict" in build_src and "validate_case" in build_src),
         ("v2_three_stage", "生成前" in corpus and ("生成后" in corpus or "postcheck" in validate_src)),
+        ("v2_evals_docs", (EVALS / "README.md").is_file() and (EVALS / "coverage-matrix.md").is_file()),
+        ("v2_agent_playbooks", (EVALS / "playbooks" / "P1-master-clear-target.md").is_file()),
+        ("v2_baseline_compare", (EVALS / "baseline-comparison.md").is_file()),
     ]
 
     files = sorted(FIX.glob("*.yaml"))
@@ -180,6 +243,13 @@ def main() -> int:
             gate_errs = run_build_gate(case, expect_blocked=False)
             success = len(gate_errs) == 0
             detail = "OK" if success else "; ".join(gate_errs)
+        elif gate == "artifact":
+            gate_errs = run_artifact_assertions(case)
+            success = (len(gate_errs) == 0) if expect == "pass" else (len(gate_errs) > 0)
+            if expect == "pass":
+                detail = "OK" if success else "; ".join(gate_errs)
+            else:
+                detail = ("caught: " + "; ".join(gate_errs)) if success else "EXPECTED_FAIL but artifact passed"
         else:
             errs = validate_case(
                 case,

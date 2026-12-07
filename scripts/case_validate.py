@@ -44,8 +44,9 @@ BANNED_RE = re.compile(
 GRADE_LEAK_RE = re.compile(
     r"(强对应|中对应|弱对应|高度一致|完全等同|保证通过|QS\s*前|证书将显示代码)"
 )
+# 注意：不要用裸 xxxx——会误伤脱敏证号如 12xxxxxxxxxx
 PLACEHOLDER_RE = re.compile(
-    r"(TODO|TBD|FIXME|【待填】|【占位】|\{\{[^{}]+\}\}|xxxx|XXXX|占位符)",
+    r"(TODO|TBD|FIXME|【待填】|【占位】|\{\{[^{}]+\}\}|占位符|＜待填＞|<待填>)",
     re.I,
 )
 
@@ -131,6 +132,11 @@ def validate_case(
             errs.append(f"ge_forced: 通识课不应强行专业核心对应 → {cell!r}")
 
     delivery = str(case.get("delivery_status") or "").strip()
+    cross = bool(req.get("cross_faculty") or case.get("cross_faculty"))
+    if cross and not req.get("cross_faculty_confirmed"):
+        if delivery == "已完成" or case.get("enforce_cross_faculty_confirm"):
+            errs.append("cross_faculty: 跨门类未获用户确认，不得交付终稿/已完成")
+
     if delivery == "已完成":
         conf = case.get("confirmations") or {}
         for key in ("target", "package_risk"):

@@ -90,6 +90,7 @@ metadata:
 | QS 高校 handbook 预存链接 | [qs300-course-sources.md](qs300-course-sources.md) |
 | 虚构样例 | [examples.md](examples.md) |
 | 脚本与测试（含统一校验 `case_validate`） | [scripts/](scripts/)、[scripts/tests/](scripts/tests/) |
+| 评测（L1–L3 自动化；L4 Agent 剧本） | [docs/v2/evals/](docs/v2/evals/) |
 
 官方依据入口与目录核查方法见 `reference.md`；分层次写法见 `templates.md`。
 
