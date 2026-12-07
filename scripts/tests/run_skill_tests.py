@@ -183,33 +183,47 @@ def main() -> int:
     ap.add_argument("-v", action="store_true")
     args = ap.parse_args()
 
-    # 静态：skill 文本须含关键闸门表述
-    skill = (ROOT.parent / "SKILL.md").read_text(encoding="utf-8")
+    # 静态：核心指令 + references + 根知识文件须含关键闸门（V2 按需加载后合并检索）
+    root = ROOT.parent
+    parts = [(root / "SKILL.md").read_text(encoding="utf-8")]
+    ref_dir = root / "references"
+    if ref_dir.is_dir():
+        for p in sorted(ref_dir.glob("*.md")):
+            parts.append(p.read_text(encoding="utf-8"))
+    parts.append((root / "reference.md").read_text(encoding="utf-8"))
+    corpus = "\n".join(parts)
+    skill = parts[0]
     static_checks = [
-        ("ask_user_on_miss", "匹配不到就向用户要" in skill or "立刻停" in skill),
-        ("degree_lock", "degree_level" in skill and "本科/学士" in skill),
-        ("no_hallucination_catalogue", "禁止" in skill and "目录" in skill),
+        ("ask_user_on_miss", "匹配不到就向用户要" in corpus or "立刻停" in corpus),
+        ("degree_lock", "degree_level" in corpus and "本科/学士" in corpus),
+        ("no_hallucination_catalogue", "禁止" in corpus and "目录" in corpus),
         ("codex_claude", "Codex" in skill and "Claude" in skill),
         ("scope_major_only", "专业领域" in skill and "不覆盖" in skill),
-        ("no_overclaim", "不保证" in skill and "申请" in skill),
-        ("ban_高度一致_rule", "高度一致" not in skill or "禁用「高度一致」" in skill),
-        ("c1_transfer_ratio", "转学分" in skill and "占比" in skill),
-        ("d1_no_code_on_cert", "不展示" in skill and "代码" in skill),
-        ("d2_literal_translate", "直接中文翻译" in skill or "国外专业直译" in skill),
-        ("d3_cross_faculty", "跨学科门类" in skill or "跨门类" in skill),
-        ("d4_ug_2026", "2026" in skill or "教高函〔2026〕" in (ROOT.parent / "reference.md").read_text(encoding="utf-8")),
-        ("e3_qs_link_only", "预存" in skill and "QS" in skill),
-        ("f1_double_first_class", "双一流" in skill and "985" in skill),
-        ("f2_default_two", "默认 2 所" in skill or "默认**2**所" in skill),
-        ("g_no_grade_in_final", "不得出现" in skill and "强" in skill),
-        ("g2_nm", "只含强+中" in skill or "强或中" in skill),
-        ("h3_risk_summary", "风险摘要" in skill),
-        ("h1_system_first", "以系统提示为准" in skill),
-        ("i2_banned_table", "生成禁用词" in (ROOT.parent / "templates.md").read_text(encoding="utf-8")),
+        ("no_overclaim", "不保证" in skill and ("申请" in skill or "申请" in corpus)),
+        ("ban_高度一致_rule", "禁用「高度一致」" in corpus or "高度一致" in (root / "templates.md").read_text(encoding="utf-8")),
+        ("c1_transfer_ratio", "转学分" in corpus and "占比" in corpus),
+        ("d1_no_code_on_cert", "不展示" in corpus and "代码" in corpus),
+        ("d2_literal_translate", "直接中文翻译" in corpus or "国外专业直译" in corpus),
+        ("d3_cross_faculty", "跨学科门类" in corpus or "跨门类" in corpus),
+        ("d4_ug_2026", "2026" in corpus or "教高函〔2026〕" in corpus),
+        ("e3_qs_link_only", "预存" in corpus and "QS" in corpus),
+        ("f1_double_first_class", "双一流" in corpus and "985" in corpus),
+        ("f2_default_two", "默认 2 所" in corpus or "默认 **2**" in corpus or "默认**2**所" in corpus),
+        ("g_no_grade_in_final", ("不得出现" in corpus or "不得出现" in skill) and "强" in corpus),
+        ("g2_nm", "只含强+中" in corpus or "强或中" in corpus),
+        ("h3_risk_summary", "风险摘要" in corpus),
+        ("h1_system_first", "以系统提示为准" in corpus),
+        ("i2_banned_table", "生成禁用词" in (root / "templates.md").read_text(encoding="utf-8")),
         ("j1_script_degree", "degree_level" in (ROOT / "build_review_docx.py").read_text(encoding="utf-8")),
         ("j3_whitelist_note", "仅用于测试" in (Path(__file__).parent / "README.md").read_text(encoding="utf-8")
-         or "仅测用" in (ROOT.parent / "reference.md").read_text(encoding="utf-8")),
-        ("j4_maintain", "维护约定" in (ROOT.parent / "reference.md").read_text(encoding="utf-8")),
+         or "仅测用" in corpus),
+        ("j4_maintain", "维护约定" in corpus),
+        # V2 阶段 02
+        ("v2_two_confirm", "确认点" in skill and ("确认点 A" in skill or "A. 目标" in skill)),
+        ("v2_progressive_load", "references/workflow.md" in skill),
+        ("v2_fuzzy_target", "目标模糊" in corpus and "fuzzy-target" in skill),
+        ("v2_exceptions_l", "L1" in corpus and "L4" in corpus),
+        ("v2_official_tag", "【官方】" in corpus and "【产品经验】" in corpus),
     ]
 
     files = sorted(FIX.glob("*.yaml"))

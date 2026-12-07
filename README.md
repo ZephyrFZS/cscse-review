@@ -193,14 +193,15 @@ python3 build_review_docx.py case.yaml -o 个人陈述申请及相关证明材�
 
 ```text
 cscse-review/
-├── SKILL.md                      # 给 AI 的完整流程与硬性规则（本/硕/博）
+├── SKILL.md                      # Agent 核心指令（MUST、两确认点、按需加载索引）
 ├── README.md                     # 本说明（面向使用者）
 ├── LICENSE                       # MIT
-├── reference.md                  # 官方目录入口、选校与审核清单
+├── reference.md                  # 【官方】入口与【产品经验】策略、审核清单
 ├── templates.md                  # 文书模板与生成禁用词
 ├── course-sources.md             # 国外课描检索方法
 ├── qs300-course-sources.md       # 国外高校 handbook 预存链接（仅加速打开官网）
 ├── examples.md                   # 虚构样例结构
+├── references/                   # 按需加载：详细流程 / 异常分级 / 模糊目标辅路径
 ├── agents/
 │   └── openai.yaml               # Codex 等客户端元数据（若适用）
 └── scripts/
