@@ -109,15 +109,38 @@ def validate_case(case: dict) -> list[str]:
             if plan_code == "0812":
                 errs.append("degree_type_mix: 专硕诉求却使用学硕一级学科方案")
 
-    # 映射强度
+    # 映射强度（五级：弱/无/待核实不得写入正式对应课名）
+    dash = {"—", "-", "－", ""}
     for m in case.get("mappings") or []:
         strength = (m.get("strength") or "").strip()
         cell = str(m.get("domestic_0") or "").strip()
-        if strength in {"弱", "无"} and cell and cell not in {"—", "-", "－"}:
+        if strength in {"弱", "无", "待核实"} and cell and cell not in dash:
             errs.append(f"weak_mapping: strength={strength} 但 domestic_0={cell!r}（应写—）")
         cat = (m.get("category") or "").strip()
-        if level == "本科" and cat == "通识" and strength in {"强", "中"} and cell not in {"—", "-", "－", ""}:
+        if level == "本科" and cat == "通识" and strength in {"强", "中"} and cell not in dash:
             errs.append(f"ge_forced: 通识课不应强行专业核心对应 → {cell!r}")
+
+    # 交付「已完成」时的恢复/证据门（V2 schema；旧 fixture 无 delivery_status 则跳过）
+    delivery = str(case.get("delivery_status") or "").strip()
+    if delivery == "已完成":
+        conf = case.get("confirmations") or {}
+        for key in ("target", "package_risk"):
+            node = conf.get(key) or {}
+            if not node.get("confirmed"):
+                errs.append(f"confirmations: delivery_status=已完成 但 confirmations.{key}.confirmed 不为 true")
+        ev = case.get("evidence") or []
+        types = {(e.get("type") or "").strip() for e in ev if isinstance(e, dict)}
+        verified = [
+            e for e in ev
+            if isinstance(e, dict) and (e.get("status") or "").strip() == "verified"
+        ]
+        if not verified:
+            errs.append("evidence: delivery_status=已完成 但无 status=verified 的 evidence")
+        if case.get("require_critical_evidence", True):
+            if not (types & {"certificate", "cert", "认证书"}):
+                errs.append("evidence: 已完成状态缺少认证书类 evidence（type=certificate）")
+            if not (types & {"transcript", "成绩单"}):
+                errs.append("evidence: 已完成状态缺少成绩单类 evidence（type=transcript）")
 
     # 学分（硕士强制；本/博若提供则核对）
     cs, cr = case.get("credit_sum"), case.get("credit_required")
@@ -224,6 +247,8 @@ def main() -> int:
         ("v2_fuzzy_target", "目标模糊" in corpus and "fuzzy-target" in skill),
         ("v2_exceptions_l", "L1" in corpus and "L4" in corpus),
         ("v2_official_tag", "【官方】" in corpus and "【产品经验】" in corpus),
+        ("v2_case_schema", "case-schema.md" in skill and "待核实" in corpus),
+        ("v2_output_dirs", "01_提交材料" in corpus and "02_过程资料" in corpus),
     ]
 
     files = sorted(FIX.glob("*.yaml"))

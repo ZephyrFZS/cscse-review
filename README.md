@@ -201,7 +201,7 @@ cscse-review/
 ├── course-sources.md             # 国外课描检索方法
 ├── qs300-course-sources.md       # 国外高校 handbook 预存链接（仅加速打开官网）
 ├── examples.md                   # 虚构样例结构
-├── references/                   # 按需加载：详细流程 / 异常分级 / 模糊目标辅路径
+├── references/                   # 按需加载：详细流程 / 案例 Schema / 异常 / 模糊目标
 ├── agents/
 │   └── openai.yaml               # Codex 等客户端元数据（若适用）
 └── scripts/

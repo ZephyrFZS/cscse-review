@@ -1,0 +1,50 @@
+# 正向：V2 状态与证据字段齐全，可标已完成
+case_id: 19_v2_status_ok
+expect: pass
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/example"
+catalogue_year: "2022"
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    summary: "目标：计算机科学与技术（信息技术）"
+  package_risk:
+    confirmed: true
+    summary: "风险摘要已确认"
+request:
+  discipline: 计算机科学与技术
+  discipline_code: "0812"
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+domestic:
+  - name: 示例校A
+    level: 硕士
+  - name: 示例校B
+    level: 硕士
+evidence:
+  - id: E01
+    type: certificate
+    source: "02_过程资料/cert.pdf"
+    status: verified
+  - id: E02
+    type: transcript
+    source: "02_过程资料/transcript.pdf"
+    status: verified
+allowed_codes: [CS1001, GEN1]
+mappings:
+  - code: CS1001
+    title_zh: 示意课
+    mode: 国外修读
+    strength: 强
+    domestic_0: 算法设计
+  - code: GEN1
+    title_zh: 待补课描
+    mode: 国外修读
+    strength: 待核实
+    domestic_0: "—"
+personal_statement: 申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+review_reason: 申请补充专业领域为计算机科学与技术。
+credit_sum: 96
+credit_required: 96

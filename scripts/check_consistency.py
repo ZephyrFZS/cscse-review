@@ -47,9 +47,16 @@ def main() -> None:
         sys.exit(2)
 
     errors = []
+    dash = {"—", "-", "－", ""}
     for m in case.get("mappings") or []:
         code = (m.get("code") or "").strip()
         mode = m.get("mode") or ""
+        strength = (m.get("strength") or "").strip()
+        cell0 = str(m.get("domestic_0") or "").strip()
+        if strength in {"弱", "无", "待核实"} and cell0 and cell0 not in dash:
+            errors.append(
+                f"MAPPING: strength={strength} must use domestic_0='—' in final table, got {cell0!r}"
+            )
         if not code:
             continue
         if code not in allowed:

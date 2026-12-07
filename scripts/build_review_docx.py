@@ -277,8 +277,8 @@ class Builder:
                     cell = m["domestic"][j]
                 else:
                     cell = "—"
-                # 弱/无 → 终稿 —
-                if (m.get("strength") or "") in {"弱", "无"}:
+                # 弱/无/待核实 → 终稿 —（仅强/中可保留国内对应）
+                if (m.get("strength") or "") in {"弱", "无", "待核实"}:
                     cell = "—"
                 row.append(clean_cell(cell))
             rows.append(row)

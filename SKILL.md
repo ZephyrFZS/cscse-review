@@ -36,12 +36,12 @@ metadata:
 
 - 提问用普通对话（不依赖专有 UI）。  
 - 脚本：`scripts/`，当前环境 `python3`；缺依赖则提示安装。  
-- 产出：用户指定目录或工作区 `复核材料/`（提交包/过程包目录约定见阶段 03）。
+- 产出：用户指定目录，或 `复核材料/01_提交材料/` + `复核材料/02_过程资料/`（含 Agent 维护的 case.yaml，Schema 见 [references/case-schema.md](references/case-schema.md)）。
 
 ## MUST（强制 — 违反则不得交付终稿）
 
 1. **12 个月内、仅 1 次、免费**；提交前告知机会只有一次。  
-2. **不写成绩**进对比材料；终稿对比表/陈述**不得出现**「强」「中」「弱」分级字样（分级仅内部；统计时 M **只含强+中**）。  
+2. **不写成绩**进对比材料；终稿对比表/陈述**不得出现**「强」「中」「弱」「待核实」分级字样（五级仅内部；统计时 M **只含强+中**；待核实/弱/无正式栏为「—」）。  
 3. **不编造课号/课描/目录外学科名**；课号须能在成绩单或录取/转学分证明原文找到；打包学分不得写成「成绩单已列分课课号」。  
 4. 对应牵强写「—」，不强凑；**禁用「高度一致」「完全等同」**等满格与结果预设措辞（全文见 `templates.md` 生成禁用词）。  
 5. 目标名称：`目录正式名（国外专业直译）`（**国外专业直译**进括号）；禁止承诺「证书将显示代码」；认证书通常**不展示**国内**代码**。  
@@ -81,6 +81,7 @@ metadata:
 | 场景 | 打开 |
 |------|------|
 | 执行细则（材料、目标 D1/D2、学分、检索、选校、对应、核对、生成、上传） | [references/workflow.md](references/workflow.md) |
+| 案例 Schema、证据字段、交付状态 | [references/case-schema.md](references/case-schema.md) |
 | 异常 L1–L4、恢复 | [references/exceptions.md](references/exceptions.md) |
 | 目标模糊推荐 | [references/fuzzy-target.md](references/fuzzy-target.md) |
 | 官方入口 vs 产品经验、目录链接、审核清单、维护约定 | [reference.md](reference.md) |

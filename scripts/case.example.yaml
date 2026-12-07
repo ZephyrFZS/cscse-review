@@ -1,5 +1,24 @@
-# Copy to your work folder as case.yaml and fill in.
-# 下列均为虚构占位，勿填入真实隐私后提交到公共仓库。
+# Agent 维护的案例文件示例（虚构）。用户无需手写；勿填真实隐私后提交公共仓库。
+# 字段说明见 references/case-schema.md
+schema_version: "2"
+degree_level: 硕士  # 本科/学士 | 硕士 | 博士
+delivery_status: 草稿  # 草稿 | 待确认 | 已完成 | 部分完成
+cert_within_12_months: true
+execution:
+  phase: "2_target"
+  blocked_by: []
+confirmations:
+  target:
+    confirmed: false
+    at: ""
+    summary: ""
+  package_risk:
+    confirmed: false
+    at: ""
+    summary: ""
+output_dirs:
+  submit: "复核材料/01_提交材料"
+  work: "复核材料/02_过程资料"
 applicant:
   name_zh: 张三
   name_en: San ZHANG
@@ -7,18 +26,17 @@ applicant:
   cert_date: "2026-01-01"
   original_major: 信息技术硕士学位
   sign_date: "2026年1月1日"
-degree_level: 硕士  # 本科/学士 | 硕士 | 博士
 catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
 catalogue_year: "2022"
 purpose: 拟参加公务员及事业单位编制考试
 request:
-  discipline: 计算机科学与技术           # 括号外：目录正式名（专业领域）
-  foreign_major_zh_literal: 信息技术     # 括号内：国外专业直译
-  discipline_code: "0812"               # 仅内部核对；留服证书通常不展示代码
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: "0812"
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
   cross_faculty_confirmed: false
-transfer_credit_ratio: ""               # 如 "约1/2"；偏高则陈述须写颁证校修读
+transfer_credit_ratio: ""
 foreign:
   school_zh: 某某大学
   school_en: Example University
@@ -32,13 +50,43 @@ foreign:
   transfer_note: 录取通知 Transfer Credits 页（示意）
 domestic:
   - name: 清华大学
+    level: 硕士
     plan_title: 计算机科学与技术系硕士研究生培养方案
     url: https://www.cs.tsinghua.edu.cn/...
     version: "公开版（填写实际年份）"
   - name: 上海交通大学
+    level: 硕士
     plan_title: 计算机科学与技术学术硕士培养方案
     url: https://yjwb.seiee.sjtu.edu.cn/...
     version: "公开页（填写实际年份）"
+evidence:
+  - id: E01
+    type: certificate
+    source: "02_过程资料/uploads/cert.pdf"
+    year_or_version: "2026"
+    excerpt: "认证结果为信息技术硕士学位（示意摘录）"
+    locator: "正文专业表述"
+    status: verified
+  - id: E02
+    type: transcript
+    source: "02_过程资料/uploads/transcript.pdf"
+    year_or_version: "2025"
+    excerpt: "CS1001 …（示意）"
+    locator: "成绩单课程表"
+    status: verified
+  - id: E03
+    type: handbook
+    source: "https://example.edu/handbook/CS1001"
+    year_or_version: "2025"
+    excerpt: "Course aims…（示意）"
+    locator: "handbook 正文"
+    status: verified
+facts:
+  - text: "国外项目为 Master of Information Technology"
+    evidence_ids: [E02]
+  - text: "目标专业领域名称来自研究生目录计算机科学与技术"
+    evidence_ids: [E01]
+missing: []
 personal_statement: |
   尊敬的教育部留学服务中心老师：
   您好！我是张三……（按 templates.md 压缩为三点）
@@ -54,14 +102,24 @@ mappings:
   - code: CS1001
     title_zh: 示意课程甲
     mode: 国外修读
+    strength: 强
+    evidence_ids: [E02, E03]
     desc: ……
     domestic_0: 国内对应课（课号）
     domestic_1: 国内对应课（课号）
   - code: ELEC0001
     title_zh: 打包选修（内容对照：示意方向）
     mode: 转学分（打包学分，内容对照）
+    strength: 中
     desc: 成绩单仅记打包项；对照选修列表中的示意课程
     domestic_0: 国内对应课（课号）
+    domestic_1: "—"
+  - code: GEN9999
+    title_zh: 课描暂缺的选修（示意）
+    mode: 国外修读
+    strength: 待核实
+    desc: 官网暂无课描，已记 missing
+    domestic_0: "—"
     domestic_1: "—"
 attachments:
   - 1.国内高校A培养方案.pdf
