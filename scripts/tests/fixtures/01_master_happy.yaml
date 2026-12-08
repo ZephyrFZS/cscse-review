@@ -38,11 +38,11 @@ mappings:
   strength: 中
   domestic_0: 分布式系统（课号）
 - code: BUNDLE01
-  title_zh: IT选修（内容对照：操作系统）
+  title_zh: IT选修（打包）
   mode: 转学分（打包学分，内容对照）
-  strength: 中
-  domestic_0: 高级操作系统（课号）
-  desc: 成绩单仅记打包项；对照选修列表 Operating Systems
+  strength: 待核实
+  domestic_0: —
+  desc: 成绩单仅记打包项；选修列表不能证明个人实修内容
 credit_sum: 96
 credit_required: 96
 personal_statement: '本人拟参加公务员考试，申请补充专业领域为计算机科学与技术，并将专业名称调整为计算机科学与技术（信息技术）。颁证院校修读与转入学分约各占一半。

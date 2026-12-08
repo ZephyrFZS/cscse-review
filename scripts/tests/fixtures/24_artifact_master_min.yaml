@@ -14,12 +14,12 @@ confirmations:
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: 1fdadad7af267086
+    fingerprint: aa7a9b5e7ea8710e
 applicant:
   name_zh: 测某某
   name_en: Test USER
   cert_no: 12xxxxxxxxxx
-  cert_date: '2026-01-01'
+  cert_date: '2026-12-01'
   original_major: 信息技术硕士学位
   sign_date: 2026年1月1日
 request:
@@ -50,6 +50,8 @@ evidence:
   type: certificate
   source: 02_过程资料/cert.pdf
   status: verified
+  issued_on: '2026-12-01'
+  locator: 虚构认证书：出具日
 - id: E02
   type: transcript
   source: 02_过程资料/transcript.pdf
@@ -59,18 +61,36 @@ evidence:
   source: https://example.edu/CS5001
   status: verified
   locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5001
+  excerpt: 监督学习与模型评估（示意）
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
   locator: 正文/课程设置（示意）
   school: 示例985A
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 机器学习（课号）
+  - 分布式系统（课号）
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
   locator: 正文/课程设置（示意）
   school: 示例985B
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 统计学习（课号）
 - id: E_CAT
   type: catalogue
   source: https://www.moe.gov.cn/example-catalogue
@@ -78,6 +98,20 @@ evidence:
   locator: 0812 计算机科学与技术
   excerpt: 一级学科：计算机科学与技术
   year_or_version: '2022'
+- id: P1
+  type: review_policy
+  source: https://zwfw.cscse.edu.cn/zwfw/lxfwzxwsfwdt2020/xlxwrz32/409891/rzbf/2026042823373762003/index.html
+  status: verified
+  locator: 第四十四条
+  excerpt: 出具后十二个月内，可申请一次复核。
+- id: E03_1
+  type: handbook
+  source: https://example.edu/CS5001
+  status: verified
+  locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5002
+  excerpt: 一致性与复制（示意）
 allowed_codes:
 - CS5001
 - CS5002
@@ -102,13 +136,22 @@ mappings:
     - E11
     evidence_ids:
     - E10
+  column_reviews:
+    '0':
+      strength: 强
+      kind: course
+      overlap: 监督学习与模型评估（示意）
+    '1':
+      strength: 强
+      kind: course
+      overlap: 监督学习与模型评估（示意）
 - code: CS5002
   title_zh: 分布式系统
   mode: 国外修读
   strength: 中
   evidence_ids:
   - E02
-  - E03
+  - E03_1
   - E10
   desc: 一致性与复制（示意）
   domestic_0: 分布式系统（课号）
@@ -118,6 +161,11 @@ mappings:
     - E10
     evidence_ids:
     - E10
+  column_reviews:
+    '0':
+      strength: 中
+      kind: course
+      overlap: 一致性与复制（示意）
 - code: CS5099
   title_zh: 弱相关选修（示意）
   mode: 国外修读
@@ -169,3 +217,10 @@ delivery_manifest:
   required: true
   phase: post
 catalogue_evidence_id: E_CAT
+fixture_clock: '2026-12-07'
+eligibility:
+  certificate_id: E01
+  policy_id: P1
+  previous_review: false
+  history_source: 虚构用户首次申请的自述
+  checked_on: '2026-12-07'

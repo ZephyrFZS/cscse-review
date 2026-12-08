@@ -75,6 +75,13 @@ missing: []
 - 终稿对比表：仅 **强/中** 可填国内课名；`弱`/`无`/`待核实` → **「—」**  
 - N/M 统计：M **只含强+中**（待核实不计 M）
 
+正式生成前按以下字段留证，旧案例在恢复时补核，禁止补造既往确认。
+
+* eligibility 记录 certificate_id、policy_id、checked_on（ISO 日期）、previous_review（true / false / null）和 history_source（用户答复或记录位置）。认证书证据记 issued_on、locator，与 applicant.cert_date 相同。review_policy 证据记实际打开的留服 HTTPS 原文、摘录和条款。资格由 eligibility_status 结合运行当天计算；旧 cert_within_12_months=true 单独无效。
+* 课程课描 evidence 记 role=course_content、course_code、excerpt、locator。转入行给 record_kind=block_credit 或 transfer；用原校书证或正式抵免逐课明细（type=transcript 或 transfer_detail，role=prior_study_record），与原校课描用同一个 source_course（原校、学年、原课号或原名）绑定。获得学分的个人证明和 RPL 政策分别记录。原修明细是内容依据，勿将其学分再次加到 courses。
+* 国内方案记录 access=original 或 verified_copy，后者须有 original_source。记录 source、year_or_version、applicability、excerpt 和 locator。只能看到索引则 access=index、status=unverified。逐校课程条目仍须 AI 读原文核对。
+* 有效单元格保留 domestic_evidence_ids，另写 column_reviews，如 `{"0":{"kind":"course","strength":"中","overlap":"双方均覆盖事务隔离级别，国内课另含分布式提交"}}`。overlap 应写双方证据的实际比较。逐校仅课程级进入课程表。仅环节或方向相关的单元格写「—」，环节能力另记 modules / goal_comparison。强/中行须至少有一校满足条件。更新方案后重算 N/M 及 B。
+
 ### delivery_status 与终稿
 
 | 状态 | 含义 |
@@ -130,3 +137,9 @@ confirmations:
 - `evidence_ids`：至少含 handbook（或等价课描）+ 覆盖有效国内列的 `domestic_plan`
 - 可选 `domestic_evidence_ids: {"0":[E10],"1":[E11]}` 精确到列
 - 仅强/中且国内列非「—」计入 M；空国内列的强/中在 final 失败且不计 M
+
+### 表格综述和附件状态
+
+可选 goal_summary 用于简述培养方案共同点及重要差异。attachments 支持 name、path（相对材料包根）、url、supports（该附件支持的论据或定位）。旧版文本条目仍可显示为拟提交。生成器读取文件可用性，证明内容由 Agent 核查。
+
+国内逐课证据需标 role=course_content，domestic_courses 列出该摘录实际覆盖的国内课名称（与课程表格原值一致）。须定位具体教学主题。仅列名的方案仍可支持项目或课程设置事实，不能作为逐课内容证据。

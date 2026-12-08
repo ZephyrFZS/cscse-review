@@ -7,6 +7,8 @@ Run:
 """
 from __future__ import annotations
 
+from datetime import date
+
 import argparse
 import subprocess
 import sys
@@ -18,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from case_validate import (  # noqa: E402
+    compute_package_fingerprint,
     extract_docx_text,
     validate_case,
     validate_delivery_files,
@@ -259,7 +262,7 @@ def main() -> int:
             "v2_release_files",
             (root / "VERSION").is_file()
             and (root / "CHANGELOG.md").is_file()
-            and "2.4.0" in (root / "VERSION").read_text(encoding="utf-8")
+            and (root / "VERSION").read_text().strip() in (root / "CHANGELOG.md").read_text()
             and "2.4.0" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
             and (root / "docs" / "v2" / "acceptance-v2.4.md").is_file(),
         ),
@@ -296,6 +299,17 @@ def main() -> int:
 
     for fp in files:
         case = yaml.safe_load(fp.read_text(encoding="utf-8"))
+        # Translate synthetic dates together while preserving stale-confirmation failures.
+        if anchor := case.get("fixture_clock"):
+            shift = date.today() - date.fromisoformat(anchor)
+            saved = case["confirmations"]["package_risk"]
+            valid_binding = saved["fingerprint"] == compute_package_fingerprint(case)
+            cert = next(e for e in case["evidence"] if e["id"] == case["eligibility"]["certificate_id"])
+            for obj, field in [(case["applicant"], "cert_date"), (cert, "issued_on"),
+                               (case["eligibility"], "checked_on")]:
+                obj[field] = (date.fromisoformat(obj[field]) + shift).isoformat()
+            if valid_binding:
+                saved["fingerprint"] = compute_package_fingerprint(case)
         cid = case.get("case_id") or fp.stem
         expect = (case.get("expect") or "pass").lower()
         gate = (case.get("gate") or "validate").lower()
@@ -404,6 +418,13 @@ def main() -> int:
             print(f"  {detail}")
 
     print()
+    import unittest
+    from test_release_rules import ReleaseRules
+    regressions = unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseRules)
+    result = unittest.TextTestRunner().run(regressions)
+    regress_failed = len(result.failures) + len(result.errors)
+    passed += result.testsRun - regress_failed
+    failed += regress_failed
     print(f"Summary: {passed} passed, {failed} failed, {len(files)} total")
     for status, cid, expect, detail in rows:
         short = detail if len(detail) < 100 else detail[:97] + "..."

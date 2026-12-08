@@ -1,5 +1,7 @@
 # V2 实施总进度
 
+当前本地候选 **2.6.0-rc.1**。确定性回归 108 项通过，真实评测与客户端验收以 [V2.6 验收记录](acceptance-v2.6.md) 为准。下文 v2.4/v2.5 为历史状态。
+
 - 产品方案：仓库外 `cscse-review-v2-product-plan.md`（D001–D159）
 - 代码核心：https://github.com/ZephyrFZS/cscse-review
 - 当前发布：**v2.4.0**（见根目录 `VERSION` / [CHANGELOG.md](../../CHANGELOG.md)）；历史 Release 见 GitHub Releases

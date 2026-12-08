@@ -13,7 +13,7 @@ confirmations:
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: cf6f3383d0e8689a
+    fingerprint: 25c8c67e6d4c6181
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -29,6 +29,8 @@ evidence:
   type: certificate
   source: 02_过程资料/cert.pdf
   status: verified
+  issued_on: '2026-12-01'
+  locator: 虚构认证书：出具日
 - id: E02
   type: transcript
   source: 02_过程资料/transcript.pdf
@@ -38,18 +40,32 @@ evidence:
   source: hb
   status: verified
   locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS1001
+  excerpt: 算法设计示意
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
   locator: 正文/课程设置（示意）
   school: 示例校A
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 算法设计
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
   locator: 正文/课程设置（示意）
   school: 示例校B
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 - id: E_CAT
   type: catalogue
   source: https://www.moe.gov.cn/example-catalogue
@@ -57,6 +73,12 @@ evidence:
   locator: 0812 计算机科学与技术
   excerpt: 一级学科：计算机科学与技术
   year_or_version: '2022'
+- id: P1
+  type: review_policy
+  source: https://zwfw.cscse.edu.cn/zwfw/lxfwzxwsfwdt2020/xlxwrz32/409891/rzbf/2026042823373762003/index.html
+  status: verified
+  locator: 第四十四条
+  excerpt: 出具后十二个月内，可申请一次复核。
 allowed_codes:
 - CS1001
 - GEN1
@@ -74,6 +96,11 @@ mappings:
     - E10
     evidence_ids:
     - E10
+  column_reviews:
+    '0':
+      strength: 强
+      kind: course
+      overlap: 算法设计示意
 - code: GEN1
   title_zh: 待补课描
   mode: 国外修读
@@ -105,3 +132,12 @@ delivery_manifest:
   required: true
   phase: post
 catalogue_evidence_id: E_CAT
+fixture_clock: '2026-12-07'
+applicant:
+  cert_date: '2026-12-01'
+eligibility:
+  certificate_id: E01
+  policy_id: P1
+  previous_review: false
+  history_source: 虚构用户首次申请的自述
+  checked_on: '2026-12-07'

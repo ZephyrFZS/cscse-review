@@ -1,6 +1,8 @@
 # Agent 评测执行状态（D147）
 
-发布锚点：**v2.4.0**（`2df6ac8`）。V2.5 工作树含 E01 重建与 V25-02 修复（**未推送**）。  
+当前本地候选 **2.6.0-rc.1**。确定性回归 108 项通过，真实评测与客户端验收以 [V2.6 验收记录](../../acceptance-v2.6.md) 为准。下文 v2.4/v2.5 为历史状态。
+
+发布锚点：**v2.4.0**（`2df6ac8`）。V2.5 的 E01 重建与 V25-02 修复已包含在审查提交 9fb2ab8。
 跑法：[../operator-handoff/V25-OPERATOR-RUNBOOK.md](../operator-handoff/V25-OPERATOR-RUNBOOK.md)；数据集：[../datasets/](../datasets/)。
 
 | 剧本/案例 | Cursor | Codex | Claude Code | WorkBuddy/Qoder |

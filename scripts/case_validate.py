@@ -6,6 +6,10 @@ Catalogue whitelist is test-only (J3).
 """
 from __future__ import annotations
 
+from datetime import date
+from calendar import monthrange
+from urllib.parse import urlsplit
+
 import hashlib
 import json
 import re
@@ -100,6 +104,109 @@ def mapping_effective_domestics(m: dict) -> list[tuple[str, str]]:
     return [(k, v) for k, v in _domestic_cells(m) if v and v not in DASH]
 
 
+def _iso_date(value):
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return None
+
+
+def eligibility_status(case, today=None):
+    """核查常规路径。外部政策和书证由 Agent 实读，脚本只核对其记录。"""
+    today = today or date.today()
+    check = case.get("eligibility") or {}
+    by_id = _evidence_index(case)
+    cert = by_id.get(check.get("certificate_id"), {})
+    policy = by_id.get(check.get("policy_id"), {})
+    issued = _iso_date((case.get("applicant") or {}).get("cert_date"))
+    checked = _iso_date(check.get("checked_on"))
+    if not issued or not checked or not issued <= checked <= today:
+        return "unknown"
+    if (cert.get("type") not in CERT_TYPES or cert.get("status") != "verified"
+            or not cert.get("source") or not cert.get("locator")
+            or _iso_date(cert.get("issued_on")) != issued):
+        return "unknown"
+    url = urlsplit(str(policy.get("source") or ""))
+    if (policy.get("type") != "review_policy" or policy.get("status") != "verified"
+            or url.scheme != "https" or not (url.hostname or "").endswith(".cscse.edu.cn")
+            or not policy.get("excerpt") or not policy.get("locator")):
+        return "unknown"
+    if issued.year >= 9999:
+        return "unknown"
+    deadline = issued.replace(year=issued.year + 1,
+                              day=min(issued.day, monthrange(issued.year + 1, issued.month)[1]))
+    if today > deadline or case.get("cert_within_12_months") is False:
+        return "ineligible"
+    if check.get("previous_review") is True and check.get("history_source"):
+        return "ineligible"
+    if check.get("previous_review") is not False or not check.get("history_source"):
+        return "unknown"
+    return "eligible"
+
+
+def _reviewed_plan(ev):
+    if ev.get("access") not in {"original", "verified_copy"}:
+        return False
+    if ev["access"] == "verified_copy" and not ev.get("original_source"):
+        return False
+    return all(ev.get(k) for k in ("source", "excerpt", "locator", "year_or_version", "applicability"))
+
+
+def supported_columns(case, row, by_id=None):
+    """Return publishable cells and specific reasons for rejected cells."""
+    by_id = _evidence_index(case) if by_id is None else by_id
+    cells = {}
+    problems = []
+    refs = [by_id.get(str(eid), {}) for eid in row.get("evidence_ids") or []]
+    verified = [e for e in refs if e.get("status") == "verified" and e.get("source")]
+    code = str(row.get("code") or "")
+    original = next((c for c in case.get("courses") or []
+                     if isinstance(c, dict) and str(c.get("code") or "") == code), {})
+    transfer = (original.get("transfer") or original.get("is_transfer")
+                or row.get("record_kind") in {"transfer", "block_credit"}
+                or any(word in str(row.get("mode", "")).lower()
+                       for word in ("转学分", "打包", "rpl", "transfer", "抵免")))
+    descriptions = [e for e in verified if e.get("type") in FOREIGN_CONTENT_TYPES
+                    and e.get("role") == "course_content" and e.get("excerpt") and e.get("locator")]
+    if transfer:
+        proven = {e.get("source_course") for e in verified
+                  if e.get("role") == "prior_study_record" and e.get("source_course")
+                  and e.get("type") in TRANSCRIPT_TYPES | {"transfer_detail"}
+                  and e.get("locator") and e.get("excerpt")}
+        foreign_ok = any(e.get("source_course") in proven for e in descriptions)
+    else:
+        foreign_ok = any(str(e.get("course_code") or "") == code and code for e in descriptions)
+    for key, value in mapping_effective_domestics(row):
+        idx = re.search(r"\d+", key).group()
+        decisions = row.get("column_reviews") or {}
+        decision = decisions.get(idx, decisions.get(int(idx), {}))
+        school = _domestic_school_name(case, key)
+        dom_ids = row.get("domestic_evidence_ids") or {}
+        ids = dom_ids.get(idx, dom_ids.get(int(idx), []))
+        plans = [by_id.get(str(eid), {}) for eid in ids]
+        if not foreign_ok:
+            reason = "rpl_content: 缺原校实修明细及同课课描" if transfer else "course_content: 缺该课可定位的课描"
+        elif (row.get("strength") not in {"强", "中"} or decision.get("strength") not in {"强", "中"}
+              or decision.get("kind") != "course" or not decision.get("overlap")):
+            reason = "column_review: 缺课程级主题比较，环节及方向另记"
+        elif not school or not any(e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
+                                     and _reviewed_plan(e) and _plan_covers_school(
+                                         e, key=key, school=school, require_attribution=True) for e in plans):
+            reason = "plan_scope: 缺该校实际核查过的适用方案原文或可靠副本"
+        elif not any(
+            e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
+            and _reviewed_plan(e) and _plan_covers_school(e, key=key, school=school, require_attribution=True)
+            and e.get("role") == "course_content" and value in (e.get("domestic_courses") or [])
+            for e in plans
+        ):
+            reason = "domestic_content: 国内逐课内容依据缺失，课程名称或课号不足"
+        else:
+            cells[int(idx)] = value
+            continue
+        problems.append(f"{reason} ({code} {key})")
+    return cells, problems
+
+
 def compute_target_fingerprint(case: dict) -> str:
     """确认点 A：目标 + 诉求（用途）。不含校验用途 purpose∈{data,draft,final}。"""
     req = case.get("request") or {}
@@ -123,7 +230,7 @@ def compute_target_fingerprint(case: dict) -> str:
         "cross": bool(req.get("cross_faculty") or case.get("cross_faculty")),
         "app_purpose": app_purpose,
     }
-    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -151,6 +258,11 @@ def compute_package_fingerprint(case: dict) -> str:
                 "code": str(m.get("code") or "").strip(),
                 "strength": str(m.get("strength") or "").strip(),
                 "cells": sorted(_domestic_cells(m)),
+                "reviews": m.get("column_reviews"),
+                "refs": m.get("evidence_ids"),
+                "domestic_refs": m.get("domestic_evidence_ids"),
+                "record_kind": m.get("record_kind"),
+                "mode": m.get("mode"),
             }
         )
     n, mcount = compute_nm(case)
@@ -159,20 +271,8 @@ def compute_package_fingerprint(case: dict) -> str:
     for e in case.get("evidence") or []:
         if not isinstance(e, dict):
             continue
-        et = (e.get("type") or "").strip()
-        if et not in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES | CATALOGUE_TYPES:
-            continue
-        crit_ev.append(
-            {
-                "id": str(e.get("id") or "").strip(),
-                "type": et,
-                "status": str(e.get("status") or "").strip(),
-                "source": str(e.get("source") or "").strip(),
-                "excerpt": str(e.get("excerpt") or "").strip()[:120],
-                "locator": str(e.get("locator") or "").strip()[:80],
-            }
-        )
-    crit_ev.sort(key=lambda x: x["id"])
+        crit_ev.append(dict(e))
+    crit_ev.sort(key=lambda x: str(x.get("id", "")))
     payload = {
         "target_fp": compute_target_fingerprint(case),
         "domestic": domestic,
@@ -183,11 +283,14 @@ def compute_package_fingerprint(case: dict) -> str:
         "credit_sum": case.get("credit_sum"),
         "credit_required": case.get("credit_required"),
         "crit_ev": crit_ev,
+        "eligibility": case.get("eligibility"),
+        "cert_date": (case.get("applicant") or {}).get("cert_date"),
+        "courses": case.get("courses"),
     }
     risk_flags = case.get("risk_flags") or case.get("risks")
     if risk_flags:
         payload["risk_flags"] = risk_flags
-    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -296,7 +399,7 @@ def validate_case(
         errs.append("catalogue_source: empty (第2步禁止无来源写代码)")
 
     if case.get("cert_within_12_months") is False:
-        errs.append("window_12m: 超过12个月，应先走开通通道，不进入常规生成")
+        errs.append("window_12m: 超过12个月，暂停常规正式交付，按留服当前官方说明处理")
 
     delivery = str(case.get("delivery_status") or "").strip()
     if delivery and delivery not in VALID_DELIVERY:
@@ -390,6 +493,10 @@ def validate_case(
     full_final = purpose == "final" or (
         delivery == "已完成" and purpose != "draft"
     )
+    if need_gate:
+        status = eligibility_status(case)
+        if status != "eligible":
+            errs.append(f"eligibility: {status}；核对认证结果出具日、申请历史及适用官方政策，暂停相关终稿")
     if need_gate and full_final:
         for key in ("target", "package_risk"):
             node = conf.get(key) or {}
@@ -429,6 +536,8 @@ def validate_case(
             et = (e.get("type") or "").strip()
             if not _evidence_has_source(e):
                 errs.append(f"evidence: verified 证据缺少 source（id={eid}）")
+            if et in DOMESTIC_PLAN_TYPES and not _reviewed_plan(e):
+                errs.append(f"plan_scope: verified 方案须记录查阅范围、版本、摘录、定位和适用性 id={eid}")
             if et in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES:
                 if not _evidence_locatable(e) and purpose == "final":
                     errs.append(
@@ -483,6 +592,8 @@ def validate_case(
             for eid in eids:
                 if eid not in by_id:
                     errs.append(f"evidence_ref: mapping 引用不存在的 evidence id={eid}")
+            _, problems = supported_columns(case, m, by_id)
+            errs.extend(problems)
             if strength not in {"强", "中"}:
                 continue
             if not eids:
@@ -822,13 +933,14 @@ def compute_nm(case: dict) -> tuple[int, int]:
 
     codes_m: set[str] = set()
     anon_m = 0
+    by_id = _evidence_index(case)
     for m in case.get("mappings") or []:
         if not isinstance(m, dict):
             continue
         strength = (m.get("strength") or "").strip()
         if strength not in {"强", "中"}:
             continue
-        if not mapping_effective_domestics(m):
+        if not supported_columns(case, m, by_id)[0]:
             continue
         code = str(m.get("code") or "").strip()
         if has_courses and code and code not in codes_n:

@@ -21,26 +21,9 @@ python3 scripts/tests/run_skill_tests.py
 
 **未经授权不要 push / 打 Release。**
 
-## 1. 准备隔离工作区（每组一个）
+## 1. 历史运行
 
-```bash
-ROOT=~/cscse-v25-runs
-CASE=E01
-GROUP=C   # A / B / C
-STAMP=$(date +%Y%m%d-%H%M)
-WS="$ROOT/$CASE-$GROUP-$STAMP"
-mkdir -p "$WS/input" "$WS/output" "$WS/notes"
-# 只复制 Agent 可见输入
-cp -R ~/.cursor/skills/cscse-review/docs/v2/evals/datasets/E01/agent_input/* "$WS/input/"
-# 审核者另存密封参考（不要放进 Agent 工作区）
-cp -R ~/.cursor/skills/cscse-review/docs/v2/evals/datasets/E01/sealed_reference "$WS/notes/sealed_reference"
-cp ~/.cursor/skills/cscse-review/docs/v2/evals/datasets/E01/SCORE.md "$WS/notes/"
-```
-
-在 Cursor：**File → Open Folder** 打开 `$WS`（或仅 `input`+空 `output`）。  
-C 组：确保用户/项目 Skill 指向待测 cscse-review。  
-A 组：禁用该 Skill 与相关规则。  
-B 组：检出/安装 `f072f12` 对应 Skill 文件。
+旧版共目录脚手架已经停用。新实验统一使用 [V26 执行手册](V26-RUNBOOK.md) 和同目录脚手架，评分资料只在操作者端读取。以下为历史记录。
 
 ## 2. Cursor｜E01 C 组全流程（V25-03，优先）
 

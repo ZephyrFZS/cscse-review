@@ -11,7 +11,7 @@ confirmations:
     fingerprint: 219a7a51492b171f
   package_risk:
     confirmed: true
-    fingerprint: 00621d9b17d9b66d
+    fingerprint: 39eb26e94412c4ea
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -25,6 +25,8 @@ evidence:
   type: certificate
   source: x.pdf
   status: verified
+  issued_on: '2026-12-01'
+  locator: 虚构认证书：出具日
 - id: E02
   type: transcript
   source: y.pdf
@@ -34,17 +36,31 @@ evidence:
   source: hb
   status: verified
   locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS1
+  excerpt: 算法设计示意
 - id: E10
   type: domestic_plan
   source: planA
   status: verified
   locator: 正文/课程设置（示意）
   school: A
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 对应
 - id: E11
   type: domestic_plan
   source: planB
   status: verified
   locator: 正文/课程设置（示意）
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 - id: E_CAT
   type: catalogue
   source: https://www.moe.gov.cn/example-catalogue
@@ -52,6 +68,12 @@ evidence:
   locator: 0812 计算机科学与技术
   excerpt: 一级学科：计算机科学与技术
   year_or_version: '2022'
+- id: P1
+  type: review_policy
+  source: https://zwfw.cscse.edu.cn/zwfw/lxfwzxwsfwdt2020/xlxwrz32/409891/rzbf/2026042823373762003/index.html
+  status: verified
+  locator: 第四十四条
+  excerpt: 出具后十二个月内，可申请一次复核。
 allowed_codes:
 - CS1
 mappings:
@@ -67,10 +89,16 @@ mappings:
   domestic_evidence_ids:
     '0':
     - E10
+  column_reviews:
+    '0':
+      strength: 强
+      kind: course
+      overlap: 算法设计示意
 applicant:
   name_zh: 测
   name_en: T
   cert_no: '00'
+  cert_date: '2026-12-01'
 personal_statement: 申请补充专业领域为计算机科学与技术。
 review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
@@ -79,3 +107,10 @@ expect_error: 草稿
 credit_basis: mappings_only
 credit_basis_note: 测试
 catalogue_evidence_id: E_CAT
+fixture_clock: '2026-12-07'
+eligibility:
+  certificate_id: E01
+  policy_id: P1
+  previous_review: false
+  history_source: 虚构用户首次申请的自述
+  checked_on: '2026-12-07'

@@ -1,5 +1,7 @@
 # cscse-review
 
+当前本地候选 **2.6.0-rc.1**。确定性回归 108 项通过，真实评测与客户端验收以 [V2.6 验收记录](docs/v2/acceptance-v2.6.md) 为准。下文 v2.4/v2.5 为历史状态。
+
 <div align="center">
   <h3>留服专业复核材料助手</h3>
   <p>开源 Agent Skill：协助整理留服（CSCSE）学历认证「专业领域 / 一级学科」复核材料。<br>覆盖本科、硕士、博士 · 主路径 Cursor / Codex / Claude Code（其他客户端见下文，未实测不宣称兼容）</p>

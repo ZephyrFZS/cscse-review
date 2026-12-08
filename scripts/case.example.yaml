@@ -3,7 +3,8 @@
 schema_version: "2"
 degree_level: 硕士  # 本科/学士 | 硕士 | 博士
 delivery_status: 草稿  # 草稿 | 待确认 | 已完成 | 部分完成
-cert_within_12_months: true
+cert_within_12_months: null
+eligibility: {certificate_id: E01, policy_id: null, checked_on: null, previous_review: null, history_source: null}
 execution:
   phase: "2_target"
   blocked_by: []
@@ -104,6 +105,8 @@ evidence:
     status: verified
   - id: E03
     type: handbook
+    role: course_content
+    course_code: CS1001
     source: "https://example.edu/handbook/CS1001"
     year_or_version: "2025"
     excerpt: "Course aims…（示意）"
@@ -111,6 +114,8 @@ evidence:
     status: verified
   - id: E04
     type: domestic_plan
+    access: original
+    applicability: 同层同专业（按原文核对填写）
     source: "https://www.cs.tsinghua.edu.cn/..."
     year_or_version: "公开版"
     excerpt: "培养方案课程设置…（示意）"
@@ -119,6 +124,8 @@ evidence:
     status: verified
   - id: E05
     type: domestic_plan
+    access: original
+    applicability: 同层同专业（按原文核对填写）
     source: "https://yjwb.seiee.sjtu.edu.cn/..."
     year_or_version: "公开页"
     excerpt: "学术硕士课程…（示意）"
@@ -195,6 +202,7 @@ mappings:
     title_zh: 示意课程甲
     title_en: Illustrative Course A
     mode: 国外修读
+    column_reviews: {"0": {kind: course, strength: 强, overlap: 双侧原文的实际共同主题}, "1": {kind: course, strength: 中, overlap: 双侧原文实际相交与差异}}
     strength: 强
     evidence_ids: [E02, E03, E04, E05]
     domestic_evidence_ids:
@@ -207,16 +215,13 @@ mappings:
     domestic_0: "国内对应课中文名（课号）"
     domestic_1: "国内对应课中文名（课号）或 —"
   - code: ELEC0001
-    title_zh: 打包转学分（内容对照：示意知识领域）
-    mode: 转学分（打包学分，内容对照）
-    strength: 中
-    evidence_ids: [E02, E03, E04]
-    domestic_evidence_ids:
-      "0": [E04]
-    desc: >
-      成绩单仅列打包项、未列分课课号；按录取/RPL 规则计入学位学分。
-      内容对照至多写 1–2 个知识方向（勿编造 COMP/课号清单）。国内列无对应则「—」。
-    domestic_0: "可选：方向性对照课（课号）或 —"
+    title_zh: 打包转学分
+    mode: 转学分（打包）
+    record_kind: block_credit
+    strength: 待核实
+    evidence_ids: [E02]
+    desc: 仅有打包项记录；未提供原校修读明细及对应大纲。
+    domestic_0: "—"
     domestic_1: "—"
   - code: GEN9999
     title_zh: 课描暂缺的选修（示意）

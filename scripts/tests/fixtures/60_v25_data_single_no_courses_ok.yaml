@@ -13,7 +13,7 @@ confirmations:
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: cf6f3383d0e8689a
+    fingerprint: 54a8408915a5a367
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812

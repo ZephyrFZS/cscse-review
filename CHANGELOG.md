@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0-rc.1（本地候选）
+
+逐校课程证据、打包抵免、认证资格与方案核查进入正式生成闸门，加入轻量白名单安装包。完整产品结论见 V2.6 验收报告。
+
 ## [Unreleased] V2.5 product validation (local worktree)
 
 ### Fixed
@@ -150,3 +154,7 @@ Summary: 63 passed, 0 failed, 24 total
 ## [1.x] — 基线
 
 阶段 01 冻结参考：`f072f12`（本科括号命名对齐等）。详见 `docs/v2/01-baseline-gap-plan.md`。
+
+### 通用交付改进（本地）
+
+增加可选章节、Word 标题层级、有效对照的主题说明、证据定位与附件状态。降级稿沿用同一交付结构。
