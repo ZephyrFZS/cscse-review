@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Recommended version](https://img.shields.io/badge/Recommended-v2.6.0--rc.2-blue)](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.2)
 [![Pre-release](https://img.shields.io/badge/Status-Pre--release-orange)](docs/v2/acceptance-v2.6-rc-phase1.md)
+[![Downloads](https://img.shields.io/github/downloads/ZephyrFZS/cscse-review/total?label=Downloads&color=brightgreen)](https://github.com/ZephyrFZS/cscse-review/releases)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 [快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载安装包](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)
