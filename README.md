@@ -9,11 +9,11 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/ZephyrFZS/cscse-review?label=Release&color=blue)](https://github.com/ZephyrFZS/cscse-review/releases/latest)
-[![RC](https://img.shields.io/badge/RC-2.6.0--rc.2-orange)](docs/v2/acceptance-v2.6.md)
+[![Recommended version](https://img.shields.io/badge/Recommended-v2.6.0--rc.2-blue)](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.2)
+[![Pre-release](https://img.shields.io/badge/Status-Pre--release-orange)](docs/v2/acceptance-v2.6-rc-phase1.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
-[快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载与版本](https://github.com/ZephyrFZS/cscse-review/releases)
+[快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载安装包](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)
 
 </div>
 
@@ -62,7 +62,7 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 如果你没有编程基础，建议先了解支持 Skill 导入的办公类 AI 客户端；如果已经在使用 Codex、Cursor 或 Claude Code，可以沿用自己的工具。
 
-目前项目处于持续完善阶段。截至 2026 年 12 月 8 日，[v2.4.0](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.4.0) 为已发布版本，仓库主分支为 **2.6.0-rc.2 发布候选版**。以下客户端记录主要针对不同阶段的发布候选构建，不能视为正式版本或所有模型均已通过兼容验收。
+**当前推荐试用版本为 [v2.6.0-rc.2](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.2)**，包含近期的可靠性改进。该版本为预发布候选版，完整材料交付和客户端兼容仍在验收。以下客户端记录对应不同阶段的候选构建，不代表所有客户端或模型均已通过完整验收。
 
 | 客户端 | 适合谁 | 当前实测范围 |
 | --- | --- | --- |
@@ -87,11 +87,11 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 腾讯 WorkBuddy（实测版本 5.12.3）：`专家 · 技能 · 连接器 → 技能 → 添加技能 → 上传技能`。可参考[腾讯官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。实际界面可能随版本变化。
 
-**安装包下载：** [下载 2.6.0-rc.2 轻量 Skill ZIP](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)，按上述步骤导入。这是供试用和反馈的预发布版，完整材料及客户端验收尚未通过；稳定版仍为 v2.4.0。[查看本轮修复与未通过项](docs/v2/acceptance-v2.6-rc-phase1.md)。
+**安装包下载：** [下载 2.6.0-rc.2 轻量 Skill ZIP](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)，按上述步骤导入。这是供试用和反馈的预发布版，完整材料及客户端验收尚未通过。[查看本轮修复与未通过项](docs/v2/acceptance-v2.6-rc-phase1.md)。
 
 #### Codex / Cursor / Claude Code：目录安装
 
-1. 打开 [Releases](https://github.com/ZephyrFZS/cscse-review/releases)，选择所需版本并下载源码 ZIP；如需测试开发中的候选版本，可从仓库主页选择 **Code → Download ZIP**。
+1. 优先下载 [v2.6.0-rc.2 轻量 Skill ZIP](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)；如需获取完整开发源码，可从仓库主页选择 **Code → Download ZIP**。
 2. 解压，将项目文件夹改名为 `cscse-review`，确认其内部直接包含 `SKILL.md`、`references/`、`scripts/` 等辅助文件。
 3. 将该文件夹放入你所用客户端支持的项目技能目录（以下以当前仓库记录的项目级路径为例）：
 
@@ -268,7 +268,7 @@ Skill 不要求将个人材料上传到 GitHub，也不应擅自公开你的资�
 
 ## 版本、更新与开发
 
-- [正式版本与下载入口](https://github.com/ZephyrFZS/cscse-review/releases)：当前已发布版本为 v2.4.0。
+- [推荐试用版本与下载入口](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.2)：v2.6.0-rc.2（预发布）。[历史版本](https://github.com/ZephyrFZS/cscse-review/releases) 可按需查看。
 - [更新日志](CHANGELOG.md)：查看功能及规则变化。
 - [V2.6 验收报告](docs/v2/acceptance-v2.6.md)：了解当前候选版的实测结果、限制及未通过项。候选版仍在验收，不能将脚本通过等同于实际业务通过。
 
