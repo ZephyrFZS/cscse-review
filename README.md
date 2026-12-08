@@ -1,10 +1,21 @@
-# cscse-review｜留服专业复核 AI 助手
+# cscse-review
 
-**帮你把留服专业复核所需的资料检索、专业分析、课程对照和文书整理串成一套完整的 AI 工作流程。**
+<div align="center">
+  <h3>留服专业复核材料助手</h3>
+  <p>开源 Agent Skill：协助整理留服（CSCSE）学历认证「专业领域 / 一级学科」复核材料。<br>开源免费 · 本科 / 硕士 / 博士 · 不限定国外院校 · 自然语言交互</p>
+  <p><em>留学生留服复核小助手 ✨ 认证专业是国外专业直译，考公考编 / 入职却需要国内专业领域？</em></p>
+</div>
 
-开源免费 · 本科 / 硕士 / 博士 · 不限定国外院校 · 支持自然语言交互
+<div align="center">
 
-[查看正式版本](https://github.com/ZephyrFZS/cscse-review/releases) · [快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/ZephyrFZS/cscse-review?label=Release&color=blue)](https://github.com/ZephyrFZS/cscse-review/releases/latest)
+[![RC](https://img.shields.io/badge/RC-2.6.0--rc.1-orange)](docs/v2/acceptance-v2.6.md)
+[![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
+
+[快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载与版本](https://github.com/ZephyrFZS/cscse-review/releases)
+
+</div>
 
 已经拿到留服认证，却发现认证书上的专业名称与国内专业目录不一致，影响考公、考编或求职？想申请补充国内专业领域，却不知道该选什么专业、去哪里找培养方案、怎么说明课程之间的关系？
 
