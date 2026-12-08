@@ -9,9 +9,17 @@ confirmations:
   target:
     confirmed: true
     fingerprint: 219a7a51492b171f
+    at: '2026-12-07'
+    request_ref: fixture:ask:target
+    reply_ref: fixture:answer:target
+    user_reply: 确认该合成测试方案
   package_risk:
     confirmed: true
-    fingerprint: 39eb26e94412c4ea
+    fingerprint: 52133f417096451f
+    at: '2026-12-07'
+    request_ref: fixture:ask:package_risk
+    reply_ref: fixture:answer:package_risk
+    user_reply: 确认该合成测试方案
 request:
   discipline: 计算机科学与技术
   discipline_code: 0812
@@ -94,6 +102,7 @@ mappings:
       strength: 强
       kind: course
       overlap: 算法设计示意
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 applicant:
   name_zh: 测
   name_en: T

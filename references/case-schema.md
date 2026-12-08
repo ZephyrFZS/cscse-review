@@ -143,3 +143,11 @@ confirmations:
 可选 goal_summary 用于简述培养方案共同点及重要差异。attachments 支持 name、path（相对材料包根）、url、supports（该附件支持的论据或定位）。旧版文本条目仍可显示为拟提交。生成器读取文件可用性，证明内容由 Agent 核查。
 
 国内逐课证据需标 role=course_content，domestic_courses 列出该摘录实际覆盖的国内课名称（与课程表格原值一致）。须定位具体教学主题。仅列名的方案仍可支持项目或课程设置事实，不能作为逐课内容证据。
+
+### 授予日期、教学内容与用户答复
+
+可省略未知授予年份。确需写入时，applicant.award_evidence_id 指向本人书证中的授予日期证据，填 type=degree_certificate、award_record 或确有该字段的 certificate/transcript；用 awarded_on、摘录和定位记录。认证出具日、项目或课程年份、编号不能代替。正反核对所有对外文件中新出现的个人事实。
+
+每条有效 column_reviews 记录 domestic_quote，从实际核查过的对应课程证据 excerpt 中选出支持具体重合主题的短句。课名表只用来证明课程设置；不要复制课名进摘录并称其为课描。逐校人工语义判断不可省。
+
+A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 request_ref、reply_ref（事件 ID 或轮次锚点）。脚本检查记录完整性，不能认证消息身份。只能在观察到本轮实际用户答复后保存。工具显示已回答但无法观察用户原话及来源时，退回普通对话明确停问，并结束当前回复；不得自填。

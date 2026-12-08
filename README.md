@@ -10,7 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/ZephyrFZS/cscse-review?label=Release&color=blue)](https://github.com/ZephyrFZS/cscse-review/releases/latest)
-[![RC](https://img.shields.io/badge/RC-2.6.0--rc.1-orange)](docs/v2/acceptance-v2.6.md)
+[![RC](https://img.shields.io/badge/RC-2.6.0--rc.2-orange)](docs/v2/acceptance-v2.6.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 [快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载与版本](https://github.com/ZephyrFZS/cscse-review/releases)
@@ -62,7 +62,7 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 如果你没有编程基础，建议先了解支持 Skill 导入的办公类 AI 客户端；如果已经在使用 Codex、Cursor 或 Claude Code，可以沿用自己的工具。
 
-目前项目处于持续完善阶段。截至 2026 年 12 月 8 日，[v2.4.0](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.4.0) 为已发布版本，仓库主分支为 **2.6.0-rc.1 发布候选版**。以下客户端记录主要针对不同阶段的发布候选构建，不能视为正式版本或所有模型均已通过兼容验收。
+目前项目处于持续完善阶段。截至 2026 年 12 月 8 日，[v2.4.0](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.4.0) 为已发布版本，仓库主分支为 **2.6.0-rc.2 发布候选版**。以下客户端记录主要针对不同阶段的发布候选构建，不能视为正式版本或所有模型均已通过兼容验收。
 
 | 客户端 | 适合谁 | 当前实测范围 |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 腾讯 WorkBuddy（实测版本 5.12.3）：`专家 · 技能 · 连接器 → 技能 → 添加技能 → 上传技能`。可参考[腾讯官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。实际界面可能随版本变化。
 
-**安装包下载状态：** 当前 [GitHub Releases](https://github.com/ZephyrFZS/cscse-review/releases) 尚未附带可直接下载的轻量 Skill ZIP。候选版也尚未正式发布。已有对应安装包的用户可按上述步骤导入；没有安装包的用户可先使用下方目录安装方式，或参考开发区的打包方法（需 Python）。后续正式发布将以实际验收结果为准。
+**安装包下载：** [下载 2.6.0-rc.2 轻量 Skill ZIP](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)，按上述步骤导入。这是供试用和反馈的预发布版，完整材料及客户端验收尚未通过；稳定版仍为 v2.4.0。[查看本轮修复与未通过项](docs/v2/acceptance-v2.6-rc-phase1.md)。
 
 #### Codex / Cursor / Claude Code：目录安装
 
@@ -234,7 +234,7 @@ graph TD
 <details>
 <summary><b>需要会编程、安装 Python 或购买 API Key 吗？</b></summary>
 
-普通用户可通过支持 Skill 的办公类客户端导入已有安装包，再用自然语言对话，无需自己编写代码。本项目不强制额外购买 API Key。标准校验和 Word 生成脚本需要客户端具备相应运行环境；缺少能力时，应如实说明并提供草稿。目前公开 Release 尚无轻量安装包附件，自行从源码打包需要 Python。
+普通用户可通过支持 Skill 的办公类客户端导入已有安装包，再用自然语言对话，无需自己编写代码。本项目不强制额外购买 API Key。标准校验和 Word 生成脚本需要客户端具备相应运行环境；缺少能力时，应如实说明并提供草稿。当前预发布版提供轻量安装包；自行从源码打包需要 Python。
 
 </details>
 

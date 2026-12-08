@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 import yaml
-from case_validate import compute_credit_stats, compute_nm, compute_package_fingerprint, eligibility_status, supported_columns, validate_case
+from case_validate import compute_credit_stats, compute_nm, compute_package_fingerprint, eligibility_status, supported_columns, validate_award_claims, validate_case
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -83,3 +83,29 @@ class ReleaseRules(unittest.TestCase):
         self.row["domestic_evidence_ids"]["0"] = ["E11"]
         self.assertNotEqual(compute_package_fingerprint(self.case), before)
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
+
+    def test_claim_needs_personal_award_date(self):
+        claim = "本人于2024年获相关大学硕士学位。"
+        self.assertTrue(validate_award_claims(self.case, claim))
+        self.assertFalse(validate_award_claims(self.case, "本人取得该校硕士学位。"))
+        cert = next(e for e in self.case["evidence"] if e["id"] == "E01")
+        cert.update(awarded_on="2024-10-28", excerpt="Award date: 2024-10-28")
+        self.case["applicant"]["award_evidence_id"] = "E01"
+        self.assertFalse(validate_award_claims(self.case, claim))
+        self.assertTrue(validate_award_claims(self.case, claim.replace("2024", "2026")))
+
+    def test_course_listing_cannot_supply_themes(self):
+        ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        ev["excerpt"] = self.row["domestic_0"]
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        self.row["column_reviews"]["0"]["domestic_quote"] = self.row["domestic_0"]
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
+    def test_missing_or_reused_confirmation_reply(self):
+        a = self.case["confirmations"]["target"]
+        b = self.case["confirmations"]["package_risk"]
+        b.pop("user_reply")
+        self.assertTrue(any("缺明确用户原话" in error for error in validate_case(self.case, purpose="final")))
+        b.update(user_reply="确认", reply_ref=a["reply_ref"])
+        self.assertTrue(any("必须分别取得" in error for error in validate_case(self.case, purpose="final")))

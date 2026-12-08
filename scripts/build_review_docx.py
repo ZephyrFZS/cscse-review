@@ -37,6 +37,7 @@ from case_validate import (
     resolve_delivery_path,
     validate_case,
     validate_generated_text,
+    validate_award_claims,
 )
 
 
@@ -685,7 +686,8 @@ def main() -> None:
 
     post: list[str] = []
     if not args.skip_postcheck:
-        post = validate_generated_text(extract_docx_text(tmp_path))
+        rendered = extract_docx_text(tmp_path)
+        post = validate_generated_text(rendered) + validate_award_claims(case, rendered)
     if post and not is_draft:
         # 隔离到过程资料目录（若有），并重写带草稿标记的正文
         work = ((case.get("output_dirs") or {}).get("work") or "").strip()
@@ -721,9 +723,7 @@ def main() -> None:
     # V23-02：Word 合格 ≠ 整包完成；缺 post 清单项时保留 Word，明确材料包未完成
     from case_validate import validate_delivery_files
 
-    base = out_path.parent
-    work = ((case.get("output_dirs") or {}).get("work") or "").strip()
-    post_files = validate_delivery_files(case, base_dir=base if not work else Path(work).parent)
+    post_files = validate_delivery_files(case, base_dir=attachment_root)
     if post_files:
         print(
             "PACKAGE_INCOMPLETE: Word 已生成且通过正文校验，但材料包未完成；"

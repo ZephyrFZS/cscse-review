@@ -152,6 +152,31 @@ def _reviewed_plan(ev):
     return all(ev.get(k) for k in ("source", "excerpt", "locator", "year_or_version", "applicability"))
 
 
+AWARD_CLAIM = re.compile(
+    r"(?P<year>20[0-9]{2})\s*年(?:\s*[0-9]{1,2}\s*月(?:\s*[0-9]{1,2}\s*日)?)?"
+    r"[^。；，,\n]{0,100}?(?:获(?:得)?|取得|授予|获颁)[^。；，,\n]{0,70}?学位"
+)
+
+
+def validate_award_claims(case, text):
+    """Guard explicit Chinese award-year claims; semantic review still covers other wording."""
+    evidence = _evidence_index(case)
+    item = evidence.get(str((case.get("applicant") or {}).get("award_evidence_id") or ""), {})
+    awarded = _iso_date(item.get("awarded_on"))
+    supported = (awarded and item.get("type") in CERT_TYPES | TRANSCRIPT_TYPES | {"degree_certificate", "award_record"}
+                 and item.get("status") == "verified" and item.get("locator") and item.get("source")
+                 and item.get("excerpt") and str(awarded.year) in item["excerpt"])
+    return [f"award_fact: 学位授予年份 {m['year']} 无相应原文依据，省略或补核"
+            for m in AWARD_CLAIM.finditer(text or "") if not supported or int(m["year"]) != awarded.year]
+
+
+def _confirmation_recorded(node):
+    text = str(node.get("user_reply") or "").strip()
+    return node.get("confirmed") is True and bool(text and node.get("at")
+        and node.get("request_ref") and node.get("reply_ref")
+        and node["request_ref"] != node["reply_ref"])
+
+
 def supported_columns(case, row, by_id=None):
     """Return publishable cells and specific reasons for rejected cells."""
     by_id = _evidence_index(case) if by_id is None else by_id
@@ -197,6 +222,8 @@ def supported_columns(case, row, by_id=None):
             e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
             and _reviewed_plan(e) and _plan_covers_school(e, key=key, school=school, require_attribution=True)
             and e.get("role") == "course_content" and value in (e.get("domestic_courses") or [])
+            and (quote := str(decision.get("domestic_quote") or "").strip())
+            and quote in str(e.get("excerpt") or "") and quote not in value
             for e in plans
         ):
             reason = "domestic_content: 国内逐课内容依据缺失，课程名称或课号不足"
@@ -498,8 +525,12 @@ def validate_case(
         if status != "eligible":
             errs.append(f"eligibility: {status}；核对认证结果出具日、申请历史及适用官方政策，暂停相关终稿")
     if need_gate and full_final:
+        if target_node.get("reply_ref") and target_node.get("reply_ref") == pkg_node.get("reply_ref"):
+            errs.append("confirmations: A 与 B 必须分别取得当前方案的用户答复")
         for key in ("target", "package_risk"):
             node = conf.get(key) or {}
+            if not _confirmation_recorded(node):
+                errs.append(f"confirmations: {key} 缺明确用户原话、时间或提问/答复定位")
             if not node.get("confirmed"):
                 errs.append(
                     f"confirmations: 正式生成/已完成要求 confirmations.{key}.confirmed=true"
@@ -733,6 +764,8 @@ def validate_case(
         text = case.get(label) or ""
         if purpose == "final" and label == "personal_statement" and not str(text).strip():
             errs.append("content: personal_statement 为空，不得正式生成")
+        if need_gate:
+            errs.extend(validate_award_claims(case, text))
         if GRADE_RE.search(text):
             errs.append(f"grades: {label} 含成绩表述")
         if BANNED_RE.search(text):
@@ -1036,6 +1069,7 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
         if str(p).endswith(".docx"):
             try:
                 text = extract_docx_text(p)
+                errs.extend(validate_award_claims(case, text))
                 if not (text or "").strip():
                     errs.append(f"delivery: Word 无可读正文 {p}")
             except Exception as e:  # noqa: BLE001
@@ -1043,6 +1077,7 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
         if str(p).endswith(".txt"):
             try:
                 raw = p.read_text(encoding="utf-8")
+                errs.extend(validate_award_claims(case, raw))
                 if not raw.strip():
                     errs.append(f"delivery: TXT 为空 {p}")
             except Exception as e:  # noqa: BLE001

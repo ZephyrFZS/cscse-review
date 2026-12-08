@@ -1,6 +1,6 @@
 # 客户端能力与降级
 
-2026-12-07 本地发布候选。正式兼容结论须覆盖安装、触发、知识读取、文件读取、官方检索、脚本、Word 和恢复。逐次记录见开发仓库的 V2.6 验收报告。当前候选的整流程兼容待验证。
+2026-12-08，2.6.0-rc.2 预发布候选。正式兼容结论须覆盖安装、触发、知识读取、文件读取、官方检索、脚本、Word 和恢复。逐次记录见开发仓库的 V2.6 验收报告。当前候选的整流程兼容待验证。
 
 | 客户端 | 安装或触发 | 验收范围 |
 |---|---|---|
@@ -15,3 +15,5 @@
 [腾讯官方说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [QoderWork 官方说明](https://docs.qoder.com/zh/qoderwork/skills)
 
 标准 Word 生成能力不足时，按同一交付结构输出明确标注的 Markdown 草稿。按个案包括个人陈述、必要的培养和课程或环节对照、来源定位、关键证据和附件状态；没有 Word 或分页核查时如实说明。
+
+本轮独立 Codex CLI 已运行 Q08、V07、V04、Q01、Q02、E01 及 E01-negative；生产 Word 路径只完成部分草稿补测，字段与分页仍有缺陷，不能记为完整交付兼容通过。千问办公、WorkBuddy、QoderWork 等未对 rc.2 完成端到端复测。

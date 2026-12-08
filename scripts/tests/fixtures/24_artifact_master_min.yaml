@@ -11,10 +11,18 @@ confirmations:
     confirmed: true
     summary: 目标已确认
     fingerprint: 219a7a51492b171f
+    at: '2026-12-07'
+    request_ref: fixture:ask:target
+    reply_ref: fixture:answer:target
+    user_reply: 确认该合成测试方案
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: aa7a9b5e7ea8710e
+    fingerprint: 21dfeed2e0ed47d7
+    at: '2026-12-07'
+    request_ref: fixture:ask:package_risk
+    reply_ref: fixture:answer:package_risk
+    user_reply: 确认该合成测试方案
 applicant:
   name_zh: 测某某
   name_en: Test USER
@@ -141,10 +149,12 @@ mappings:
       strength: 强
       kind: course
       overlap: 监督学习与模型评估（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
     '1':
       strength: 强
       kind: course
       overlap: 监督学习与模型评估（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 - code: CS5002
   title_zh: 分布式系统
   mode: 国外修读
@@ -166,6 +176,7 @@ mappings:
       strength: 中
       kind: course
       overlap: 一致性与复制（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 - code: CS5099
   title_zh: 弱相关选修（示意）
   mode: 国外修读
