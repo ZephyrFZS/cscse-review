@@ -1,1 +1,25 @@
-{}
+{
+  "2026-12-08": {
+    "captured_at_utc": "2026-12-08T14:37:18+00:00",
+    "forks": 0,
+    "release_assets": {
+      "849112864": {
+        "downloads": 1,
+        "name": "cscse-review-2.6.0-rc.2.zip",
+        "tag": "v2.6.0-rc.2"
+      }
+    },
+    "release_downloads_current_assets": 1,
+    "rolling_14_day": {
+      "clones": {
+        "count": 136,
+        "uniques": 77
+      },
+      "views": {
+        "count": 155,
+        "uniques": 82
+      }
+    },
+    "stars": 3
+  }
+}

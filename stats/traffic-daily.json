@@ -1,1 +1,142 @@
-{}
+{
+  "2026-11-24": {
+    "clones": {
+      "count": 3,
+      "daily_uniques": 3
+    },
+    "views": {
+      "count": 5,
+      "daily_uniques": 4
+    }
+  },
+  "2026-11-25": {
+    "clones": {
+      "count": 0,
+      "daily_uniques": 0
+    },
+    "views": {
+      "count": 24,
+      "daily_uniques": 8
+    }
+  },
+  "2026-11-26": {
+    "clones": {
+      "count": 0,
+      "daily_uniques": 0
+    },
+    "views": {
+      "count": 6,
+      "daily_uniques": 4
+    }
+  },
+  "2026-11-27": {
+    "clones": {
+      "count": 8,
+      "daily_uniques": 5
+    },
+    "views": {
+      "count": 10,
+      "daily_uniques": 7
+    }
+  },
+  "2026-11-28": {
+    "clones": {
+      "count": 0,
+      "daily_uniques": 0
+    },
+    "views": {
+      "count": 4,
+      "daily_uniques": 4
+    }
+  },
+  "2026-11-29": {
+    "clones": {
+      "count": 3,
+      "daily_uniques": 3
+    },
+    "views": {
+      "count": 9,
+      "daily_uniques": 7
+    }
+  },
+  "2026-11-30": {
+    "clones": {
+      "count": 3,
+      "daily_uniques": 3
+    },
+    "views": {
+      "count": 17,
+      "daily_uniques": 10
+    }
+  },
+  "2026-12-01": {
+    "clones": {
+      "count": 0,
+      "daily_uniques": 0
+    },
+    "views": {
+      "count": 12,
+      "daily_uniques": 5
+    }
+  },
+  "2026-12-02": {
+    "clones": {
+      "count": 3,
+      "daily_uniques": 3
+    },
+    "views": {
+      "count": 15,
+      "daily_uniques": 11
+    }
+  },
+  "2026-12-03": {
+    "clones": {
+      "count": 2,
+      "daily_uniques": 2
+    },
+    "views": {
+      "count": 5,
+      "daily_uniques": 5
+    }
+  },
+  "2026-12-04": {
+    "clones": {
+      "count": 8,
+      "daily_uniques": 6
+    },
+    "views": {
+      "count": 11,
+      "daily_uniques": 9
+    }
+  },
+  "2026-12-05": {
+    "clones": {
+      "count": 12,
+      "daily_uniques": 6
+    },
+    "views": {
+      "count": 6,
+      "daily_uniques": 6
+    }
+  },
+  "2026-12-06": {
+    "clones": {
+      "count": 2,
+      "daily_uniques": 2
+    },
+    "views": {
+      "count": 5,
+      "daily_uniques": 3
+    }
+  },
+  "2026-12-07": {
+    "clones": {
+      "count": 92,
+      "daily_uniques": 45
+    },
+    "views": {
+      "count": 26,
+      "daily_uniques": 8
+    }
+  }
+}
