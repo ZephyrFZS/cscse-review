@@ -77,7 +77,7 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 **使用提示：** 发布版本不代表所有客户端都已通过端到端验收。提交前，请自行核对身份与学位信息、课程证据和确认流程；带「草稿」或「不可提交」标识的材料不要提交。
 
-[查看详细兼容与降级说明](references/client-adapters.md) · [查看实际验收记录](docs/v2/acceptance-v2.6.md) · [rc.7 验收记录](docs/v2/final-release-v2.6.md)
+[查看详细兼容与降级说明](references/client-adapters.md)
 
 #### 办公类客户端：图形界面安装
 
@@ -273,7 +273,7 @@ Skill 不要求将个人材料上传到 GitHub，也不应擅自公开你的资�
 
 - [v2.6.0 正式发布与下载](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0)：安装包与 SHA-256 校验文件。[rc.7 回退版本](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.7)及[其他历史版本](https://github.com/ZephyrFZS/cscse-review/releases)仍可查看。
 - [更新日志](CHANGELOG.md)：查看功能及规则变化。
-- [V2.6 验收报告](docs/v2/acceptance-v2.6.md)：查看候选阶段的历史实测结果与限制；自动回归通过不等于客户端全流程验收通过。
+- 历史验收：[v2.6 候选阶段验收报告](docs/v2/acceptance-v2.6.md) · [v2.6.0-rc.7 验收记录](docs/v2/final-release-v2.6.md)。这些是历史记录，不代表正式版已通过所有客户端的完整验收。
 
 <details>
 <summary><b>开发者：打包、测试与项目结构</b></summary>
