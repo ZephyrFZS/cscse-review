@@ -442,8 +442,7 @@ def main() -> int:
 
     print()
     import unittest
-    from test_release_rules import ReleaseRules
-    regressions = unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseRules)
+    regressions = unittest.defaultTestLoader.discover(str(Path(__file__).resolve().parent))
     result = unittest.TextTestRunner().run(regressions)
     regress_failed = len(result.failures) + len(result.errors)
     passed += result.testsRun - regress_failed

@@ -26,19 +26,29 @@ def pdf_pages(path):
 
 def locate(pages, codes, limit=8):
     results = {}
+    ranks = {"entry": 0, "heading": 1, "mention": 2}
     for code in dict.fromkeys(c.upper() for c in codes):
         token = re.compile(rf"(?<![A-Z0-9]){re.escape(code)}(?![A-Z0-9])", re.I)
         heading = re.compile(rf"^\s*{re.escape(code)}(?=\s|[:：]|$)", re.I)
         hits = []
         for page, body in enumerate(pages, 1):
             lines = body.splitlines()
-            occurrences = [(i, heading.match(line) is not None)
-                           for i, line in enumerate(lines) if token.search(line)]
+            occurrences = []
+            for i, line in enumerate(lines):
+                if not token.search(line):
+                    continue
+                kind = "heading" if heading.match(line) is not None else "mention"
+                if kind == "heading":
+                    # Genuine syllabus entries outrank repeated mentions in programme tables.
+                    after = " ".join(lines[i+1:i+8])
+                    if re.search(r"(?i)this information is for|course content|课程内容|課程內容", after):
+                        kind = "entry"
+                occurrences.append((i, kind))
             if occurrences:
-                i, is_heading = min(occurrences, key=lambda hit: not hit[1])
+                i, kind = min(occurrences, key=lambda hit: ranks[hit[1]])
                 context = " ".join(" ".join(x.split()) for x in lines[max(0, i-1):i+5]).strip()[:360]
-                hits.append({"page": page, "kind": "heading" if is_heading else "mention", "preview": context})
-        results[code] = sorted(hits, key=lambda hit: hit["kind"] != "heading")[:limit]
+                hits.append({"page": page, "kind": kind, "preview": context})
+        results[code] = sorted(hits, key=lambda hit: ranks[hit["kind"]])[:limit]
     return results
 
 
