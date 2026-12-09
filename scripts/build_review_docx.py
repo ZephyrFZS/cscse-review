@@ -37,6 +37,8 @@ from case_validate import (
     FOREIGN_CONTENT_TYPES,
     TRANSCRIPT_TYPES,
     extract_docx_text,
+    course_key,
+    verified_domestic_course_entry,
     supported_columns,
     display_courses,
     normalize_level,
@@ -550,8 +552,26 @@ class Builder:
             if note:
                 self.P(note, indent=False, size=9)
             dnames = [d.get("name", f"高校{i+1}") for i, d in enumerate(domestic)]
-            headers = ["序号", "课号", "课程名称", "修读方式", "主要内容"] + dnames
+            from decimal import Decimal, InvalidOperation
+            originals = {course_key(r): r for r in c.get("courses") or [] if isinstance(r, dict)}
+            credits = [originals.get(course_key(row), {}).get("credits") for row in mappings]
+            try:
+                values = [Decimal(str(v)) for v in credits]
+                uniform = (bool(values) and all(v.is_finite() and v > 0 for v in values)
+                           and len(set(values)) == 1)
+            except (InvalidOperation, ValueError):
+                uniform = False
+            unit = clean_cell((c.get("foreign") or {}).get("credit_unit", ""))
+            suffix = (" " + unit + " 学分") if unit != "—" else " 原校学分"
+            if uniform:
+                amount = format(values[0].normalize(), "f")
+                self.P("本表每门课程均为 " + amount + suffix + "。", indent=False, size=9)
+            headers = ["序号", "课号", "课程名称", "修读方式"]
+            if not uniform:
+                headers.append("原校学分")
+            headers += ["主要内容"] + dnames
             rows = []
+            refs_by_id = {str(e.get("id")): e for e in c.get("evidence") or [] if isinstance(e, dict)}
             for i, m in enumerate(mappings, 1):
                 code = m.get("code") or ""
                 title = m.get("title") or m.get("title_en") or (
@@ -574,8 +594,10 @@ class Builder:
                     code or "—",
                     clean_cell(title),
                     mode_short,
-                    clean_cell(desc_cell),
                 ]
+                if not uniform:
+                    row.append(clean_cell(credits[i - 1]))
+                row.append(clean_cell(desc_cell))
                 cells, _ = supported_columns(c, m)
                 for j in range(len(domestic)):
                     label = clean_cell(cells.get(j, "—"))
@@ -584,26 +606,28 @@ class Builder:
                         review = decisions.get(str(j), decisions.get(j, {}))
                         refs = m.get("domestic_evidence_ids") or {}
                         ids = [eid for eid in refs.get(str(j), refs.get(j, [])) if str(eid) in public_ids]
-                        label += "\n" + review["overlap"]
+                        raw_ids = refs.get(str(j), refs.get(j, []))
+                        entries = [verified_domestic_course_entry(refs_by_id.get(str(eid), {}), cells[j])
+                                   for eid in raw_ids if str(eid) in public_ids]
+                        course_code = next((str(entry["code"]) for entry in entries if entry and entry.get("code")), "")
+                        if course_code:
+                            label += "（" + course_code + "）"
+                        if review.get("basis") != "official_title":
+                            label += "\n" + review["overlap"]
                         if ids:
                             label += "（见 " + "、".join(map(str, ids)) + "）"
                     row.append(label)
                 rows.append(row)
-            # 横版可用宽约 26cm：序号/课号/方式短，主要内容最长，国内对应次之
-            n_dom = len(dnames)
-            fixed = 0.85 + 2.1 + 3.0 + 1.7  # 序号 课号 名称 方式
-            desc_w = 9.2
-            rest = 24.3 - fixed - desc_w
-            dom_w = round(rest / max(n_dom, 1), 2)
-            course_widths = [0.85, 2.1, 3.0, 1.7, desc_w] + [dom_w] * n_dom
-            self.table(
-                headers,
-                rows,
-                widths=course_widths,
-                size=8.5,
-                center_cols={0, 1, 3},
-                narrow_cols={0, 1, 3},
-            )
+            # A4 横版正文内分配：序号/学分窄，内容列最大，国内列各留足课名和课号宽度。
+            compact = [0.85, 1.95, 3.1, 1.75] + ([] if uniform else [1.45])
+            desc_width = 9.25 if uniform else 8.1
+            if not uniform and unit != "—":
+                self.P("学分单位：" + unit + "（按原校记录，不换算）。", indent=False, size=9)
+            course_widths = compact + ([desc_width] + [(24.3 - sum(compact) - desc_width) / len(dnames)] * len(dnames)
+                                       if dnames else [24.3 - sum(compact)])
+            short_cols = {0, 1, 3} | (set() if uniform else {4})
+            self.table(headers, rows, widths=course_widths, size=8.5,
+                       center_cols=short_cols, narrow_cols=short_cols)
             credit_note = c.get("credit_note", "")
             if credit_note:
                 self.P(credit_note, indent=False, size=9.5)

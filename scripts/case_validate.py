@@ -268,6 +268,20 @@ def _supports_domestic_course_quote(plan, course, quote):
                 excerpt in source_excerpt and quote in excerpt)
 
 
+def verified_domestic_course_entry(plan, course):
+    """Locate the exact course/title code in a verified programme excerpt."""
+    entries = plan.get("domestic_course_titles") or {}
+    entry = entries.get(course) if isinstance(entries, dict) else None
+    if not isinstance(entry, dict):
+        return None
+    quote = str(entry.get("excerpt") or "").strip()
+    code = str(entry.get("code") or "").strip()
+    if not (course and quote and course in quote and quote in str(plan.get("excerpt") or "")
+            and str(entry.get("locator") or "").strip() and (not code or code in quote)):
+        return None
+    return entry
+
+
 def supported_columns(case, row, by_id=None):
     """Return publishable cells and specific reasons for rejected cells."""
     by_id = _evidence_index(case) if by_id is None else by_id
@@ -317,23 +331,23 @@ def supported_columns(case, row, by_id=None):
         elif (row.get("strength") not in {"强", "中"} or decision.get("strength") not in {"强", "中"}
               or decision.get("kind") != "course" or not decision.get("overlap")):
             reason = "column_review: 缺课程级主题比较，环节及方向另记"
-        elif not school or not any(e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
-                                     and _reviewed_plan(e) and _plan_covers_school(
-                                         e, key=key, school=school, require_attribution=True) for e in plans):
-            reason = "plan_scope: 缺该校实际核查过的适用方案原文或可靠副本"
-        elif not any(
-            e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
-            and _reviewed_plan(e) and _plan_covers_school(e, key=key, school=school, require_attribution=True)
-            and e.get("role") == "course_content"
-            and _supports_domestic_course_quote(
-                e, value, str(decision.get("domestic_quote") or "").strip()
-            )
-            for e in plans
-        ):
-            reason = "domestic_content: 国内逐课内容依据缺失，课程名称或课号不足"
         else:
-            cells[int(idx)] = value
-            continue
+            relevant = [e for e in plans if e.get("type") in DOMESTIC_PLAN_TYPES
+                        and e.get("status") == "verified" and _reviewed_plan(e) and school
+                        and _plan_covers_school(e, key=key, school=school, require_attribution=True)]
+            if not relevant:
+                reason = "plan_scope: 缺该校实际核查过的适用方案原文或可靠副本"
+            elif decision.get("basis") == "official_title":
+                if any(verified_domestic_course_entry(e, value) for e in relevant):
+                    cells[int(idx)] = value
+                    continue
+                reason = "domestic_title: 缺可定位的同校正式课表课名记录"
+            elif any(e.get("role") == "course_content" and _supports_domestic_course_quote(
+                    e, value, str(decision.get("domestic_quote") or "").strip()) for e in relevant):
+                cells[int(idx)] = value
+                continue
+            else:
+                reason = "domestic_content: 国内逐课内容依据缺失，课程名称或课号不足"
         problems.append(f"{reason} ({code} {key})")
     return cells, problems
 
@@ -983,35 +997,16 @@ def validate_case(
                     + "、".join(bad)
                     + "」替代示范对比项；请按 templates 6 项填写"
                 )
-        # 空心对照：正式包至少一行两校国内列均有实质内容。
-        # 授课型本/硕必须有课程行双侧内容（仅环节填满仍算空心课表）；博士/研究型可用环节。
+        # 授课型：两校都要有独立课程证据，不强制挤在同一行。
+        # 博士/研究型的既有环节证据门槛不变。
         if full_final:
-            bilateral_maps = sum(
-                1
-                for row in (case.get("mappings") or [])
-                if isinstance(row, dict)
-                and _cell_filled(row.get("domestic_0"))
-                and _cell_filled(row.get("domestic_1"))
-            )
-            bilateral_mods = sum(
-                1
-                for mod in modules
-                if isinstance(mod, dict)
-                and _cell_filled(mod.get("domestic_0"))
-                and _cell_filled(mod.get("domestic_1"))
-            )
             taught_need_courses = level in {"本科", "硕士"} and not bool(case.get("research_track"))
-            if taught_need_courses and bilateral_maps < 1:
-                errs.append(
-                    "mapping_coverage: 授课型正式包缺少「两校课程列均有内容」的对应行；"
-                    "请换有课描/方案条文的池内学校，禁止只用空课表+环节凑数"
-                )
-            elif bilateral_maps + bilateral_mods < 1:
-                errs.append(
-                    "mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；"
-                    "请换有课描/方案条文的池内学校，或仅出草稿，禁止空心正式包"
-                )
-
+            valid_columns = {idx for row in (case.get("mappings") or []) if isinstance(row, dict)
+                             for idx in supported_columns(case, row)[0]}
+            if taught_need_courses and not {0, 1}.issubset(valid_columns):
+                errs.append("mapping_coverage: 授课型正式包须两所学校各有可核课程对应；不要求位于同一行")
+            elif not taught_need_courses and count_bilateral_domestic_rows(case) < 1:
+                errs.append("mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；或仅出草稿")
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)
     for label in ("personal_statement", "review_reason", "risk_summary"):

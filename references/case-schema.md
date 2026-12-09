@@ -150,9 +150,9 @@ confirmations:
 
 可省略未知授予年份。确需写入时，applicant.award_evidence_id 指向本人书证中的授予日期证据，填 type=degree_certificate、award_record 或确有该字段的 certificate/transcript；用 awarded_on、摘录和定位记录。认证出具日、项目或课程年份、编号不能代替。正反核对所有对外文件中新出现的个人事实。
 
-每条有效 column_reviews 记录 domestic_quote，从实际核查过的对应课程证据 excerpt 中选出支持具体重合主题的短句。课名表只用来证明课程设置；不要复制课名进摘录并称其为课描。逐校人工语义判断不可省。 仅用于筛选学校、排名、双一流名单或排除记录的证据标 audience=internal，继续保留在过程案例中。对外 Word 只渲染实际调用的事实、目录、培养方案、课程与环节证据；把明确的论据引用写在 evidence_ids 等既有字段，避免只贴链接。
+教学内容比较的 column_reviews 记录 domestic_quote，从课级原文核对具体教学主题。课名型比较须标 basis=official_title；在已核同校培养方案 evidence 的 domestic_course_titles 中按确切课名保存 {locator, excerpt, code?}，摘录含课名及已写课号。只据课名时不能写成课描证明。逐校人工语义判断不可省。 仅用于筛选学校、排名、双一流名单或排除记录的证据标 audience=internal，继续保留在过程案例中。对外 Word 只渲染实际调用的事实、目录、培养方案、课程与环节证据；把明确的论据引用写在 evidence_ids 等既有字段，避免只贴链接。
 
-同一份官方培养方案若同时支持项目适用性和该课教学内容，可用同一个 evidence ID 作两种依据，不要求第二份文件。覆盖多门课时，在该证据的 domestic_course_excerpts 中按确切课名分别记录 locator 与 excerpt，两者必须定位至对应课程的教学内容。逐格 domestic_quote 必须来自该课程的摘录，不能借用同文件的其他课程；培养方案只列课名或无法核实这个课的内容时，标方向参考，不计课程对应。方案当前适用性未核实时，在现有 applicability 字段写「待核：版本适用性」，不要标 verified；同校的课级证据也不得被提升为正式证据。仅记录发布年份或有招生计划，不证明旧版课程仍适用。旧案新增或更换这类证据后，重新取得确认点 B。
+同一份官方培养方案若同时支持项目适用性和该课教学内容，可用同一个 evidence ID 作两种依据，不要求第二份文件。覆盖多门课时，在该证据的 domestic_course_excerpts 中按确切课名分别记录 locator 与 excerpt，两者必须定位至对应课程的教学内容。逐格 domestic_quote 必须来自该课程的摘录，不能借用同文件的其他课程；只有课名但语义明确并与原校主要议题实质重合时，单列课名型相似；泛名或仅词面相似不计。方案当前适用性未核实时，在现有 applicability 字段写「待核：版本适用性」，不要标 verified；同校的课级证据也不得被提升为正式证据。仅记录发布年份或有招生计划，不证明旧版课程仍适用。旧案新增或更换这类证据后，重新取得确认点 B。
 
 A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 request_ref、reply_ref（事件 ID 或轮次锚点）。脚本检查记录完整性，不能认证消息身份。只能在观察到本轮实际用户答复后保存。工具显示已回答但无法观察用户原话及来源时，退回普通对话明确停问，并结束当前回复；不得自填。
 
@@ -170,3 +170,5 @@ A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 reques
 - 输出文件相对路径统一从 case 所在材料包根解析（case 在 02_过程资料 时取上级）。不随运行目录改变。
 
 生成字段须保留附件已有个人信息：姓名写 `applicant.name_zh` / `name_en`，认证编号写 `applicant.cert_no`，认证出具日期写 `cert_date`，原认证专业写 `original_major`。读到认证书后立即写入（见 workflow §1.4），不要只记在笔记或陈述里却漏进 YAML。不要把已有字段丢弃，也不要因示例而照抄姓名、日期或编号。可保留原有脱敏值；未知时留在草稿。正式 `prepare`/`final` 检查姓名及编号是否存在；草稿封面缺项显示「【缺项】」，不以默认值代填。
+
+课程对比展示学分从原始 courses 项取，不采用映射行的覆盖值。可在 foreign.credit_unit 标明官方单位（例如 SCQF、UOC）；只在本表全部学分明确且相同时合并为表前一句。

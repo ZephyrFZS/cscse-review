@@ -132,6 +132,57 @@ class ReleaseRules(unittest.TestCase):
         self.row["column_reviews"]["0"]["domestic_quote"] = course
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
 
+    def test_official_title_word_shows_course_code_not_unverified_topic(self):
+        from build_review_docx import Builder
+        plan = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        course = self.row["domestic_0"]
+        quote = f"XY101 {course}"
+        plan.update(role="programme_plan", excerpt=quote,
+                    domestic_course_titles={course: {"locator": "第3页正式课表", "excerpt": quote, "code": "XY101"}})
+        review = self.row["column_reviews"]["0"]
+        review.update(basis="official_title", overlap="不得渲染此内部对照理由")
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+        extra = copy.deepcopy(self.case["mappings"][0])
+        extra.update(code="MIXED", domestic_0="—", domestic_1="—")
+        self.case["mappings"].append(extra)
+        self.case["courses"].append({"code":"MIXED","title_zh":"学分不同课","credits":2})
+        doc = Builder(self.case, {}, draft=True).build()
+        table = next(t for t in doc.tables if any(c.text == "原校学分" for c in t.rows[0].cells))
+        row = table.rows[1].cells
+        self.assertEqual(row[4].text, str(self.case["courses"][0]["credits"]))
+        self.assertIn("XY101", row[6].text)
+        self.assertNotIn("不得渲染", row[6].text)
+        plan["domestic_course_titles"][course]["code"] = "WRONG"
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
+    def test_uniform_credits_are_a_note_not_a_column(self):
+        from build_review_docx import Builder
+        self.case.setdefault("foreign", {})["credit_unit"] = "SCQF"
+        for c in self.case["courses"]:
+            c["credits"] = 20
+        doc = Builder(self.case, {}, draft=True).build()
+        table = next(t for t in doc.tables if t.rows[0].cells[0].text == "序号")
+        self.assertNotIn("原校学分", [c.text for c in table.rows[0].cells])
+        self.assertTrue(any("每门课程均为 20 SCQF 学分" in p.text for p in doc.paragraphs))
+        self.assertLess(table.rows[0].cells[0].width.cm, 1)
+        self.assertGreater(table.rows[0].cells[4].width.cm, 8)
+
+    def test_taught_coverage_can_be_on_separate_rows(self):
+        from unittest.mock import patch
+        case = copy.deepcopy(self.case)
+        original = case["mappings"][0]
+        rows = [copy.deepcopy(original), copy.deepcopy(original)]
+        for i, row in enumerate(rows):
+            row[f"domestic_{1-i}"] = "—"
+        case["mappings"] = rows
+        # Other field gates are independent; isolate the structural coverage decision here.
+        with patch("case_validate.supported_columns",
+                   side_effect=lambda _case, row, *_: ({i: row[f"domestic_{i}"] for i in (0, 1)
+                                                   if row.get(f"domestic_{i}") not in ("—", None)}, [])):
+            self.assertFalse(any("mapping_coverage" in e for e in validate_case(case, purpose="final")))
+        rows[1]["domestic_1"] = "—"
+        self.assertTrue(any("mapping_coverage" in e for e in validate_case(case, purpose="final")))
+
     def test_dissertation_stays_in_original_credits_not_course_matches(self):
         before = compute_credit_stats(self.case)
         n, m = compute_nm(self.case)
@@ -297,4 +348,4 @@ class ReleaseRules(unittest.TestCase):
         self.assertEqual(count_bilateral_domestic_rows(case), 0)
         errs = validate_case(case, purpose="final")
         self.assertTrue(any("mapping_coverage" in e for e in errs))
-        self.assertTrue(any("课程列均有内容" in e or "双侧有内容" in e for e in errs))
+        self.assertTrue(any("各有可核课程对应" in e or "双侧有内容" in e for e in errs))
