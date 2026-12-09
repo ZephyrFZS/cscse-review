@@ -17,7 +17,7 @@ confirmations:
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: e5126a102b32c114
+    fingerprint: d82028a2ea017101
     at: '2026-12-07'
     request_ref: fixture:ask:package_risk
     reply_ref: fixture:answer:package_risk
@@ -74,6 +74,9 @@ evidence:
   year_or_version: '2025'
   applicability: 虚构同层次方案用于程序夹具
   excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 算法设计
 - id: E_CAT
   type: catalogue
   source: https://www.moe.gov.cn/example-catalogue
@@ -104,19 +107,55 @@ mappings:
     - E10
     evidence_ids:
     - E10
+    '1':
+    - E11
   column_reviews:
     '0':
       strength: 强
       kind: course
       overlap: 算法设计示意
       domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+    '1':
+      strength: 强
+      kind: course
+      overlap: 算法设计示意
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  desc: 算法设计示意
+  domestic_1: 算法设计
 - code: GEN1
   title_zh: 待补课描
   mode: 国外修读
   strength: 待核实
   domestic_0: —
+  desc: 成绩单所列课程；公开教学内容待核
+  domestic_1: —
 personal_statement: 申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
 review_reason: 申请补充专业领域为计算机科学与技术。
+goal_comparison:
+- - 开设单位
+  - 示意学院
+  - 示例校A相关院系
+  - 示例校B相关院系
+- - 培养目标
+  - 示意目标要点
+  - 示意目标要点
+  - 示意目标要点
+- - 专业方向
+  - 示意方向
+  - 示意方向
+  - 示意方向
+- - 学分与学制
+  - 12 学分示意
+  - 示意学分要求
+  - 示意学分要求
+- - 核心课程领域
+  - 算法设计
+  - 算法设计
+  - 算法设计
+- - 实践与研究环节
+  - —
+  - —
+  - —
 credit_sum: 12.0
 credit_required: 12.0
 courses:
@@ -146,6 +185,8 @@ task_type: partial
 fixture_clock: '2026-12-07'
 applicant:
   cert_date: '2026-12-01'
+  name_zh: 测试申请人（合成）
+  cert_no: SYNTHETIC-59
 eligibility:
   certificate_id: E01
   policy_id: P1

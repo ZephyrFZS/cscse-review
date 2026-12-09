@@ -109,3 +109,92 @@ class ReleaseRules(unittest.TestCase):
         self.assertTrue(any("缺明确用户原话" in error for error in validate_case(self.case, purpose="final")))
         b.update(user_reply="确认", reply_ref=a["reply_ref"])
         self.assertTrue(any("必须分别取得" in error for error in validate_case(self.case, purpose="final")))
+
+
+    def test_prepare_waits_for_b_and_final_requires_b(self):
+        self.case["delivery_status"] = "待确认"
+        self.case["confirmations"]["package_risk"] = {"confirmed": False}
+        self.assertEqual(validate_case(self.case, purpose="prepare"), [])
+        self.assertTrue(any("package_risk" in e for e in validate_case(self.case, purpose="final")))
+        self.case["confirmations"]["target"]["confirmed"] = False
+        self.assertTrue(any("target" in e for e in validate_case(self.case, purpose="prepare")))
+
+    def test_empty_manifest_and_required_attachment_cannot_pass(self):
+        from case_validate import validate_delivery_files
+        self.case["delivery_manifest"] = []
+        self.assertTrue(any("整包角色不完整" in e for e in validate_delivery_files(self.case)))
+        self.case["attachments"] = [{"name": "必要证明", "required": True, "url": "https://example.edu/proof"}]
+        self.assertTrue(any("必需附件" in e for e in validate_delivery_files(self.case)))
+        self.case["delivery_manifest"] = [dict(role=role, path="one.txt", required=True)
+                                          for role in ("review_reason", "statement", "submit_guide")]
+        errors = validate_delivery_files(self.case)
+        self.assertTrue(any("不得复用" in e for e in errors))
+        self.assertTrue(any("Word 文件" in e for e in errors))
+
+    def test_source_without_code_has_consistent_identity_and_display(self):
+        from case_validate import display_courses
+        row = self.row
+        old = row.pop("code")
+        row["title_en"] = "Source course without a code"
+        self.case["courses"][0].pop("code")
+        self.case["courses"][0]["title_en"] = row["title_en"]
+        ev = next(e for e in self.case["evidence"] if e.get("course_code") == old)
+        ev.pop("course_code")
+        ev["course_name"] = row["title_en"]
+        self.assertTrue(supported_columns(self.case, row)[0])
+        self.assertEqual(compute_nm(self.case), (3, 2))
+        rows = display_courses(self.case)
+        self.assertEqual(len(rows), 3)
+        self.assertFalse(rows[0].get("code"))
+        self.assertEqual(rows[0]["title_en"], row["title_en"])
+
+    def test_required_render_fields(self):
+        self.case["modules"] = [{"title": "论文"}]
+        self.assertTrue(any("modules:" in e for e in validate_case(self.case, purpose="prepare")))
+
+        self.case["applicant"].pop("name_zh", None)
+        self.case["applicant"].pop("name_en", None)
+        self.case["applicant"].pop("cert_no", None)
+        errors = validate_case(self.case, purpose="prepare")
+        self.assertTrue(any("姓名缺失" in e for e in errors))
+        self.assertTrue(any("cert_no 缺失" in e for e in errors))
+
+    def test_cover_marks_missing_identity(self):
+        from build_review_docx import Builder
+
+        case = copy.deepcopy(self.case)
+        case["applicant"].pop("name_zh", None)
+        case["applicant"].pop("name_en", None)
+        case["applicant"].pop("cert_no", None)
+        doc = Builder(case, {}, draft=True, draft_reasons=["content: applicant 姓名缺失"]).build()
+        cover = "\n".join(cell.text for table in doc.tables[:1] for row in table.rows for cell in row.cells)
+        self.assertIn("【缺项】", cover)
+        self.assertIn("原认证书编号", cover)
+
+        case["applicant"]["name_zh"] = "测某某（合成）"
+        case["applicant"]["cert_no"] = "CSCSE-TEST-E01-2024-0001（合成，非真实编号）"
+        filled = Builder(case, {}, draft=True).build()
+        text = "\n".join(cell.text for table in filled.tables[:1] for row in table.rows for cell in row.cells)
+        self.assertIn("测某某（合成）", text)
+        self.assertIn("CSCSE-TEST-E01-2024-0001（合成，非真实编号）", text)
+        self.assertNotIn("【缺项】", text)
+
+    def test_process_notes_and_hollow_mapping_blocked(self):
+        from case_validate import count_bilateral_domestic_rows, validate_case
+
+        case = copy.deepcopy(self.case)
+        case["personal_statement"] = (case.get("personal_statement") or "") + "其余课程表内从缺、不勉强凑对。"
+        self.assertTrue(any("banned_words" in e for e in validate_case(case, purpose="prepare")))
+
+        case = copy.deepcopy(self.case)
+        for row in case.get("mappings") or []:
+            row["domestic_0"] = "—"
+            row["domestic_1"] = "—"
+            row["desc"] = "国外主题说明"
+        for mod in case.get("modules") or []:
+            mod["domestic_0"] = "—"
+            mod["domestic_1"] = "—"
+        self.assertEqual(count_bilateral_domestic_rows(case), 0)
+        errs = validate_case(case, purpose="final")
+        self.assertTrue(any("mapping_coverage" in e for e in errs))
+        self.assertTrue(any("课程列均有内容" in e or "双侧有内容" in e for e in errs))

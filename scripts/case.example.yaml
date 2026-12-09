@@ -1,237 +1,222 @@
-# Agent 维护的案例文件示例（虚构）。用户无需手写；勿填真实隐私后提交公共仓库。
-# 字段说明见 references/case-schema.md
-schema_version: "2"
-degree_level: 硕士  # 本科/学士 | 硕士 | 博士
-delivery_status: 草稿  # 草稿 | 待确认 | 已完成 | 部分完成
-cert_within_12_months: null
-eligibility: {certificate_id: E01, policy_id: null, checked_on: null, previous_review: null, history_source: null}
-execution:
-  phase: "2_target"
-  blocked_by: []
+# Agent 维护的合成草稿示例；用户无需手写。不得照抄个人事实或核实状态。
+degree_level: 硕士
+delivery_status: 草稿
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
+cert_within_12_months: true
 confirmations:
   target:
     confirmed: false
-    at: ""
-    summary: ""
-    fingerprint: ""   # 用户确认 A 后写入 compute_target_fingerprint()
+    at: ''
+    summary: ''
+    fingerprint: ''
+    user_reply: ''
+    request_ref: ''
+    reply_ref: ''
   package_risk:
     confirmed: false
-    at: ""
-    summary: ""
-    fingerprint: ""   # 用户确认 B 后写入 compute_package_fingerprint()
-risk_flags: []
-# short_program: {kind: official_short, note: "录取通知载明 1.5 年制（示意）"}
-# 生成前不要假报 present/已完成；整包验收后再标已完成
-delivery_manifest:
-  - name: 过程-case
-    path: "02_过程资料/case.yaml"
-    required: true
-    present: false
-    phase: pre
-  - role: review_reason
-    name: 复核理由
-    path: "01_提交材料/复核理由.txt"
-    required: true
-    phase: post
-  - role: statement
-    name: 个人陈述
-    path: "01_提交材料/个人陈述申请及相关证明材料.docx"
-    required: true
-    phase: post
-  - role: submit_guide
-    name: 提交说明
-    path: "01_提交材料/提交说明.txt"
-    required: true
-    phase: post
-output_dirs:
-  submit: "复核材料/01_提交材料"
-  work: "复核材料/02_过程资料"
+    at: ''
+    summary: ''
+    fingerprint: ''
+    user_reply: ''
+    request_ref: ''
+    reply_ref: ''
 applicant:
-  name_zh: 张三
-  name_en: San ZHANG
-  cert_no: "12xxxxxxxxxx"
-  cert_date: "2026-01-01"
+  name_zh: 测某某
+  name_en: Test USER
+  cert_no: 12xxxxxxxxxx
+  cert_date: '2026-12-01'
   original_major: 信息技术硕士学位
-  sign_date: "2026年1月1日"
-catalogue_source: "学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
-catalogue_year: "2022"
-catalogue_evidence_id: E_CAT
-purpose: 拟参加公务员及事业单位编制考试
+  sign_date: 2026年1月1日
 request:
   discipline: 计算机科学与技术
   foreign_major_zh_literal: 信息技术
-  discipline_code: "0812"
+  discipline_code: 0812
   degree_type: 学硕
   target_major: 计算机科学与技术（信息技术）
-  purpose: 拟参加公务员及事业单位编制考试  # 进入确认点 A 指纹；勿与校验 purpose 混淆
-  cross_faculty_confirmed: false
-transfer_credit_ratio: ""
 foreign:
-  school_zh: 某某大学
+  school_zh: 示例大学
   school_en: Example University
   program: Master of Information Technology
-  program_code: "XXXX"
-  school_unit: School of Computer Science and Engineering
-  handbook_program_url: https://example.edu/handbook/program
-  total_uoc: 96
-  courses_taken: 8
-  transfer_uoc: 48
-  transfer_note: 录取通知 Transfer Credits 页（示意）
+  program_code: MIT
+  school_unit: School of CS
 domestic:
-  - name: 清华大学
-    level: 硕士
-    plan_title: 计算机科学与技术系硕士研究生培养方案
-    url: https://www.cs.tsinghua.edu.cn/...
-    version: "公开版（填写实际年份）"
-  - name: 上海交通大学
-    level: 硕士
-    plan_title: 计算机科学与技术学术硕士培养方案
-    url: https://yjwb.seiee.sjtu.edu.cn/...
-    version: "公开页（填写实际年份）"
+- name: 示例985A
+  level: 硕士
+  plan_title: 计算机科学与技术学术硕士培养方案
+  url: https://example.edu/plan-a
+  version: '2024'
+- name: 示例985B
+  level: 硕士
+  plan_title: 计算机科学与技术硕士培养方案
+  url: https://example.edu/plan-b
+  version: '2024'
 evidence:
-  - id: E01
-    type: certificate
-    source: "02_过程资料/uploads/cert.pdf"
-    year_or_version: "2026"
-    excerpt: "认证结果为信息技术硕士学位（示意摘录）"
-    locator: "正文专业表述"
-    status: verified
-  - id: E02
-    type: transcript
-    source: "02_过程资料/uploads/transcript.pdf"
-    year_or_version: "2025"
-    excerpt: "CS1001 …（示意）"
-    locator: "成绩单课程表"
-    status: verified
-  - id: E03
-    type: handbook
-    role: course_content
-    course_code: CS1001
-    source: "https://example.edu/handbook/CS1001"
-    year_or_version: "2025"
-    excerpt: "Course aims…（示意）"
-    locator: "handbook 正文"
-    status: verified
-  - id: E04
-    type: domestic_plan
-    access: original
-    applicability: 同层同专业（按原文核对填写）
-    source: "https://www.cs.tsinghua.edu.cn/..."
-    year_or_version: "公开版"
-    excerpt: "培养方案课程设置…（示意）"
-    locator: "课程设置"
-    school: 清华大学
-    status: verified
-  - id: E05
-    type: domestic_plan
-    access: original
-    applicability: 同层同专业（按原文核对填写）
-    source: "https://yjwb.seiee.sjtu.edu.cn/..."
-    year_or_version: "公开页"
-    excerpt: "学术硕士课程…（示意）"
-    locator: "课程设置"
-    school: 上海交通大学
-    status: verified
-  - id: E_CAT
-    type: catalogue
-    source: "https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html"
-    year_or_version: "2022"
-    excerpt: "计算机科学与技术（一级学科）"
-    locator: "目录正文 0812"
-    status: verified
-facts:
-  - text: "国外项目为 Master of Information Technology"
-    evidence_ids: [E02]
-  - text: "目标专业领域名称来自研究生目录计算机科学与技术"
-    evidence_ids: [E01]
-missing: []
-personal_statement: |
-  尊敬的教育部留学服务中心老师：
-  您好！我是张三……（按 templates.md 压缩为三点）
-  恳请贵中心予以复核……
-review_reason: |
-  本人于……（三段式，见 templates.md）
-course_table_note: 每门课学分按该校规则填写。……打包选修须注明成绩单未列具体分课课号。
-credit_note: 以上课程合计满足学位学分要求。……
-# ---------------------------------------------------------------------------
-# 培养目标对比：结构通用（本/硕/博、学硕/专硕、理工/经管等均用同一套「对比项」行名）。
-# 表头公式：「校名或缩写 + 项目/学科代码 + 中文专业（或类别）名」；勿一列纯英文项目名、一列仅校名。
-# 下列单元格是「写什么才算有效」的示意句式——须换成此案已核实原文/公开方案要点，禁止照抄本示例当事实。
-# ---------------------------------------------------------------------------
-goal_column_headers:
-  - 对比项
-  - "{国外校缩写} {项目代码} {国外专业中文概括}"      # 例：XXXX 8543 信息技术硕士 / YYYY MSc 应用统计
-  - "{国内对照校A} {目录代码} {目标学科或专业学位类别}"  # 例：某大学 081200 计算机科学与技术硕士；或 025200 应用统计
-  - "{国内对照校B} {目录代码} {目标学科或专业学位类别}"
-goal_comparison:
-  - - 开设单位
-    - "颁证校学院/学系正式名称（来自 handbook/院系页，可中英并列）"
-    - "对照校A 院系/培养单位（来自公开培养方案扉页或院系名）"
-    - "对照校B 院系/培养单位"
-  - - 培养目标
-    - "据项目学习成果/培养目标写 3–6 句可核要点（能力、知识领域、实践要求）；勿「培养高素质人才」空话"
-    - "据对照校A 方案「培养目标」节概括；保留方案用语中的能力与知识要求"
-    - "据对照校B 方案同节概括"
-  - - 专业方向
-    - "成绩单/专项/specialisation 或项目列出的方向（可多项）；无则写项目默认方向并注明依据"
-    - "对照校A 方案所列学科方向/研究方向（摘公开列表）"
-    - "对照校B 同上；专硕可写领域方向或培养领域"
-  - - 学分与学制
-    - "学位总学分/UOC/ECTS + 标准学制；若有 RPL/转学分写清额度与是否打包（勿编造分课课号）"
-    - "对照校A：学位学分下限、学制或学习年限（摘方案）"
-    - "对照校B：同上"
-  - - 核心课程领域
-    - "用主题词概括成绩单实修（及诚实说明的打包内容）所属知识领域，覆盖主要模块，勿只写一门课名"
-    - "对照校A 方案中的主干课类/知识领域（可点名代表课，勿假装已修）"
-    - "对照校B 同上"
-  - - 实践与研究环节
-    - "项目课/实习/研究技能/论文等成绩单或 handbook 中的环节课号与名称"
-    - "对照校A：开题/实践/学术活动/学位论文等培养环节名称"
-    - "对照校B：同上；无对应则写「—」并勿强凑课名"
-# 可选：courses[] 原始学分明细（与 credit_sum / 转学分口径交叉校验）
-courses:
-  - code: CS1001
-    credits: 6
-  - code: ELEC0001
-    credits: 48
-    transfer: true
-  - code: GEN9999
-    credits: 6
+- id: E01
+  type: certificate
+  source: 02_过程资料/cert.pdf
+  status: unverified
+  issued_on: '2026-12-01'
+  locator: 虚构认证书：出具日
+- id: E02
+  type: transcript
+  source: 02_过程资料/transcript.pdf
+  status: unverified
+- id: E03
+  type: handbook
+  source: https://example.edu/CS5001
+  status: unverified
+  locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5001
+  excerpt: 监督学习与模型评估（示意）
+- id: E10
+  type: domestic_plan
+  source: planA
+  status: unverified
+  locator: 正文/课程设置（示意）
+  school: 示例985A
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 机器学习（课号）
+  - 分布式系统（课号）
+- id: E11
+  type: domestic_plan
+  source: planB
+  status: unverified
+  locator: 正文/课程设置（示意）
+  school: 示例985B
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 统计学习（课号）
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: unverified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
+- id: P1
+  type: review_policy
+  source: https://zwfw.cscse.edu.cn/zwfw/lxfwzxwsfwdt2020/xlxwrz32/409891/rzbf/2026042823373762003/index.html
+  status: unverified
+  locator: 第四十四条
+  excerpt: 出具后十二个月内，可申请一次复核。
+- id: E03_1
+  type: handbook
+  source: https://example.edu/CS5001
+  status: unverified
+  locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5002
+  excerpt: 一致性与复制（示意）
+allowed_codes:
+- CS5001
+- CS5002
+- CS5099
 mappings:
-  - code: CS1001
-    title_zh: 示意课程甲
-    title_en: Illustrative Course A
-    mode: 国外修读
-    column_reviews: {"0": {kind: course, strength: 强, overlap: 双侧原文的实际共同主题}, "1": {kind: course, strength: 中, overlap: 双侧原文实际相交与差异}}
-    strength: 强
-    evidence_ids: [E02, E03, E04, E05]
-    domestic_evidence_ids:
-      "0": [E04]
-      "1": [E05]
-    # 有效 desc：主题 + 方法/对象 + 1–2 个可核 topics（约 80–300 字）；理工/经管写法同构，换领域词即可
-    desc: >
-      （示意句式）本课围绕【领域主题】，涵盖【topic1】、【topic2】、【topic3】等；
-      强调【方法或工具】在【应用场景】中的运用。内容据【handbook 课页/年份】整理，非空泛课名翻译。
-    domestic_0: "国内对应课中文名（课号）"
-    domestic_1: "国内对应课中文名（课号）或 —"
-  - code: ELEC0001
-    title_zh: 打包转学分
-    mode: 转学分（打包）
-    record_kind: block_credit
-    strength: 待核实
-    evidence_ids: [E02]
-    desc: 仅有打包项记录；未提供原校修读明细及对应大纲。
-    domestic_0: "—"
-    domestic_1: "—"
-  - code: GEN9999
-    title_zh: 课描暂缺的选修（示意）
-    mode: 国外修读
-    strength: 待核实
-    desc: 官网暂无课描，已记 missing；对照列写「—」，待补证据后再填
-    domestic_0: "—"
-    domestic_1: "—"
-attachments:
-  - 1.国内对照校A培养方案.pdf
-  - 2.国内对照校B培养方案.pdf
-  - 3.个人陈述申请及相关证明材料.pdf
-  - 4.（如有）录取通知或转学分证明.pdf
+- code: CS5001
+  title_zh: 机器学习
+  mode: 国外修读
+  strength: 待核实
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
+  desc: 监督学习与模型评估（示意）
+  domestic_0: —
+  domestic_1: —
+- code: CS5002
+  title_zh: 分布式系统
+  mode: 国外修读
+  strength: 待核实
+  evidence_ids:
+  - E02
+  - E03_1
+  - E10
+  desc: 一致性与复制（示意）
+  domestic_0: —
+  domestic_1: —
+- code: CS5099
+  title_zh: 弱相关选修（示意）
+  mode: 国外修读
+  strength: 待核实
+  desc: 仅部分知识点重合，终稿应对—
+  domestic_0: —
+  domestic_1: —
+personal_statement: 本文件为合成草稿示例，用于展示申请诉求、实际学习经历与证据说明的结构；未核实材料前不作正式专业结论。
+review_reason: 申请诉求与具体依据须在核查本人材料后补充，本示例不作为正式申请理由。
+credit_sum: 18.0
+credit_required: 18.0
+attachments: []
+goal_comparison:
+- - 开设单位
+  - 示意学院
+  - 国内A学院
+  - 国内B学院
+- - 培养目标
+  - 示意目标要点
+  - 示意目标要点
+  - 示意目标要点
+- - 专业方向
+  - 示意方向
+  - 示意方向
+  - 示意方向
+- - 学分与学制
+  - 示意总学分与学制
+  - 示意学分要求
+  - 示意学分要求
+- - 核心课程领域
+  - 示意领域
+  - 示意领域
+  - 示意领域
+- - 实践与研究环节
+  - 学位论文/项目（示意）
+  - 学位论文
+  - 学位论文
+courses:
+- code: CS5001
+  credits: 6
+  title_zh: 机器学习
+- code: CS5002
+  credits: 6
+  title_zh: 分布式系统
+- code: CS5099
+  credits: 6
+  title_zh: 弱相关选修（示意）
+delivery_manifest:
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  phase: post
+- role: statement
+  name: 个人陈述
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post
+catalogue_evidence_id: E_CAT
+eligibility:
+  certificate_id: E01
+  policy_id: null
+  previous_review: null
+  history_source: ''
+  checked_on: '2026-12-07'
+output_dirs:
+  submit: 复核材料/01_提交材料
+  work: 复核材料/02_过程资料
+goal_summary: 以下内容仅供结构演示，所有院校、个人和对应结论均为合成示例。

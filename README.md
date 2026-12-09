@@ -77,7 +77,7 @@ cscse-review 是一个面向不同院校、专业及学历背景留学生的 AI 
 
 **试用提示：** 当前候选版的个人事实准确性、课程证据充分性及用户确认流程仍需复测。不同专业、学历层次及客户端的完整交付能力仍在验证，请勿将功能试用视为正式验收通过。
 
-[查看详细兼容与降级说明](references/client-adapters.md) · [查看实际验收记录](docs/v2/acceptance-v2.6.md)
+[查看详细兼容与降级说明](references/client-adapters.md) · [查看实际验收记录](docs/v2/acceptance-v2.6.md) · [rc.7 候选源码验收记录](docs/v2/final-release-v2.6.md)
 
 #### 办公类客户端：图形界面安装
 

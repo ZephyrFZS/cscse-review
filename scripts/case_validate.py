@@ -39,16 +39,38 @@ GRADE_RE = re.compile(
 BANNED_RE = re.compile(
     r"(高度一致|完全等同|大部分课程均能对应|整体相符|认定成功|保证通过|"
     r"确保能报名|解决报考资格|证书将显示代码|强对应|中对应|弱对应|"
-    r"QS\s*排名|QS\s*前|名校背书)"
+    r"QS\s*排名|QS\s*前|名校背书|"
+    r"不勉强凑对|不作课程级对应|不作对应|暂缺可核验|仅见课名清单|仅见课名|"
+    r"缺课描故|表内从缺|合成摘要题|（课名）|\(课名\)|"
+    r"未强行纳入|未纳入专业核心|未纳入专业核心对比|未纳入专业核心对应|"
+    r"不作\w{0,8}核心对应|不作为\w{0,8}核心对应|不作化工核心|"
+    r"不以虚构|虚构授课课表|材料明示无有|无发表记录|不作发表方面主张|无发表声明)"
 )
 GRADE_LEAK_RE = re.compile(
-    r"(强对应|中对应|弱对应|高度一致|完全等同|保证通过|QS\s*前|证书将显示代码)"
+    r"(强对应|中对应|弱对应|高度一致|完全等同|保证通过|QS\s*前|证书将显示代码|"
+    r"不勉强凑对|不作课程级对应|不作对应|合成摘要题|"
+    r"未强行纳入|不作\w{0,8}核心对应|不作为\w{0,8}核心对应)"
 )
 PLACEHOLDER_RE = re.compile(
     r"(TODO|TBD|FIXME|【待填】|【占位】|\{\{[^{}]+\}\}|占位符|＜待填＞|<待填>|"
     r"请在\s*case\.yaml|在\s*case\.yaml\s*的|按\s*templates\.md\s*填写)",
     re.I,
 )
+PROCESS_NOTE_RE = BANNED_RE  # 终稿过程语与禁用词共用高信号清单
+# 无转学分时整句不写；禁止主动声明「无/没有转学分」自找麻烦
+NO_TRANSFER_DENIAL_RE = re.compile(
+    r"(无转学分|没有转学分|未发生转学分|不存在转学分|无学分转入|未转入学分)"
+)
+# 示范 Word 目标对比表 6 项（标签锁定；禁止用「项目/层次/核心训练」等替代）
+REQUIRED_GOAL_LABELS = (
+    "开设单位",
+    "培养目标",
+    "专业方向",
+    "学分与学制",
+    "核心课程领域",
+    "实践与研究环节",
+)
+FORBIDDEN_GOAL_LABELS = {"项目", "层次", "学科归属", "核心训练"}
 
 DASH = {"—", "-", "－", ""}
 VALID_DELIVERY = {"草稿", "待确认", "已完成", "部分完成"}
@@ -177,6 +199,46 @@ def _confirmation_recorded(node):
         and node["request_ref"] != node["reply_ref"])
 
 
+def course_key(row):
+    return str(row.get("code") or row.get("title_en") or row.get("title") or row.get("title_zh") or "").strip()
+
+
+def _cell_filled(value) -> bool:
+    return str(value or "").strip() not in DASH
+
+
+def count_bilateral_domestic_rows(case: dict) -> int:
+    """Count course/module rows where both domestic columns have content (not —)."""
+    n = 0
+    for row in case.get("mappings") or []:
+        if isinstance(row, dict) and _cell_filled(row.get("domestic_0")) and _cell_filled(row.get("domestic_1")):
+            n += 1
+    for mod in case.get("modules") or []:
+        if isinstance(mod, dict) and _cell_filled(mod.get("domestic_0")) and _cell_filled(mod.get("domestic_1")):
+            n += 1
+    return n
+
+
+def display_courses(case):
+    """Source order, one record per source identity; mapping supplements never hide records."""
+    mappings = case.get("mappings") or []
+    by_key = {course_key(m): m for m in mappings if course_key(m)}
+    result, seen = [], set()
+    for original in case.get("courses") or mappings:
+        key = course_key(original)
+        if key and key in seen:
+            continue
+        row = dict(original)
+        row.update(by_key.get(key, {}))
+        result.append(row)
+        seen.add(key)
+    for row in mappings:
+        if course_key(row) not in seen:
+            result.append(row)
+            seen.add(course_key(row))
+    return result
+
+
 def supported_columns(case, row, by_id=None):
     """Return publishable cells and specific reasons for rejected cells."""
     by_id = _evidence_index(case) if by_id is None else by_id
@@ -186,7 +248,7 @@ def supported_columns(case, row, by_id=None):
     verified = [e for e in refs if e.get("status") == "verified" and e.get("source")]
     code = str(row.get("code") or "")
     original = next((c for c in case.get("courses") or []
-                     if isinstance(c, dict) and str(c.get("code") or "") == code), {})
+                     if isinstance(c, dict) and course_key(c) == course_key(row)), {})
     transfer = (original.get("transfer") or original.get("is_transfer")
                 or row.get("record_kind") in {"transfer", "block_credit"}
                 or any(word in str(row.get("mode", "")).lower()
@@ -200,7 +262,9 @@ def supported_columns(case, row, by_id=None):
                   and e.get("locator") and e.get("excerpt")}
         foreign_ok = any(e.get("source_course") in proven for e in descriptions)
     else:
-        foreign_ok = any(str(e.get("course_code") or "") == code and code for e in descriptions)
+        foreign_ok = any((code and str(e.get("course_code") or "") == code)
+                         or (not code and e.get("course_name") == course_key(row) and course_key(row))
+                         for e in descriptions)
     for key, value in mapping_effective_domestics(row):
         idx = re.search(r"\d+", key).group()
         decisions = row.get("column_reviews") or {}
@@ -292,6 +356,9 @@ def compute_package_fingerprint(case: dict) -> str:
                 "mode": m.get("mode"),
             }
         )
+    for row, original in zip(maps, case.get("mappings") or []):
+        if not row["code"]:
+            row["source_name"] = course_key(original)
     n, mcount = compute_nm(case)
     # 关键证据（课描/方案/目录）状态与内容摘要变更使 B 失效（V24-03）；不含普通路径别名无关项
     crit_ev = []
@@ -314,6 +381,8 @@ def compute_package_fingerprint(case: dict) -> str:
         "cert_date": (case.get("applicant") or {}).get("cert_date"),
         "courses": case.get("courses"),
     }
+    if case.get("modules"):
+        payload["modules"] = case["modules"]
     risk_flags = case.get("risk_flags") or case.get("risks")
     if risk_flags:
         payload["risk_flags"] = risk_flags
@@ -414,8 +483,9 @@ def validate_case(
     purpose: str = "data",
 ) -> list[str]:
     purpose = (purpose or "data").strip().lower()
-    if purpose not in {"data", "final", "draft"}:
-        purpose = "data"
+    if purpose not in {"data", "prepare", "final", "draft"}:
+        purpose = "data"  # 兼容旧案例把申请用途传入此参数；CLI 阶段使用 choices 限定
+    formal = purpose in {"prepare", "final"}
 
     errs: list[str] = []
     level = normalize_level(case.get("degree_level", ""))
@@ -433,7 +503,7 @@ def validate_case(
         errs.append(f"delivery_status: 非法值 {delivery!r}（允许：{'/'.join(sorted(VALID_DELIVERY))}）")
 
     blocked = (case.get("execution") or {}).get("blocked_by") or []
-    if purpose == "final" and blocked:
+    if formal and blocked:
         errs.append(f"blocked: execution.blocked_by 非空，不得正式生成：{blocked}")
 
     req = case.get("request") or {}
@@ -477,9 +547,9 @@ def validate_case(
         for key, cell in _domestic_cells(m):
             if strength in {"弱", "无", "待核实"} and cell and cell not in DASH:
                 errs.append(f"weak_mapping: strength={strength} 但 {key}={cell!r}（应写—）")
-        if strength in {"强", "中"} and not cells and purpose in {"final", "data"}:
+        if strength in {"强", "中"} and not cells and purpose in {"prepare", "final", "data"}:
             # 强/中却无有效国内列：正式口径下不应计 M；final 时直接失败
-            if purpose == "final":
+            if formal:
                 errs.append(
                     f"mapping_empty: strength={strength} 但国内对应均为—（课号={m.get('code')!r}）"
                 )
@@ -491,7 +561,7 @@ def validate_case(
 
     cross = bool(req.get("cross_faculty") or case.get("cross_faculty"))
     if cross and not req.get("cross_faculty_confirmed"):
-        if purpose == "final" or delivery == "已完成" or case.get("enforce_cross_faculty_confirm"):
+        if formal or delivery == "已完成" or case.get("enforce_cross_faculty_confirm"):
             errs.append("cross_faculty: 跨门类未获用户确认，不得交付终稿/已完成")
 
     conf = case.get("confirmations") or {}
@@ -503,21 +573,21 @@ def validate_case(
     if target_node.get("confirmed"):
         bound = str(target_node.get("fingerprint") or "").strip()
         if not bound:
-            if purpose == "final" or delivery == "已完成":
+            if formal or delivery == "已完成":
                 errs.append("confirmations: target 已确认但缺少绑定 fingerprint（须重做确认点 A）")
         elif bound != live_target_fp:
             errs.append("confirmations: target 确认指纹与当前目标不一致（目标已变更，须重做确认点 A）")
-    if pkg_node.get("confirmed"):
+    if purpose != "prepare" and pkg_node.get("confirmed"):
         bound = str(pkg_node.get("fingerprint") or "").strip()
         if not bound:
-            if purpose == "final" or delivery == "已完成":
+            if formal or delivery == "已完成":
                 errs.append("confirmations: package_risk 已确认但缺少绑定 fingerprint（须重做确认点 B）")
         elif bound != live_pkg_fp:
             errs.append("confirmations: package_risk 确认指纹与当前材料方案不一致（须重做确认点 B）")
 
-    need_gate = purpose == "final" or delivery == "已完成"
+    need_gate = formal or delivery == "已完成"
     # 单项标签不得豁免完整 Word 正式闸门（V22-01 / V25-02）；仅 purpose=draft 可放宽
-    full_final = purpose == "final" or (
+    full_final = formal or (
         delivery == "已完成" and purpose != "draft"
     )
     if need_gate:
@@ -525,9 +595,9 @@ def validate_case(
         if status != "eligible":
             errs.append(f"eligibility: {status}；核对认证结果出具日、申请历史及适用官方政策，暂停相关终稿")
     if need_gate and full_final:
-        if target_node.get("reply_ref") and target_node.get("reply_ref") == pkg_node.get("reply_ref"):
+        if purpose != "prepare" and target_node.get("reply_ref") and target_node.get("reply_ref") == pkg_node.get("reply_ref"):
             errs.append("confirmations: A 与 B 必须分别取得当前方案的用户答复")
-        for key in ("target", "package_risk"):
+        for key in (("target",) if purpose == "prepare" else ("target", "package_risk")):
             node = conf.get(key) or {}
             if not _confirmation_recorded(node):
                 errs.append(f"confirmations: {key} 缺明确用户原话、时间或提问/答复定位")
@@ -570,7 +640,7 @@ def validate_case(
             if et in DOMESTIC_PLAN_TYPES and not _reviewed_plan(e):
                 errs.append(f"plan_scope: verified 方案须记录查阅范围、版本、摘录、定位和适用性 id={eid}")
             if et in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES:
-                if not _evidence_locatable(e) and purpose == "final":
+                if not _evidence_locatable(e) and formal:
                     errs.append(
                         f"evidence: verified 课描/方案证据缺少 locator/excerpt/版本定位（id={eid}）"
                     )
@@ -592,9 +662,9 @@ def validate_case(
                         f"evidence_ref: 目录证据类型不适用 type={et!r} id={cat_eid}"
                         f"（须为 catalogue/目录 等，不能用成绩单/认证书冒充）"
                     )
-                if purpose == "final" and not _evidence_locatable(ev):
+                if formal and not _evidence_locatable(ev):
                     errs.append(f"evidence_ref: 目录证据缺少条目定位/摘录 id={cat_eid}")
-        elif delivery == "已完成" or purpose == "final":
+        elif delivery == "已完成" or formal:
             # V25-02：完整正式 Word 闸门不因 task_type=partial/single 降低；
             # 合法单项分析应走 purpose=data/draft，不得用标签绕过目录证据
             errs.append(
@@ -738,7 +808,7 @@ def validate_case(
             if not mapping_effective_domestics(mp):
                 continue
             mc = str(mp.get("code") or "").strip()
-            if mc and mc not in n_codes:
+            if (mc and mc not in n_codes) or (not mc and course_key(mp) not in {course_key(r) for r in course_rows}):
                 errs.append(
                     f"nm: 映射课号 {mc} 不在 courses[] 原始清单中，不得计入有效 M"
                 )
@@ -749,7 +819,7 @@ def validate_case(
         kind = str(sp.get("kind") or "").strip()
         if kind and kind not in {"official_short", "early_completion", "unknown"}:
             errs.append(f"short_program: kind 非法 {kind!r}")
-        if purpose == "final" and kind in {"official_short", "early_completion"} and not (
+        if formal and kind in {"official_short", "early_completion"} and not (
             sp.get("note") or ""
         ).strip():
             errs.append("short_program: 正式生成须注明 short_program.note 依据")
@@ -760,22 +830,26 @@ def validate_case(
         if len(maps) <= 2 and not modules:
             errs.append("phd_shell: 授课很少且无培养环节对照")
 
-    for label in ("personal_statement", "review_reason"):
+    for label in ("personal_statement", "review_reason", "goal_summary", "risk_summary"):
         text = case.get(label) or ""
-        if purpose == "final" and label == "personal_statement" and not str(text).strip():
+        if formal and label == "personal_statement" and not str(text).strip():
             errs.append("content: personal_statement 为空，不得正式生成")
-        if need_gate:
+        if need_gate and label in {"personal_statement", "review_reason"}:
             errs.extend(validate_award_claims(case, text))
-        if GRADE_RE.search(text):
+        if text and GRADE_RE.search(text):
             errs.append(f"grades: {label} 含成绩表述")
-        if BANNED_RE.search(text):
-            errs.append(f"banned_words: {label} 含 templates 禁用表述")
+        if text and BANNED_RE.search(text):
+            errs.append(f"banned_words: {label} 含 templates 禁用/过程语表述")
+        if formal and text and NO_TRANSFER_DENIAL_RE.search(str(text)):
+            errs.append(
+                f"transfer: {label} 含「无转学分」类否定句；无转学分则整句不写，有才说明"
+            )
 
     codes = set(allowed_codes) if allowed_codes is not None else set(case.get("allowed_codes") or [])
     has_course_codes = any((m.get("code") or "").strip() for m in (case.get("mappings") or []))
     if codes:
         errs.extend(validate_transcript_codes(case, codes))
-    elif purpose == "final" and has_course_codes:
+    elif formal and has_course_codes:
         # no_course_codes 仅当映射确实无课号；有课号时禁止自报豁免（V22-01）
         errs.append(
             "transcript_setup: 正式生成缺少 allowed_codes/--allowed（课号须来自成绩单/录取原文）"
@@ -793,7 +867,7 @@ def validate_case(
     modules = case.get("modules") or []
     # V25-02：正式 Word 的授课型 courses[] 闸门与 task_type 解耦；
     # research_track / mappings_only（有 note）例外保留；单项任务用 purpose=data/draft
-    if purpose == "final" and full_final and level in {"本科", "硕士"}:
+    if formal and full_final and level in {"本科", "硕士"}:
         if cb == "mappings_only":
             if not str(case.get("credit_basis_note") or "").strip():
                 errs.append(
@@ -823,6 +897,80 @@ def validate_case(
             errs.append(
                 "credits: 完整授课型案例缺少 mappings 或培养环节，不得空壳标正式完成"
             )
+
+    if formal:
+        applicant = case.get("applicant") or {}
+        if str(applicant.get("name_zh") or applicant.get("name_en") or "").strip() in DASH:
+            errs.append("content: applicant 姓名缺失；按本人材料填写 name_zh/name_en，未知则保留草稿")
+        if str(applicant.get("cert_no") or "").strip() in DASH:
+            errs.append("content: applicant.cert_no 缺失；保留材料原有编号或脱敏原值，不得编造")
+        for record in case.get("courses") or []:
+            if not course_key(record):
+                errs.append("courses: 无课号记录须保留原文课程名称，不得编课号")
+        for row in display_courses(case):
+            desc = str(row.get("desc") or "").strip()
+            if not desc:
+                errs.append(
+                    f"content: 课程 {course_key(row)} 缺教学内容说明（写主题；无国内对应填—，勿写过程语）"
+                )
+            elif BANNED_RE.search(desc):
+                errs.append(f"banned_words: 课程说明含过程语/禁用表述（{course_key(row)}）")
+        for module in modules:
+            if not module.get("name") or not module.get("desc") or not module.get("source"):
+                errs.append("modules: 环节须有 name、desc、source；不得生成空表")
+            elif BANNED_RE.search(str(module.get("desc") or "")):
+                errs.append(f"banned_words: 环节说明含过程语/禁用表述（{module.get('name')}）")
+        if not str(case.get("review_reason") or "").strip():
+            errs.append("content: review_reason 为空")
+        # 示范 Word：正式完整稿 goal_comparison 必须含锁定的 6 个对比项
+        if full_final:
+            goal_rows = case.get("goal_comparison") or []
+            labels = [
+                str(row[0]).strip()
+                for row in goal_rows
+                if isinstance(row, (list, tuple)) and row
+            ]
+            missing = [name for name in REQUIRED_GOAL_LABELS if name not in labels]
+            if missing:
+                errs.append(
+                    "goal_comparison: 正式稿须含示范 6 项对比项（开设单位/培养目标/专业方向/"
+                    f"学分与学制/核心课程领域/实践与研究环节），缺：{'、'.join(missing)}"
+                )
+            bad = sorted(FORBIDDEN_GOAL_LABELS.intersection(labels))
+            if bad and missing:
+                errs.append(
+                    "goal_comparison: 勿用「"
+                    + "、".join(bad)
+                    + "」替代示范对比项；请按 templates 6 项填写"
+                )
+        # 空心对照：正式包至少一行两校国内列均有实质内容。
+        # 授课型本/硕必须有课程行双侧内容（仅环节填满仍算空心课表）；博士/研究型可用环节。
+        if full_final:
+            bilateral_maps = sum(
+                1
+                for row in (case.get("mappings") or [])
+                if isinstance(row, dict)
+                and _cell_filled(row.get("domestic_0"))
+                and _cell_filled(row.get("domestic_1"))
+            )
+            bilateral_mods = sum(
+                1
+                for mod in modules
+                if isinstance(mod, dict)
+                and _cell_filled(mod.get("domestic_0"))
+                and _cell_filled(mod.get("domestic_1"))
+            )
+            taught_need_courses = level in {"本科", "硕士"} and not bool(case.get("research_track"))
+            if taught_need_courses and bilateral_maps < 1:
+                errs.append(
+                    "mapping_coverage: 授课型正式包缺少「两校课程列均有内容」的对应行；"
+                    "请换有课描/方案条文的池内学校，禁止只用空课表+环节凑数"
+                )
+            elif bilateral_maps + bilateral_mods < 1:
+                errs.append(
+                    "mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；"
+                    "请换有课描/方案条文的池内学校，或仅出草稿，禁止空心正式包"
+                )
 
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)
@@ -885,7 +1033,7 @@ def compute_credit_stats(case: dict) -> dict:
             continue
         code = str(r.get("code") or "").strip()
         rep = str(r.get("repeat_of") or "").strip()
-        gid = rep or code or f"row_{id(r)}"
+        gid = rep or course_key(r) or f"row_{id(r)}"
         if rep:
             gid = rep
         groups.setdefault(gid, []).append(r)
@@ -938,52 +1086,12 @@ def compute_credit_stats(case: dict) -> dict:
 
 
 def compute_nm(case: dict) -> tuple[int, int]:
-    """N=原始课程清单优先；M=有效强/中且课号属于 N（有 courses 时），按课号去重。"""
-    courses = case.get("courses")
-    codes_n: set[str] = set()
-    anon_n = 0
-    has_courses = isinstance(courses, list) and bool(courses)
-    if has_courses:
-        for r in courses:
-            if not isinstance(r, dict):
-                continue
-            code = str(r.get("code") or "").strip()
-            if code:
-                codes_n.add(code)
-            else:
-                anon_n += 1
-        n = len(codes_n) + anon_n
-    else:
-        for m in case.get("mappings") or []:
-            if not isinstance(m, dict):
-                continue
-            code = str(m.get("code") or "").strip()
-            if code:
-                codes_n.add(code)
-            else:
-                anon_n += 1
-        n = len(codes_n) + anon_n
-
-    codes_m: set[str] = set()
-    anon_m = 0
-    by_id = _evidence_index(case)
-    for m in case.get("mappings") or []:
-        if not isinstance(m, dict):
-            continue
-        strength = (m.get("strength") or "").strip()
-        if strength not in {"强", "中"}:
-            continue
-        if not supported_columns(case, m, by_id)[0]:
-            continue
-        code = str(m.get("code") or "").strip()
-        if has_courses and code and code not in codes_n:
-            # 映射课号不在原始清单：不计 M（validate_case 另报错）
-            continue
-        if code:
-            codes_m.add(code)
-        else:
-            anon_m += 1
-    return n, len(codes_m) + anon_m
+    originals = case.get("courses") or case.get("mappings") or []
+    keys = {course_key(row) for row in originals if course_key(row)}
+    matched = {course_key(row) for row in case.get("mappings") or []
+               if course_key(row) in keys and row.get("strength") in {"强", "中"}
+               and supported_columns(case, row)[0]}
+    return len(keys), len(matched)
 
 
 def validate_transcript_codes(case: dict, allowed: Iterable[str]) -> list[str]:
@@ -1043,6 +1151,7 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
 
     errs: list[str] = []
     base = Path(base_dir) if base_dir else Path(".")
+    role_paths = {}
     for item in case.get("delivery_manifest") or []:
         if not isinstance(item, dict):
             continue
@@ -1054,6 +1163,16 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
             errs.append("delivery: required post item missing path")
             continue
         p = resolve_delivery_path(str(path), base)
+        role = _infer_delivery_role(item)
+        if role in PACKAGE_REQUIRED_ROLES:
+            resolved = p.resolve()
+            if resolved in role_paths and role_paths[resolved] != role:
+                errs.append("delivery: 不同必需角色不得复用同一文件")
+            role_paths[resolved] = role
+            if role == "statement" and p.suffix.lower() != ".docx":
+                errs.append("delivery: statement 须为实际可读 Word 文件")
+            elif role in {"review_reason", "submit_guide"} and p.suffix.lower() not in {".txt", ".md"}:
+                errs.append(f"delivery: {role} 须为可读文本文件")
         exists = p.exists()
         if item.get("present") and not exists:
             errs.append(f"delivery: present=true 但文件不存在 {p}")
@@ -1070,6 +1189,7 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
             try:
                 text = extract_docx_text(p)
                 errs.extend(validate_award_claims(case, text))
+                errs.extend(validate_generated_text(text))
                 if not (text or "").strip():
                     errs.append(f"delivery: Word 无可读正文 {p}")
             except Exception as e:  # noqa: BLE001
@@ -1078,20 +1198,19 @@ def validate_delivery_files(case: dict, *, base_dir=None) -> list[str]:
             try:
                 raw = p.read_text(encoding="utf-8")
                 errs.extend(validate_award_claims(case, raw))
+                errs.extend(validate_generated_text(raw))
                 if not raw.strip():
                     errs.append(f"delivery: TXT 为空 {p}")
             except Exception as e:  # noqa: BLE001
                 errs.append(f"delivery: TXT 不可读 {p}: {e}")
-    # 完整包角色（有清单时）
-    if case.get("delivery_manifest") and str(case.get("task_type") or "full").strip().lower() == "full":
-        roles = {
-            _infer_delivery_role(i)
-            for i in case.get("delivery_manifest") or []
-            if isinstance(i, dict)
-            and i.get("required")
-            and str(i.get("phase") or "post").strip() == "post"
-        }
-        missing = [r for r in PACKAGE_REQUIRED_ROLES if r not in roles]
-        if missing:
-            errs.append(f"delivery: 整包角色不完整，缺少 {missing}")
+    roles = {_infer_delivery_role(i) for i in case.get("delivery_manifest") or []
+             if isinstance(i, dict) and i.get("required") and i.get("phase", "post") == "post"}
+    missing = [role for role in PACKAGE_REQUIRED_ROLES if role not in roles]
+    if missing:
+        errs.append(f"delivery: 整包角色不完整，缺少 {missing}")
+    for item in case.get("attachments") or []:
+        if isinstance(item, dict) and item.get("required"):
+            file = resolve_delivery_path(str(item.get("path") or ""), base)
+            if not item.get("path") or not file.is_file() or not file.stat().st_size:
+                errs.append(f"delivery: 必需附件未取得 {item.get('name') or item.get('path')}")
     return errs

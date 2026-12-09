@@ -54,7 +54,7 @@ facts: []
 missing: []
 ```
 
-> 校验 CLI / 测试夹具里的 `purpose` ∈ {data,draft,final} 是**闸门用途**，与业务「申请用途」文案（如考公）不同；业务用途写在陈述/`request` 叙述中，勿与闸门字段混用。
+> 校验 CLI / 测试夹具里的 `purpose` ∈ {data,draft,prepare,final} 是**闸门用途**，与业务「申请用途」文案（如考公）不同；业务用途写在陈述/`request` 叙述中，勿与闸门字段混用。
 
 ### evidence[]（轻量，按需填）
 
@@ -93,7 +93,7 @@ missing: []
 
 将 `delivery_status` 标为 **已完成** 时：至少应有认证书与成绩单相关 evidence（`type` 含 certificate/transcript 或等价），且**各自** `status=verified`，确认点 A/B 为 `confirmed: true`（脚本可检查）。
 
-`build_review_docx.py` 默认按 **正式闸门**（`purpose=final`）检查确认与证据，**不**因「未标已完成」而跳过检查；`delivery_status` 为草稿/待确认/缺省时只允许标注草稿输出。强/中对应须同时具备**国外课描类**与**各有效国内列的培养方案类** verified 证据（成绩单只证明修读，不替代课描/方案）。
+`build_review_docx.py` 默认按 **正式闸门**（`purpose=final`）检查确认与证据，**不**因「未标已完成」而跳过检查；`delivery_status` 为草稿时只允许标注草稿输出；待确认/部分完成在真实 A/B 和正式闸门通过后可生成正式 Word，但不代表整包完成。强/中对应须同时具备**国外课描类**与**各有效国内列的培养方案类** verified 证据（成绩单只证明修读，不替代课描/方案）。
 
 ### 确认指纹（V22-05）
 
@@ -151,3 +151,18 @@ confirmations:
 每条有效 column_reviews 记录 domestic_quote，从实际核查过的对应课程证据 excerpt 中选出支持具体重合主题的短句。课名表只用来证明课程设置；不要复制课名进摘录并称其为课描。逐校人工语义判断不可省。
 
 A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 request_ref、reply_ref（事件 ID 或轮次锚点）。脚本检查记录完整性，不能认证消息身份。只能在观察到本轮实际用户答复后保存。工具显示已回答但无法观察用户原话及来源时，退回普通对话明确停问，并结束当前回复；不得自填。
+
+
+### CLI 阶段与生成字段（集中整改）
+
+- `--stage data`：材料整理；`--stage prepare`：B 前就绪，核查正式证据、正文、A，只不要求 B；`--stage final`：B 后正式生成；`--stage package`：final 加真实整包文件。prepare 通过不授权生成终稿。
+- Agent 从用户原始材料维护 YAML。草稿结构见 `scripts/case.example.yaml`，完整字段演示见 `scripts/case.complete.example.yaml`；后者全部合成，不可照抄事实、来源或确认记录。
+- `courses[]` 保留原始课程顺序、名称、真实课号（如有）、学分；`mappings[]` 用同一真实课号关联。无课号时留空，以同一原文名称（`title_en` 或 `title` 或 `title_zh`）关联；证据用 `course_name` 写该原名，禁止制造代码。N/M 和 Word 使用同一原始身份。
+- 课程说明写 `mappings[].desc`（可与 `courses[].desc` 同源）：**只写已核或成绩单可见的教学主题（中文为主）**。国内无对应时格内写「—」，**不要**在 `desc` 写「不作对应 / 不勉强 / 缺课描故…」；缺口记 `missing[]` 或 `02_过程资料` 笔记。有对应必须写真实重合主题，不用翻译课名冒充内容。
+- 环节表 `modules[]` 使用 `name`、`source`、`desc`、`domestic_0` / `domestic_1`；`desc` 同为环节内容说明，禁止评测元数据（如「合成摘要题」）与操作备注。`source` 为简短出处与定位。**本/硕 `modules` 不单独成 Word 章**（并入目标表「实践与研究环节」或课程对比）；仅博士渲染「培养环节对照」。
+- `goal_comparison` 是逐行列表，每行为 `[对比项, 国外内容, 国内A, 国内B]`，不是字典。正式稿 **MUST** 含 6 项标签：开设单位、培养目标、专业方向、学分与学制、核心课程领域、实践与研究环节（禁止「项目/层次/学科归属/核心训练」替代）。`goal_summary` 写方案共同点及重要差异（中文）；禁止「课名层面线索」「保留为—」等评审句。
+- `personal_statement` 为对外申请书（三点式），禁止过程语与合成评测口吻；**本硕同骨架同密度**（含授予年月、归属培养要点、N/学分与方向、点名有据主题）；博士侧重研究与环节；**无转学分则不写转学分句**，禁止「无转学分」类否定表述。
+- `attachments[]` 用 `{name, path, url, supports, required}`；path 相对材料包根；必要附件标 required=true，缺失时整包不通过。不能把网页链接标成已取得文件。
+- 输出文件相对路径统一从 case 所在材料包根解析（case 在 02_过程资料 时取上级）。不随运行目录改变。
+
+生成字段须保留附件已有个人信息：姓名写 `applicant.name_zh` / `name_en`，认证编号写 `applicant.cert_no`，认证出具日期写 `cert_date`，原认证专业写 `original_major`。读到认证书后立即写入（见 workflow §1.4），不要只记在笔记或陈述里却漏进 YAML。不要把已有字段丢弃，也不要因示例而照抄姓名、日期或编号。可保留原有脱敏值；未知时留在草稿。正式 `prepare`/`final` 检查姓名及编号是否存在；草稿封面缺项显示「【缺项】」，不以默认值代填。

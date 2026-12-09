@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-from case_validate import DASH, BANNED_RE, GRADE_RE, validate_case, validate_transcript_codes
+from case_validate import DASH, BANNED_RE, GRADE_RE, validate_case, validate_transcript_codes, validate_delivery_files
 
 
 def _load_allowed(args, case: dict) -> set[str]:
@@ -53,6 +53,8 @@ def main() -> None:
         action="store_true",
         help="无课号集合时失败（终稿建议）",
     )
+    ap.add_argument("--stage", choices=["data", "prepare", "final", "package"],
+                    help="data=整理；prepare=B前就绪；final=B后正式生成；package=实际整包")
     args = ap.parse_args()
     case = yaml.safe_load(Path(args.case_yaml).read_text(encoding="utf-8"))
     allowed = _load_allowed(args, case)
@@ -61,17 +63,24 @@ def main() -> None:
         print("ERROR: provide --allowed or --allowed-file with transcript/offer codes", file=sys.stderr)
         sys.exit(2)
 
-    if args.strict:
+    if args.strict or args.stage:
         work = dict(case)
         if args.require_allowed:
             work["require_allowed_codes"] = True
-        purpose = "final" if (work.get("delivery_status") == "已完成" or args.require_allowed) else "data"
+        purpose = args.stage or ("final" if (work.get("delivery_status") == "已完成" or args.require_allowed) else "data")
+        if purpose == "package":
+            purpose = "final"
         errors = validate_case(
             work,
             allowed_codes=allowed if allowed else None,
             use_test_catalogue_whitelist=args.test_catalogue,
             purpose=purpose,
         )
+        if args.stage == "package":
+            base = Path(args.case_yaml).resolve().parent
+            if base.name == "02_过程资料":
+                base = base.parent
+            errors.extend(validate_delivery_files(work, base_dir=base))
     else:
         if not allowed:
             print(

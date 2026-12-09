@@ -33,6 +33,7 @@ from docx.shared import Cm, Pt, RGBColor
 from case_validate import (
     extract_docx_text,
     supported_columns,
+    display_courses,
     normalize_level,
     resolve_delivery_path,
     validate_case,
@@ -199,6 +200,7 @@ class Builder:
             for border in style.element.xpath("./w:pPr/w:pBdr"):
                 border.getparent().remove(border)
         for s in self.doc.sections:
+            s.page_width, s.page_height = Cm(21), Cm(29.7)
             s.left_margin = s.right_margin = Cm(2.2)
             s.top_margin = s.bottom_margin = Cm(2.0)
 
@@ -219,7 +221,8 @@ class Builder:
         set_font(r, size, bold)
         if indent:
             p.paragraph_format.first_line_indent = Pt(size * 2)
-        p.paragraph_format.line_spacing = 1.4
+        p.paragraph_format.line_spacing = 1.15 if size <= 10 else 1.4
+        p.paragraph_format.space_after = Pt(4 if size <= 10 else 6)
         if align:
             p.alignment = align
         return p
@@ -270,14 +273,13 @@ class Builder:
             _fill(t.rows[0].cells[i], h, header=True, col=i)
         for row in rows:
             table_row = t.add_row()
-            table_row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+            # Long content may continue across pages; a single tall row must not create a blank page.
             cells = table_row.cells
             for i, v in enumerate(row):
                 _fill(cells[i], str(v), header=False, col=i)
 
         if widths and len(widths) == len(headers):
             _set_table_fixed_layout(t, widths)
-        self.doc.add_paragraph()
 
     def build(self) -> Document:
         c = self.case
@@ -285,19 +287,7 @@ class Builder:
         r = c.get("request") or {}
         f = c.get("foreign") or {}
         domestic = c.get("domestic") or []
-        mappings = list(c.get("mappings") or [])
-        mapped_codes = {str(row.get("code") or "") for row in mappings}
-        for record in c.get("courses") or []:
-            code = str(record.get("code") or "")
-            if code and code not in mapped_codes:
-                mappings.append({
-                    "code": code,
-                    "title_zh": record.get("title_zh") or record.get("title") or "",
-                    "title_en": record.get("title_en") or "",
-                    "mode": record.get("mode") or ("转学分" if record.get("transfer") or record.get("is_transfer") else ""),
-                    "desc": "详见培养环节对照" if any(str(m.get("code") or "") == code for m in (c.get("modules") or [])) else "",
-                })
-                mapped_codes.add(code)
+        mappings = display_courses(c)
         modules = c.get("modules") or []
         level = normalize_level(c.get("degree_level", ""))
 
@@ -321,18 +311,29 @@ class Builder:
         if field and target and field not in target:
             apply_line = f"申请专业领域：{field}；专业名称：{target}"
 
+        def _cover_text(value) -> str:
+            text = str(value or "").strip()
+            return text if text else "【缺项】"
+
+        name_zh = str(a.get("name_zh") or "").strip()
+        name_en = str(a.get("name_en") or "").strip()
+        if name_zh and name_en:
+            applicant_name = f"{name_zh}（{name_en}）"
+        else:
+            applicant_name = name_zh or name_en or "【缺项】"
+
         info = self.doc.add_table(rows=0, cols=2)
         info.style = "Table Grid"
         info.autofit = False
         for k, v in [
-            ("申请人", f"{a.get('name_zh','')}（{a.get('name_en','')}）"),
-            ("学历层次", level or c.get("degree_level", "")),
-            ("原认证书编号", a.get("cert_no", "")),
-            ("就读院校", f.get("school_zh", "") or f.get("school_en", "")),
-            ("就读项目", f"{f.get('program','')}（{f.get('program_code','')}）".replace("（）", "")),
-            ("开设学院", f.get("school_unit", "")),
-            ("原认证结果", a.get("original_major", "")),
-            ("申请复核为", apply_line),
+            ("申请人", applicant_name),
+            ("学历层次", _cover_text(level or c.get("degree_level", ""))),
+            ("原认证书编号", _cover_text(a.get("cert_no"))),
+            ("就读院校", _cover_text(f.get("school_zh", "") or f.get("school_en", ""))),
+            ("就读项目", _cover_text(f"{f.get('program','')}（{f.get('program_code','')}）".replace("（）", ""))),
+            ("开设学院", _cover_text(f.get("school_unit", ""))),
+            ("原认证结果", _cover_text(a.get("original_major", ""))),
+            ("申请复核为", _cover_text(apply_line)),
         ]:
             cells = info.add_row().cells
             cells[0].text = ""
@@ -356,17 +357,23 @@ class Builder:
                     and str(e.get("source", "")).startswith(("https://", "http://"))]
         excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")]
         attachments = c.get("attachments") or []
+        # 本/硕对齐示范 Word：不出「培养环节对照」章；博士才渲染 modules。
+        modules_section = modules if level == "博士" else []
+        appendix_data = evidence or excerpts or attachments
         headings = ["个人陈述"]
         for name, data in (
-            ("培养方案对照", goal_rows), ("培养环节对照", modules),
-            ("课程对照", mappings), ("证据与附件", evidence or attachments),
+            ("培养目标与研究方向对比", goal_rows),
+            ("培养环节对照", modules_section),
+            ("课程对比", mappings),
+            ("附录", appendix_data),
         ):
             if data:
                 headings.append(name)
         numbered = dict(zip(headings, (f"{n}、{h}" for n, h in zip("一二三四五", headings))))
         subsections = [title for title, data in (
-            ("官方来源与定位", evidence), ("关键证据摘录", excerpts),
-            ("拟提交附件清单", attachments),
+            ("附录一：培养方案及课程信息来源", evidence),
+            ("附录二：课程描述原文", excerpts),
+            ("附录三：提交附件清单", attachments),
         ) if data]
         toc = [(title, 0) for title in numbered.values()] + [(title, 1) for title in subsections]
         for text, lvl in toc:
@@ -376,6 +383,8 @@ class Builder:
             p.paragraph_format.space_after = Pt(6)
             p.paragraph_format.line_spacing = 1.5
 
+        # 封面和目录单独成页，避免个人陈述从封面底部开始。
+        self.doc.add_page_break()
         # 个人陈述
         self.H(numbered["个人陈述"])
         stmt = c.get("personal_statement")
@@ -403,7 +412,7 @@ class Builder:
 
         # 培养目标（竖版可用宽约 16.6cm：对比项窄、三校内容列均分加宽）
         if goal_rows:
-            self.H(numbered["培养方案对照"])
+            self.H(numbered["培养目标与研究方向对比"])
             versions = [f"{d['name']}（{d.get('version') or d.get('plan_year')}）"
                         for d in domestic if d.get("name") and (d.get("version") or d.get("plan_year"))]
             if versions:
@@ -433,17 +442,17 @@ class Builder:
             )
             if c.get("goal_summary"):
                 self.P(c["goal_summary"])
-        if mappings:
+        if mappings or modules_section:
             new = self.doc.add_section()
             new.orientation = WD_ORIENT.LANDSCAPE
             new.page_width, new.page_height = new.page_height, new.page_width
             new.left_margin = new.right_margin = Cm(1.8)
-        if modules:
+        if modules_section:
             self.H(numbered["培养环节对照"])
             dnames = [d.get("name", f"高校{i+1}") for i, d in enumerate(domestic)]
             headers = ["序号", "国外环节/要求", "依据来源", "主要内容"] + dnames
             rows = []
-            for i, m in enumerate(modules, 1):
+            for i, m in enumerate(modules_section, 1):
                 row = [
                     i,
                     clean_cell(m.get("name", "")),
@@ -468,7 +477,7 @@ class Builder:
                 narrow_cols={0},
             )
         if mappings:
-            self.H(numbered["课程对照"])
+            self.H(numbered["课程对比"])
             note = c.get("course_table_note", "")
             if note:
                 self.P(note, indent=False, size=9)
@@ -476,7 +485,7 @@ class Builder:
             headers = ["序号", "课号", "课程名称", "修读方式", "主要内容"] + dnames
             rows = []
             for i, m in enumerate(mappings, 1):
-                code = m.get("code", "")
+                code = m.get("code") or ""
                 title = m.get("title") or m.get("title_en") or (
                     f"{self.courses.get(code, {}).get('title', '')}" if code in self.courses else ""
                 )
@@ -494,7 +503,7 @@ class Builder:
                 )
                 row = [
                     i,
-                    code,
+                    code or "—",
                     clean_cell(title),
                     mode_short,
                     clean_cell(desc_cell),
@@ -532,26 +541,21 @@ class Builder:
                 self.P(credit_note, indent=False, size=9.5)
 
         if subsections:
-            if mappings:
-                back = self.doc.add_section()
-                back.orientation = WD_ORIENT.PORTRAIT
-                back.page_width, back.page_height = back.page_height, back.page_width
-                back.left_margin = back.right_margin = Cm(2.2)
-            self.H(numbered["证据与附件"])
+            self.H(numbered["附录"])
         if evidence:
-            self.H("官方来源与定位", 2)
+            self.H("附录一：培养方案及课程信息来源", 2)
             for item in evidence:
                 details = [item.get(k) for k in ("id", "school", "year_or_version", "locator")]
-                label = "｜".join(str(value) for value in details if value)
+                label = "，".join(str(value) for value in details if value)
                 self.P(f"{label}\n{item['source']}", indent=False, size=9)
         if excerpts:
-            self.H("关键证据摘录", 2)
+            self.H("附录二：课程描述原文", 2)
             for item in excerpts:
                 self.P(f"{item.get('id', '')}　{item['locator']}", indent=False, size=10,
                        bold=True).paragraph_format.keep_with_next = True
                 self.P(item["excerpt"], indent=False, size=9)
         if attachments:
-            self.H("拟提交附件清单", 2)
+            self.H("附录三：提交附件清单", 2)
             for item in attachments:
                 if isinstance(item, str):
                     self.P(item + "（拟提交，未核文件）", indent=False, size=10)

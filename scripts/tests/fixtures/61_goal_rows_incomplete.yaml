@@ -1,0 +1,109 @@
+case_id: 61_goal_rows_incomplete
+expect: fail
+expect_error: goal_comparison
+purpose: final
+degree_level: 硕士
+delivery_status: 已完成
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/example
+catalogue_year: '2022'
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    summary: 目标已确认
+    fingerprint: 219a7a51492b171f
+    at: '2026-12-07'
+    request_ref: fixture:ask:target
+    reply_ref: fixture:answer:target
+    user_reply: 确认该合成测试方案
+  package_risk:
+    confirmed: true
+    summary: 风险摘要已确认
+    fingerprint: PLACEHOLDER_WILL_FAIL_OTHER
+    at: '2026-12-07'
+    request_ref: fixture:ask:package_risk
+    reply_ref: fixture:answer:package_risk
+    user_reply: 确认该合成测试方案
+applicant:
+  name_zh: 测某某
+  name_en: Test USER
+  cert_no: 12xxxxxxxxxx
+  cert_date: '2026-12-01'
+request:
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+foreign:
+  school_en: Example University
+  program: Master of Information Technology
+  program_code: MIT
+domestic:
+- name: 示例985A
+  level: 硕士
+- name: 示例985B
+  level: 硕士
+evidence:
+- id: E01
+  type: certificate
+  source: cert.pdf
+  status: verified
+  issued_on: '2026-12-01'
+  locator: 出具日
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812
+  excerpt: 计算机科学与技术
+catalogue_evidence_id: E_CAT
+eligibility:
+  certificate_id: E01
+  policy_id: null
+  previous_review: false
+  history_source: 虚构首次
+  checked_on: '2026-12-01'
+allowed_codes:
+- CS5001
+courses:
+- code: CS5001
+  credits: 6
+mappings:
+- code: CS5001
+  title_zh: 机器学习
+  mode: 国外修读
+  strength: 强
+  domestic_0: 机器学习
+  domestic_1: 机器学习
+  desc: 监督学习示意
+personal_statement: 申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+review_reason: 申请补充专业领域为计算机科学与技术。
+# 故意只用错误的自创行，缺示范 6 项
+goal_comparison:
+- - 项目
+  - 国外
+  - 国内A
+  - 国内B
+- - 核心训练
+  - 示意
+  - 示意
+  - 示意
+credit_sum: 6
+credit_required: 6
+delivery_manifest:
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  phase: post
+- role: statement
+  name: 个人陈述
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post

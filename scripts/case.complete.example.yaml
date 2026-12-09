@@ -1,0 +1,255 @@
+# 全部为合成结构演示，不可作为真实事实、查阅或用户答复。
+degree_level: 硕士
+delivery_status: 待确认
+catalogue_source: 学位〔2022〕15号 https://www.moe.gov.cn/srcsite/A22/moe_833/202209/t20220914_660828.html
+catalogue_year: '2022'
+cert_within_12_months: true
+confirmations:
+  target:
+    confirmed: true
+    summary: 目标已确认
+    fingerprint: 219a7a51492b171f
+    at: '2026-12-07'
+    request_ref: fixture:ask:target
+    reply_ref: fixture:answer:target
+    user_reply: 确认该合成测试方案
+  package_risk:
+    confirmed: true
+    summary: 风险摘要已确认
+    fingerprint: 8ed5148f2967d017
+    at: '2026-12-07'
+    request_ref: fixture:ask:package_risk
+    reply_ref: fixture:answer:package_risk
+    user_reply: 确认该合成测试方案
+applicant:
+  name_zh: 测某某
+  name_en: Test USER
+  cert_no: 12xxxxxxxxxx
+  cert_date: '2026-12-01'
+  original_major: 信息技术硕士学位
+  sign_date: 2026年1月1日
+request:
+  discipline: 计算机科学与技术
+  foreign_major_zh_literal: 信息技术
+  discipline_code: 0812
+  degree_type: 学硕
+  target_major: 计算机科学与技术（信息技术）
+foreign:
+  school_zh: 示例大学
+  school_en: Example University
+  program: Master of Information Technology
+  program_code: MIT
+  school_unit: School of CS
+domestic:
+- name: 示例985A
+  level: 硕士
+  plan_title: 计算机科学与技术学术硕士培养方案
+  url: https://example.edu/plan-a
+  version: '2024'
+- name: 示例985B
+  level: 硕士
+  plan_title: 计算机科学与技术硕士培养方案
+  url: https://example.edu/plan-b
+  version: '2024'
+evidence:
+- id: E01
+  type: certificate
+  source: 02_过程资料/cert.pdf
+  status: verified
+  issued_on: '2026-12-01'
+  locator: 虚构认证书：出具日
+- id: E02
+  type: transcript
+  source: 02_过程资料/transcript.pdf
+  status: verified
+- id: E03
+  type: handbook
+  source: https://example.edu/CS5001
+  status: verified
+  locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5001
+  excerpt: 监督学习与模型评估（示意）
+- id: E10
+  type: domestic_plan
+  source: planA
+  status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例985A
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 机器学习（课号）
+  - 分布式系统（课号）
+- id: E11
+  type: domestic_plan
+  source: planB
+  status: verified
+  locator: 正文/课程设置（示意）
+  school: 示例985B
+  access: original
+  year_or_version: '2025'
+  applicability: 虚构同层次方案用于程序夹具
+  excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  role: course_content
+  domestic_courses:
+  - 统计学习（课号）
+- id: E_CAT
+  type: catalogue
+  source: https://www.moe.gov.cn/example-catalogue
+  status: verified
+  locator: 0812 计算机科学与技术
+  excerpt: 一级学科：计算机科学与技术
+  year_or_version: '2022'
+- id: P1
+  type: review_policy
+  source: https://zwfw.cscse.edu.cn/zwfw/lxfwzxwsfwdt2020/xlxwrz32/409891/rzbf/2026042823373762003/index.html
+  status: verified
+  locator: 第四十四条
+  excerpt: 出具后十二个月内，可申请一次复核。
+- id: E03_1
+  type: handbook
+  source: https://example.edu/CS5001
+  status: verified
+  locator: 正文/课程设置（示意）
+  role: course_content
+  course_code: CS5002
+  excerpt: 一致性与复制（示意）
+allowed_codes:
+- CS5001
+- CS5002
+- CS5099
+mappings:
+- code: CS5001
+  title_zh: 机器学习
+  mode: 国外修读
+  strength: 强
+  evidence_ids:
+  - E02
+  - E03
+  - E10
+  - E11
+  desc: 监督学习与模型评估（示意）
+  domestic_0: 机器学习（课号）
+  domestic_1: 统计学习（课号）
+  domestic_evidence_ids:
+    '0':
+    - E10
+    '1':
+    - E11
+    evidence_ids:
+    - E10
+  column_reviews:
+    '0':
+      strength: 强
+      kind: course
+      overlap: 监督学习与模型评估（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+    '1':
+      strength: 强
+      kind: course
+      overlap: 监督学习与模型评估（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+- code: CS5002
+  title_zh: 分布式系统
+  mode: 国外修读
+  strength: 中
+  evidence_ids:
+  - E02
+  - E03_1
+  - E10
+  desc: 一致性与复制（示意）
+  domestic_0: 分布式系统（课号）
+  domestic_1: —
+  domestic_evidence_ids:
+    '0':
+    - E10
+    evidence_ids:
+    - E10
+  column_reviews:
+    '0':
+      strength: 中
+      kind: course
+      overlap: 一致性与复制（示意）
+      domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+- code: CS5099
+  title_zh: 弱相关选修（示意）
+  mode: 国外修读
+  strength: 弱
+  desc: 仅部分知识点重合，终稿应对—
+  domestic_0: —
+  domestic_1: —
+personal_statement: '本人拟参加相关资格考试，申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+
+  '
+review_reason: '申请补充专业领域为计算机科学与技术，并申请将专业名称调整为计算机科学与技术（信息技术）。
+
+  '
+credit_sum: 18.0
+credit_required: 18.0
+attachments: []
+goal_comparison:
+- - 开设单位
+  - 示意学院
+  - 国内A学院
+  - 国内B学院
+- - 培养目标
+  - 示意目标要点
+  - 示意目标要点
+  - 示意目标要点
+- - 专业方向
+  - 示意方向
+  - 示意方向
+  - 示意方向
+- - 学分与学制
+  - 示意总学分与学制
+  - 示意学分要求
+  - 示意学分要求
+- - 核心课程领域
+  - 示意领域
+  - 示意领域
+  - 示意领域
+- - 实践与研究环节
+  - 学位论文/项目（示意）
+  - 学位论文
+  - 学位论文
+courses:
+- code: CS5001
+  credits: 6
+  title_zh: 机器学习
+- code: CS5002
+  credits: 6
+  title_zh: 分布式系统
+- code: CS5099
+  credits: 6
+  title_zh: 弱相关选修（示意）
+delivery_manifest:
+- role: review_reason
+  name: 复核理由
+  path: 01_提交材料/复核理由.txt
+  required: true
+  phase: post
+- role: statement
+  name: 个人陈述
+  path: 01_提交材料/个人陈述.docx
+  required: true
+  phase: post
+- role: submit_guide
+  name: 提交说明
+  path: 01_提交材料/提交说明.txt
+  required: true
+  phase: post
+catalogue_evidence_id: E_CAT
+eligibility:
+  certificate_id: E01
+  policy_id: P1
+  previous_review: false
+  history_source: 虚构用户首次申请的自述
+  checked_on: '2026-12-07'
+output_dirs:
+  submit: 复核材料/01_提交材料
+  work: 复核材料/02_过程资料
+goal_summary: 以下内容仅供结构演示，所有院校、个人和对应结论均为合成示例。

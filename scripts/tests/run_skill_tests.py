@@ -173,6 +173,11 @@ def run_artifact_assertions(case: dict) -> list[str]:
         must_have = [
             "国外学历学位认证复核申请",
             "个人陈述",
+            "培养目标与研究方向对比",
+            "课程对比",
+            "附录",
+            "开设单位",
+            "实践与研究环节",
             "硕士",
             "计算机科学与技术（信息技术）",
             "申请",
@@ -182,7 +187,20 @@ def run_artifact_assertions(case: dict) -> list[str]:
             if s not in text:
                 errs.append(f"artifact_missing: 产物缺少「{s}」")
 
-        must_not = ["强对应", "中对应", "弱对应", "保证通过", "高度一致", "QS 前", "【草稿"]
+        must_not = [
+            "强对应",
+            "中对应",
+            "弱对应",
+            "保证通过",
+            "高度一致",
+            "QS 前",
+            "【草稿",
+            "培养方案对照",
+            "课程对照",
+            "证据与附件",
+            "培养环节对照",
+            "无转学分",
+        ]
         for s in must_not:
             if s in text:
                 errs.append(f"artifact_forbidden: 产物含「{s}」")

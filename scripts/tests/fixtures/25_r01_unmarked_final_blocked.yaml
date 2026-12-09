@@ -103,6 +103,7 @@ mappings:
       kind: course
       overlap: 算法设计示意
       domestic_quote: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+  desc: 算法设计示意
 applicant:
   name_zh: 测
   name_en: T
@@ -112,7 +113,7 @@ personal_statement: 申请补充专业领域为计算机科学与技术。
 review_reason: 申请补充专业领域为计算机科学与技术。
 credit_sum: 96
 credit_required: 96
-expect_error: 草稿
+expect_error: 草稿|mapping_coverage|正式生成闸门未通过
 credit_basis: mappings_only
 credit_basis_note: 测试
 catalogue_evidence_id: E_CAT
