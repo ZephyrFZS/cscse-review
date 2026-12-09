@@ -490,6 +490,19 @@ def statement_structure_issues(case):
     return errs
 
 
+def goal_output_issues(case):
+    """Schema 3 complete-style Word must not silently omit the comparison."""
+    if str(case.get("schema_version") or "") != "3":
+        return []
+    rows = case.get("goal_comparison") or []
+    labels = [str(r[0]).strip() for r in rows if isinstance(r, (list, tuple)) and r]
+    missing = [label for label in REQUIRED_GOAL_LABELS if labels.count(label) != 1]
+    issues = ["goal_comparison: 六项须各有一行，缺失或重复：" + "、".join(missing)] if missing else []
+    if not str(case.get("goal_summary") or "").strip():
+        issues.append("goal_comparison: 缺表后有据结语")
+    return issues
+
+
 def taught_school_coverage(case: dict) -> tuple[int, tuple[int, int]]:
     """Deduplicate original taught courses and count only independently verified cells."""
     originals = {}
@@ -1070,6 +1083,7 @@ def validate_case(
 
     if need_gate:
         errs.extend(statement_structure_issues(case))
+        errs.extend(goal_output_issues(case))
 
     for label in ("personal_statement", "review_reason", "goal_summary", "risk_summary"):
         text = case.get(label) or ""

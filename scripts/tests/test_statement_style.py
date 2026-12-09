@@ -51,3 +51,13 @@ class StatementStyle(TestCase):
         case["personal_statement"] = "一、项目学科归属\n示例项目。\n二、学习经历与主要内容\n示例课程。\n三、与国内培养方案的对照\n与国内学科相近。"
         issues = statement_structure_issues(case)
         self.assertTrue(any("statement_anchor" in x for x in issues), issues)
+
+    def test_schema3_no_silent_goal_section_omission(self):
+        from case_validate import REQUIRED_GOAL_LABELS, goal_output_issues
+        case = {"schema_version": "3"}
+        self.assertTrue(goal_output_issues(case))
+        case["goal_comparison"] = [[name, "核实内容", "—"] for name in REQUIRED_GOAL_LABELS]
+        case["goal_summary"] = "对比可见，有据主题相近。"
+        self.assertEqual(goal_output_issues(case), [])
+        case["goal_comparison"].append(case["goal_comparison"][0])
+        self.assertTrue(goal_output_issues(case))

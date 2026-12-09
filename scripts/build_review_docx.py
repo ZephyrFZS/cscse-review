@@ -45,6 +45,7 @@ from case_validate import (
     is_thesis_record,
     personal_statement_test_issues,
     statement_structure_issues,
+    goal_output_issues,
     verified_domestic_course_entry,
     supported_columns,
     display_courses,
@@ -463,7 +464,7 @@ class Builder:
 
     def build(self) -> Document:
         c = self.case
-        issues = personal_statement_test_issues(c) + statement_structure_issues(c)
+        issues = personal_statement_test_issues(c) + statement_structure_issues(c) + goal_output_issues(c)
         if issues:
             raise ValueError(issues[0])
         if c.get("synthetic_fixture") is True and not self.draft:
@@ -704,6 +705,8 @@ class Builder:
             except (InvalidOperation, ValueError):
                 uniform = False
             unit = clean_cell(re.sub(r"\s*学分\s*$", "", str(f.get("credit_unit") or "").strip()))
+            if re.fullmatch(r"SCQF(?:\s+credits?)?(?:\s*[（(]英国学分[）)])?", unit, re.IGNORECASE):
+                unit = "SCQF"
             suffix = (" " + unit + " 学分") if unit != "—" else " 原校学分"
             if uniform:
                 amount = format(values[0].normalize(), "f")
@@ -878,7 +881,7 @@ def main() -> None:
     if not allowed and case.get("allowed_codes"):
         allowed = {str(x).strip() for x in case["allowed_codes"] if str(x).strip()}
 
-    statement_issues = personal_statement_test_issues(case) + statement_structure_issues(case)
+    statement_issues = personal_statement_test_issues(case) + statement_structure_issues(case) + goal_output_issues(case)
     if statement_issues:
         print("FAIL: " + statement_issues[0], file=sys.stderr)
         sys.exit(1)
