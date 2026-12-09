@@ -17,6 +17,7 @@ Notes:
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import sys
 from pathlib import Path
@@ -549,7 +550,7 @@ class Builder:
         if mappings:
             self.H(numbered["课程对比"])
             note = c.get("course_table_note", "")
-            if note:
+            if note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(note))):
                 self.P(note, indent=False, size=9)
             dnames = [d.get("name", f"高校{i+1}") for i, d in enumerate(domestic)]
             from decimal import Decimal, InvalidOperation
@@ -572,6 +573,7 @@ class Builder:
             headers += ["主要内容"] + dnames
             rows = []
             refs_by_id = {str(e.get("id")): e for e in c.get("evidence") or [] if isinstance(e, dict)}
+            table_refs = {}
             for i, m in enumerate(mappings, 1):
                 code = m.get("code") or ""
                 title = m.get("title") or m.get("title_en") or (
@@ -610,12 +612,17 @@ class Builder:
                         entries = [verified_domestic_course_entry(refs_by_id.get(str(eid), {}), cells[j])
                                    for eid in raw_ids if str(eid) in public_ids]
                         course_code = next((str(entry["code"]) for entry in entries if entry and entry.get("code")), "")
-                        if course_code:
-                            label += "（" + course_code + "）"
+                        known_credits = {str(entry["credits"]) for entry in entries if entry and "credits" in entry}
+                        credit = next(iter(known_credits)) + " 学分" if len(known_credits) == 1 else ""
+                        details = "，".join(part for part in (course_code, credit) if part)
+                        if details:
+                            label += "（" + details + "）"
                         if review.get("basis") != "official_title":
                             label += "\n" + review["overlap"]
                         if ids:
-                            label += "（见 " + "、".join(map(str, ids)) + "）"
+                            for eid in ids:
+                                table_refs.setdefault(str(eid), len(table_refs) + 1)
+                            label += "".join(f"〔{table_refs[str(eid)]}〕" for eid in ids)
                     row.append(label)
                 rows.append(row)
             # A4 横版正文内分配：序号/学分窄，内容列最大，国内列各留足课名和课号宽度。
@@ -628,8 +635,19 @@ class Builder:
             short_cols = {0, 1, 3} | (set() if uniform else {4})
             self.table(headers, rows, widths=course_widths, size=8.5,
                        center_cols=short_cols, narrow_cols=short_cols)
+            if table_refs:
+                self.P("来源：", indent=False, size=9)
+                for eid, number in table_refs.items():
+                    source = refs_by_id[eid]
+                    school = str(source.get("school") or source.get("university") or "").strip()
+                    title = str(source.get("title") or source.get("name") or "培养方案").strip()
+                    locator = str(source.get("locator") or "").strip()
+                    self.P(f"〔{number}〕" + "，".join(part for part in (school, title, locator) if part)
+                           + "。完整链接见附录一。", indent=False, size=8.5)
+            self.P("「—」表示在所列培养方案中未列可核的相似课程。国内学分按来源列示，不作换算。",
+                   indent=False, size=8.5)
             credit_note = c.get("credit_note", "")
-            if credit_note:
+            if credit_note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(credit_note))):
                 self.P(credit_note, indent=False, size=9.5)
 
         if subsections:

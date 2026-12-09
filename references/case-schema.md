@@ -172,3 +172,5 @@ A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 reques
 生成字段须保留附件已有个人信息：姓名写 `applicant.name_zh` / `name_en`，认证编号写 `applicant.cert_no`，认证出具日期写 `cert_date`，原认证专业写 `original_major`。读到认证书后立即写入（见 workflow §1.4），不要只记在笔记或陈述里却漏进 YAML。不要把已有字段丢弃，也不要因示例而照抄姓名、日期或编号。可保留原有脱敏值；未知时留在草稿。正式 `prepare`/`final` 检查姓名及编号是否存在；草稿封面缺项显示「【缺项】」，不以默认值代填。
 
 课程对比展示学分从原始 courses 项取，不采用映射行的覆盖值。可在 foreign.credit_unit 标明官方单位（例如 SCQF、UOC）；只在本表全部学分明确且相同时合并为表前一句。
+
+国内正式课表要保留课名、已有课号及官方学分。在同一条 domestic_course_titles 项中，credits 必须和 credit_header 所标明的学分列一致；credit_header 和 excerpt 分别是同表表头及该课程原行的逐格转录，用竖线分隔，二者都按同样文本收入所引用证据的 excerpt。无法定位学分时留空，不从学时或本校惯例推断。此字段也适用于课描型对应。

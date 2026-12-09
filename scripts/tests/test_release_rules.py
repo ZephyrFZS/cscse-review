@@ -136,9 +136,11 @@ class ReleaseRules(unittest.TestCase):
         from build_review_docx import Builder
         plan = next(e for e in self.case["evidence"] if e["id"] == "E10")
         course = self.row["domestic_0"]
-        quote = f"XY101 {course}"
-        plan.update(role="programme_plan", excerpt=quote,
-                    domestic_course_titles={course: {"locator": "第3页正式课表", "excerpt": quote, "code": "XY101"}})
+        header = "课号 | 课程名称 | 学时 | 学分"
+        quote = f"XY101 | {course} | 32 | 2"
+        plan.update(role="programme_plan", excerpt=header + "\n" + quote,
+                    domestic_course_titles={course: {"locator": "第3页正式课表", "excerpt": quote, "code": "XY101",
+                                                     "credit_header": header, "credits": 2}})
         review = self.row["column_reviews"]["0"]
         review.update(basis="official_title", overlap="不得渲染此内部对照理由")
         self.assertIn(0, supported_columns(self.case, self.row)[0])
@@ -150,8 +152,13 @@ class ReleaseRules(unittest.TestCase):
         table = next(t for t in doc.tables if any(c.text == "原校学分" for c in t.rows[0].cells))
         row = table.rows[1].cells
         self.assertEqual(row[4].text, str(self.case["courses"][0]["credits"]))
-        self.assertIn("XY101", row[6].text)
+        self.assertIn("XY101，2 学分", row[6].text)
+        self.assertIn("〔1〕", row[6].text)
+        self.assertTrue(any("完整链接见附录一" in p.text for p in doc.paragraphs))
         self.assertNotIn("不得渲染", row[6].text)
+        plan["domestic_course_titles"][course]["credits"] = 32
+        from case_validate import verified_domestic_course_entry
+        self.assertNotIn("credits", verified_domestic_course_entry(plan, course))
         plan["domestic_course_titles"][course]["code"] = "WRONG"
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
 

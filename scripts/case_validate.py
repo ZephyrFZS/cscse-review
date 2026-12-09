@@ -279,7 +279,20 @@ def verified_domestic_course_entry(plan, course):
     if not (course and quote and course in quote and quote in str(plan.get("excerpt") or "")
             and str(entry.get("locator") or "").strip() and (not code or code in quote)):
         return None
-    return entry
+    result = dict(entry)
+    result.pop("credits", None)
+    # Exact course row + its original header, not a number picked out of hours or codes.
+    header = str(entry.get("credit_header") or "").strip()
+    if header and header in str(plan.get("excerpt") or ""):
+        split = lambda line: [c.strip() for c in line.strip().strip("|").split("|")]
+        columns, values = split(header), split(quote)
+        credit_cols = [i for i, h in enumerate(columns) if h in {"学分", "Credits", "credits"}]
+        if len(columns) == len(values) and len(credit_cols) == 1:
+            number = values[credit_cols[0]]
+            if (re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", number) and
+                    str(entry.get("credits", "")).strip() == number and credit_cols[0] != 0):
+                result["credits"] = number
+    return result
 
 
 def supported_columns(case, row, by_id=None):
