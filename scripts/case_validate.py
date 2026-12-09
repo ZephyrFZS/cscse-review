@@ -444,6 +444,52 @@ def supported_columns(case, row, by_id=None):
     return cells, problems
 
 
+STATEMENT_HEADINGS = ("一、项目学科归属", "二、学习经历与主要内容", "三、与国内培养方案的对照")
+
+
+def statement_structure_issues(case):
+    """Check required section structure and references; compare thematic claims semantically too."""
+    if str(case.get("schema_version") or "") != "3":
+        return []
+    statement = str(case.get("personal_statement") or "")
+    headings = re.compile(r"(?m)^\s*(" + "|".join(map(re.escape, STATEMENT_HEADINGS)) + r")\s*[。．:：]?[ \t]*")
+    matches = list(headings.finditer(statement))
+    if tuple(m[1] for m in matches) != STATEMENT_HEADINGS:
+        return ["statement_structure: 三段标题必须各出现一次、顺序正确；退回重写 personal_statement"]
+    sections = [statement[m.end():matches[i+1].start() if i+1 < len(matches) else len(statement)].strip()
+                for i, m in enumerate(matches)]
+    sections[2] = re.split(r"(?:\n\s*|(?<=[。！？；]))恳请|\n\s*此致", sections[2], maxsplit=1)[0].strip()
+    if any(not re.search(r"[\u4e00-\u9fffA-Za-z]", body) for body in sections):
+        return ["statement_structure: 个人陈述三段都必须有正文"]
+    index = _evidence_index(case)
+    topics = {}
+    for row in case.get("mappings") or []:
+        if isinstance(row, dict):
+            for n, title in supported_columns(case, row, index)[0].items():
+                topics.setdefault(n, set()).add(title)
+    if normalize_level(case.get("degree_level")) == "博士":
+        for row in case.get("modules") or []:
+            if isinstance(row, dict):
+                for n in range(2):
+                    value = str(row.get(f"domestic_{n}") or "").strip()
+                    if _cell_filled(value):
+                        topics.setdefault(n, set()).add(value)
+    errs = []
+    clauses = re.split(r"[。！？；\n]+", sections[2])
+    for n, school in enumerate(case.get("domestic") or []):
+        if n not in topics or not isinstance(school, dict):
+            continue
+        name = str(school.get("name") or "").strip()
+        programme = str(school.get("statement_programme") or "").strip()
+        if not programme:
+            errs.append(f"statement_programme: {name} 缺官方培养方案中的具体专业或方向名称")
+            continue
+        if not any(name and name in clause and programme in clause and
+                   any(title in clause for title in topics[n]) for clause in clauses):
+            errs.append(f"statement_anchor: 第三段须单独写明 {name}、{programme} 和一项本校已核课程或培养环节")
+    return errs
+
+
 def taught_school_coverage(case: dict) -> tuple[int, tuple[int, int]]:
     """Deduplicate original taught courses and count only independently verified cells."""
     originals = {}
@@ -1021,6 +1067,9 @@ def validate_case(
         maps = case.get("mappings") or []
         if len(maps) <= 2 and not modules:
             errs.append("phd_shell: 授课很少且无培养环节对照")
+
+    if need_gate:
+        errs.extend(statement_structure_issues(case))
 
     for label in ("personal_statement", "review_reason", "goal_summary", "risk_summary"):
         text = case.get(label) or ""

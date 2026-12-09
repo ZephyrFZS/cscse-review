@@ -44,6 +44,7 @@ from case_validate import (
     course_evidence_gaps,
     is_thesis_record,
     personal_statement_test_issues,
+    statement_structure_issues,
     verified_domestic_course_entry,
     supported_columns,
     display_courses,
@@ -462,7 +463,7 @@ class Builder:
 
     def build(self) -> Document:
         c = self.case
-        issues = personal_statement_test_issues(c)
+        issues = personal_statement_test_issues(c) + statement_structure_issues(c)
         if issues:
             raise ValueError(issues[0])
         if c.get("synthetic_fixture") is True and not self.draft:
@@ -877,7 +878,7 @@ def main() -> None:
     if not allowed and case.get("allowed_codes"):
         allowed = {str(x).strip() for x in case["allowed_codes"] if str(x).strip()}
 
-    statement_issues = personal_statement_test_issues(case)
+    statement_issues = personal_statement_test_issues(case) + statement_structure_issues(case)
     if statement_issues:
         print("FAIL: " + statement_issues[0], file=sys.stderr)
         sys.exit(1)

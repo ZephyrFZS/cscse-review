@@ -34,3 +34,20 @@ class StatementStyle(TestCase):
         lines = statement_lines(text)
         self.assertEqual(lines[2], ("body", "本人就读于示例项目。"))
         self.assertEqual(lines[3], ("point", "一、项目学科归属"))
+
+    def test_schema3_rejects_one_paragraph_and_missing_school_anchors(self):
+        from pathlib import Path
+        import yaml
+        from case_validate import statement_structure_issues
+        case = yaml.safe_load((Path(__file__).parent / "fixtures/24_artifact_master_min.yaml").read_text())
+        case["schema_version"] = "3"
+        case["personal_statement"] = "申请学科复核。与国内政治学相近。"
+        self.assertIn("statement_structure", statement_structure_issues(case)[0])
+        for item in case["evidence"]:
+            if item.get("type") in {"domestic_plan", "培养方案"}:
+                item.update(student_scope="domestic_students", student_scope_locator="原文范围")
+        for school in case["domestic"]:
+            school["statement_programme"] = "计算机科学与技术"
+        case["personal_statement"] = "一、项目学科归属\n示例项目。\n二、学习经历与主要内容\n示例课程。\n三、与国内培养方案的对照\n与国内学科相近。"
+        issues = statement_structure_issues(case)
+        self.assertTrue(any("statement_anchor" in x for x in issues), issues)

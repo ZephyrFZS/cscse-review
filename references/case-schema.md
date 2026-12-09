@@ -79,6 +79,7 @@ missing: []
 
 * eligibility 记录 certificate_id、policy_id、checked_on（ISO 日期）、previous_review（true / false / null）和 history_source（用户答复或记录位置）。认证书证据记 issued_on、locator，与 applicant.cert_date 相同。review_policy 证据记实际打开的留服 HTTPS 原文、摘录和条款。资格由 eligibility_status 结合运行当天计算；旧 cert_within_12_months=true 单独无效。
 * 课程课描 evidence 记 role=course_content、course_code、excerpt、locator。转入行给 record_kind=block_credit 或 transfer；用原校书证或正式抵免逐课明细（type=transcript 或 transfer_detail，role=prior_study_record），与原校课描用同一个 source_course（原校、学年、原课号或原名）绑定。获得学分的个人证明和 RPL 政策分别记录。原修明细是内容依据，勿将其学分再次加到 courses。
+* schema 3：有已核课程或培养环节的国内学校，记录 domestic[].statement_programme（用该校官方方案中的具体专业或专业方向）。personal_statement 第三段逐校对应同一条已核课程或培养环节。生成器不自动填事实。
 * 新案 schema_version: "3"：正式国内方案证据填写 student_scope=domestic_students 或 mixed，附 student_scope_locator。mixed 中每门可计课另在 domestic_course_titles 中填写 domestic_eligible: true 和 scope_locator；停开填 offered: false。外国学生专版、适用对象未核实的方案不得用于覆盖。旧案允许缺这些字段，但明确不适用的旧案不计覆盖。
 * 国内方案记录 access=original 或 verified_copy，后者须有 original_source。记录 source、year_or_version、applicability、excerpt 和 locator。只能看到索引则 access=index、status=unverified。逐校课程条目仍须 AI 读原文核对。
 * 有效单元格保留 domestic_evidence_ids，另写 column_reviews，如 `{"0":{"kind":"course","strength":"中","overlap":"双方均覆盖事务隔离级别，国内课另含分布式提交"}}`。overlap 应写双方证据的实际比较。逐校仅课程级进入课程表。仅环节或方向相关的单元格写「—」，环节能力另记 modules / goal_comparison。强/中行须至少有一校满足条件。更新方案后重算 N/M 及 B。
