@@ -307,34 +307,80 @@ def is_thesis_record(row):
         str(title or "").strip(), re.I) for title in titles)
 
 
-def supported_columns(case, row, by_id=None):
-    """Return publishable cells and specific reasons for rejected cells."""
-    by_id = _evidence_index(case) if by_id is None else by_id
-    cells = {}
-    problems = []
+def _session_key(value):
+    """Accept comparable academic years, not a retrieval/publication date."""
+    m = re.search(r"(?<!\d)(20\d{2})\s*(?:年\s*)?[/\-–—至]\s*(?:20)?(\d{2})(?!\d)", str(value or ""))
+    if not m:
+        return ""
+    first, end = int(m[1]), int(m[2])
+    return str(first) if (first + 1) % 100 == end else ""
+
+
+def _source_course_content(case, row, by_id, original=None):
+    if original is None:
+        original = next((c for c in case.get("courses") or []
+                         if isinstance(c, dict) and course_key(c) == course_key(row)), {})
     refs = [by_id.get(str(eid), {}) for eid in row.get("evidence_ids") or []]
     verified = [e for e in refs if e.get("status") == "verified" and e.get("source")]
-    code = str(row.get("code") or "")
-    original = next((c for c in case.get("courses") or []
-                     if isinstance(c, dict) and course_key(c) == course_key(row)), {})
-    if (is_thesis_record(original) or is_thesis_record(row)) and mapping_effective_domestics(row):
-        return {}, [f"research_component: 学位论文仅作培养环节，保留原记录和学分，不计课程对应 ({code})"]
+    descriptions = [e for e in verified if e.get("type") in FOREIGN_CONTENT_TYPES
+                    and e.get("role") == "course_content" and e.get("excerpt") and e.get("locator")]
     transfer = (original.get("transfer") or original.get("is_transfer")
                 or row.get("record_kind") in {"transfer", "block_credit"}
                 or any(word in str(row.get("mode", "")).lower()
                        for word in ("转学分", "打包", "rpl", "transfer", "抵免")))
-    descriptions = [e for e in verified if e.get("type") in FOREIGN_CONTENT_TYPES
-                    and e.get("role") == "course_content" and e.get("excerpt") and e.get("locator")]
     if transfer:
         proven = {e.get("source_course") for e in verified
                   if e.get("role") == "prior_study_record" and e.get("source_course")
                   and e.get("type") in TRANSCRIPT_TYPES | {"transfer_detail"}
                   and e.get("locator") and e.get("excerpt")}
-        foreign_ok = any(e.get("source_course") in proven for e in descriptions)
-    else:
-        foreign_ok = any((code and str(e.get("course_code") or "") == code)
-                         or (not code and e.get("course_name") == course_key(row) and course_key(row))
-                         for e in descriptions)
+        return any(e.get("source_course") in proven for e in descriptions), "rpl_content"
+    # Use the original record's session. A mapping's claimed year cannot override it.
+    raw_session = original.get("academic_session") or row.get("academic_session")
+    session = _session_key(raw_session)
+    code = str(row.get("code") or "")
+    matches = [e for e in descriptions if
+               (code and str(e.get("course_code") or "") == code) or
+               (not code and e.get("course_name") == course_key(row) and course_key(row))]
+    if not matches:
+        return False, "course_content"
+    if raw_session and not any(
+        session and session == _session_key(e.get("academic_session") or e.get("year_or_version"))
+        for e in matches
+    ):
+        return False, "course_content_year"
+    return True, ""
+
+
+def course_evidence_gaps(case):
+    """Group real taught-row gaps; not intended for outward-facing applicant prose."""
+    index = _evidence_index(case)
+    originals = {course_key(c): c for c in case.get("courses") or []
+                 if isinstance(c, dict) and course_key(c)}
+    groups = {}
+    for r in display_courses(case):
+        original = originals.get(course_key(r), {})
+        if (is_thesis_record(original) or is_thesis_record(r)
+                or str(original.get("category") or r.get("category") or "").strip() in {"通识", "通识课", "通识教育"}
+                or (original.get("record_kind") or r.get("record_kind")) == "block_credit"):
+            continue
+        ok, reason = _source_course_content(case, r, index, original)
+        key = reason if not ok else ("summary_missing" if not str(r.get("desc") or "").strip() else "")
+        if key:
+            groups.setdefault(key, []).append(course_key(r))
+    return groups
+
+
+def supported_columns(case, row, by_id=None):
+    """Return publishable cells and specific reasons for rejected cells."""
+    by_id = _evidence_index(case) if by_id is None else by_id
+    cells = {}
+    problems = []
+    code = str(row.get("code") or "")
+    original = next((c for c in case.get("courses") or []
+                     if isinstance(c, dict) and course_key(c) == course_key(row)), {})
+    if (is_thesis_record(original) or is_thesis_record(row)) and mapping_effective_domestics(row):
+        return {}, [f"research_component: 学位论文仅作培养环节，保留原记录和学分，不计课程对应 ({code})"]
+    foreign_ok, foreign_reason = _source_course_content(case, row, by_id, original)
     for key, value in mapping_effective_domestics(row):
         idx = re.search(r"\d+", key).group()
         decisions = row.get("column_reviews") or {}
@@ -344,7 +390,11 @@ def supported_columns(case, row, by_id=None):
         ids = dom_ids.get(idx, dom_ids.get(int(idx), []))
         plans = [by_id.get(str(eid), {}) for eid in ids]
         if not foreign_ok:
-            reason = "rpl_content: 缺原校实修明细及同课课描" if transfer else "course_content: 缺该课可定位的课描"
+            reason = {
+                "rpl_content": "rpl_content: 缺原校实修明细及同课课描",
+                "course_content_year": "course_content_year: 原校课描未核实适用实际修读学年",
+                "course_content": "course_content: 缺该课可定位的课描",
+            }[foreign_reason]
         elif (row.get("strength") not in {"强", "中"} or decision.get("strength") not in {"强", "中"}
               or decision.get("kind") != "course" or not decision.get("overlap")):
             reason = "column_review: 缺课程级主题比较，环节及方向另记"
@@ -1077,6 +1127,13 @@ def validate_case(
                 errs.append("mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；或仅出草稿")
     if full_final and "研究训练" in str(case.get("personal_statement") or ""):
         errs.append("statement_wording: 个人陈述勿写「研究训练」，请根据证据具体写本人完成的学位论文、开题、调研或答辩。")
+    if full_final:
+        dated_codes = {course_key(row) for row in case.get("courses") or []
+                       if isinstance(row, dict) and row.get("academic_session")}
+        for reason, keys in course_evidence_gaps(case).items() if dated_codes else ():
+            affected = [key for key in keys if key in dated_codes]
+            if affected:
+                errs.append(f"course_evidence_audit: {reason}（{len(affected)} 门）：{', '.join(affected)}")
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)
     for label in ("personal_statement", "review_reason", "risk_summary"):

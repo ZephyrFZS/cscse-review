@@ -41,6 +41,7 @@ from case_validate import (
     extract_docx_text,
     course_key,
     compute_credit_stats,
+    course_evidence_gaps,
     is_thesis_record,
     personal_statement_test_issues,
     verified_domestic_course_entry,
@@ -425,8 +426,7 @@ class Builder:
                 self.P("【合成测试 · 不可提交】", indent=False, size=11, bold=True)
             self.H("【草稿 · 校验未通过 · 不得作为正式提交件】", 0)
             self.P(
-                "以下材料因生成前校验未通过而仅作草稿。请修复后重新生成终稿。原因："
-                + ("；".join(self.draft_reasons[:12]) if self.draft_reasons else "见命令行输出"),
+                "此件仅供核对材料，不得提交。",
                 indent=False,
                 size=10,
                 bold=True,
@@ -669,6 +669,7 @@ class Builder:
             headers += ["主要内容"] + dnames
             rows = []
             refs_by_id = {str(e.get("id")): e for e in c.get("evidence") or [] if isinstance(e, dict)}
+            draft_gaps = {key: label for label, keys in course_evidence_gaps(c).items() for key in keys} if self.draft else {}
             for i, m in enumerate(mappings, 1):
                 code = m.get("code") or ""
                 title = m.get("title") or m.get("title_en") or (
@@ -677,6 +678,14 @@ class Builder:
                 if m.get("title_zh"):
                     title = f"{m['title_zh']}\n{title}" if title else m["title_zh"]
                 desc = m.get("desc") or self.courses.get(code, {}).get("desc", "")
+                gap = draft_gaps.get(course_key(m))
+                if gap and (m.get("academic_session") or not desc):
+                    desc = {
+                        "course_content": "原校课程说明未核实",
+                        "course_content_year": "原校课程说明的适用学年未核实",
+                        "rpl_content": "原修读记录或课程说明未核实",
+                        "summary_missing": "原校课程说明尚未整理",
+                    }[gap]
                 # 主要内容保留 handbook 要点；过短由 Agent/模板约束，此处仅防极端超长撑破表格
                 desc_cell = desc if len(desc) <= 600 else (desc[:600] + "…")
                 mode = clean_cell(m.get("mode", ""))
@@ -918,6 +927,8 @@ def main() -> None:
         for e in post:
             print("draft-postcheck:", e, file=sys.stderr)
     if is_draft or debug_bypass:
+        for category, keys in course_evidence_gaps(case).items():
+            print("course_evidence_audit:", category, "、".join(keys), file=sys.stderr)
         print("NOTE: 本文件为草稿/调试输出，不得当作正式提交件", file=sys.stderr)
         sys.exit(1)
 

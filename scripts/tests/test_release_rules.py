@@ -326,6 +326,30 @@ class ReleaseRules(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "synthetic_fixture"):
             Builder(self.case, {}, draft=False).build()
 
+    def test_course_evidence_audit_distinguishes_year_mismatch_from_no_match(self):
+        from build_review_docx import Builder
+        from case_validate import course_evidence_gaps
+        case = copy.deepcopy(self.case)
+        row = case["mappings"][0]
+        code = row["code"]
+        original = next(c for c in case["courses"] if c["code"] == code)
+        original["academic_session"] = "2023/24"
+        original_source = next(e for e in case["evidence"] if e.get("course_code") == code and e.get("role") == "course_content")
+        original_source["year_or_version"] = "2026–2027"
+        self.assertFalse(supported_columns(case, row)[0])
+        self.assertIn(code, course_evidence_gaps(case)["course_content_year"])
+        self.assertTrue(any("course_evidence_audit: course_content_year" in e for e in validate_case(case, purpose="prepare")))
+        draft = Builder(case, {}, draft=True).build()
+        self.assertTrue(any("原校课程说明的适用学年未核实" in c.text
+                            for t in draft.tables for r in t.rows for c in r.cells))
+        original_source["year_or_version"] = "2023–2024"
+        self.assertTrue(supported_columns(case, row)[0])
+        self.assertNotIn(code, sum(course_evidence_gaps(case).values(), []))
+        row["domestic_0"] = row["domestic_1"] = "—"
+        row["desc"] = "已核对同年大纲的课程内容"
+        draft = Builder(case, {}, draft=True).build()
+        self.assertTrue(any(row["desc"] in c.text for t in draft.tables for r in t.rows for c in r.cells))
+
     def test_empty_manifest_and_required_attachment_cannot_pass(self):
         from case_validate import validate_delivery_files
         self.case["delivery_manifest"] = []
