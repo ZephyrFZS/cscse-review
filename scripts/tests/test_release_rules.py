@@ -176,7 +176,7 @@ class ReleaseRules(unittest.TestCase):
 
     def test_thesis_credit_is_separate_and_transfer_is_included_not_added_twice(self):
         from build_review_docx import Builder
-        case = {"degree_level":"硕士", "foreign":{"credit_unit":"SCQF"},
+        case = {"degree_level":"硕士", "foreign":{"credit_unit":"SCQF 学分"},
                 "applicant":{"name_zh":"合成测试"},
                 "courses":[{"code":"C1","title_en":"Research Methods","credits":20},
                            {"code":"C2","title_en":"Applied Politics","credits":20},
@@ -192,6 +192,7 @@ class ReleaseRules(unittest.TestCase):
                          "原校学分合计 100 SCQF"):
             self.assertIn(expected,text)
         self.assertNotIn("其中计入转学分",text)
+        self.assertNotIn("学分 学分",text)
         case["courses"][1].update(transfer=True,transfer_source_school="测试来源大学")
         _, text=extract()
         self.assertIn("其中计入转学分 20 SCQF 学分（来源：测试来源大学）",text)

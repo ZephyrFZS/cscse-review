@@ -616,7 +616,7 @@ class Builder:
                            and len(set(values)) == 1)
             except (InvalidOperation, ValueError):
                 uniform = False
-            unit = clean_cell((c.get("foreign") or {}).get("credit_unit", ""))
+            unit = clean_cell(re.sub(r"\s*学分\s*$", "", str(f.get("credit_unit") or "").strip()))
             suffix = (" " + unit + " 学分") if unit != "—" else " 原校学分"
             if uniform:
                 amount = format(values[0].normalize(), "f")
