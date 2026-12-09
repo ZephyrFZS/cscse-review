@@ -10,7 +10,7 @@ FILES = (
     "references/workflow.md", "references/case-schema.md", "references/exceptions.md",
     "references/fuzzy-target.md", "references/client-adapters.md", "references/quickstart.md",
     "scripts/case.example.yaml", "scripts/case.complete.example.yaml", "scripts/build_review_docx.py", "scripts/case_validate.py",
-    "scripts/check_consistency.py", "scripts/fetch_unsw_handbook.py", "scripts/locate_course_pdf.py",
+    "scripts/check_consistency.py", "scripts/fetch_unsw_handbook.py", "scripts/locate_course_pdf.py", "scripts/check_course_archives.py",
 )
 
 
