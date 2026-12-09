@@ -344,7 +344,11 @@ class ReleaseRules(unittest.TestCase):
         for msg in ("SCREEN", "HIDDEN", "UNUSED", "内部学校排序", "只用于内部选校",
                     "https://example.edu/internal-review", "https://example.edu/unused"):
             self.assertNotIn(msg, all_text)
-        for msg in ("VISIBLE", "https://example.edu/official-training",
+        urls = {r.target_ref for r in doc.part.rels.values() if r.is_external}
+        self.assertIn("https://example.edu/official-training", urls)
+        self.assertNotIn("https://example.edu/internal-review", urls)
+        self.assertNotIn("https://example.edu/unused", urls)
+        for msg in ("VISIBLE",
                     "研究训练原文定位", "研究者接受研究设计和论文评审。"):
             self.assertIn(msg, all_text)
 

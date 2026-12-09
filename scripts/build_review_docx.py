@@ -27,6 +27,7 @@ from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION_START
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -50,6 +51,17 @@ from case_validate import (
     validate_generated_text,
     validate_award_claims,
 )
+
+
+def add_source_link(paragraph, url: str, label: str = "查看官方原文"):
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = paragraph.add_run(label)
+    set_font(run, 9)
+    run.font.color.rgb = RGBColor.from_string("0563C1")
+    run.underline = True
+    link.append(run._r)
+    paragraph._p.append(link)
 
 
 def clean_cell(v) -> str:
@@ -470,7 +482,8 @@ class Builder:
         public_ids = {str(e["id"]) for e in public_sources}
         evidence = [e for e in public_sources
                     if str(e.get("source", "")).startswith(("https://", "http://"))]
-        excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")]
+        excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")
+                    and e.get("type") not in DOMESTIC_PLAN_TYPES]
         attachments = c.get("attachments") or []
         appendix_data = evidence or excerpts or attachments
         headings = ["个人陈述"]
@@ -733,12 +746,13 @@ class Builder:
         if evidence:
             self.H("附录一：培养方案及课程信息来源", 2)
             for item in evidence:
-                details = [item.get(k) for k in ("id", "school", "year_or_version", "locator")]
+                details = [item.get(k) for k in ("school", "year_or_version", "locator")]
                 number = table_refs.get(str(item.get("id")))
-                label = "，".join(str(value) for value in (details[1:] if number else details) if value)
+                label = "，".join(str(value) for value in details if value)
                 if number:
                     label = f"〔{number}〕" + label
-                self.P(f"{label}\n{item['source']}", indent=False, size=9)
+                source_line = self.P(label + "　" if label else "", indent=False, size=9)
+                add_source_link(source_line, item["source"])
         if excerpts:
             self.H("附录二：课程描述原文", 2)
             for item in excerpts:
