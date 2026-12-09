@@ -65,6 +65,59 @@ def add_source_link(paragraph, url: str, label: str = "查看官方原文"):
     paragraph._p.append(link)
 
 
+_STATEMENT_LABELS = (
+    "一、项目学科归属",
+    "二、学习经历与主要内容",
+    "三、与国内培养方案的对照",
+)
+_STATEMENT_POINT = re.compile(
+    r"^(?:([一二三])[、．.]|([1-3])[.．、])\s*[^。．.：:]{1,32}[。．.：:]\s*(.*)$"
+)
+_STATEMENT_SIGNOFF = re.compile(
+    r"^(?:此致|敬礼)[！!。]?$|"
+    r"^(?:申请人\s*(?:[（(]签名[)）]|签名)?|签名|日期)\s*[:：]?\s*"
+    r"(?:[＿_\s]*|\d{4}(?:年|[-/])\d{1,2}(?:月|[-/])\d{1,2}日?)$|"
+    r"^(?:[【\[]日期[】\]]|\d{4}(?:年|[-/])\d{1,2}(?:月|[-/])\d{1,2}日?)$"
+)
+
+
+def statement_lines(statement: str, credit_unit: str | None = None):
+    """Canonicalize letter presentation; do not infer application facts."""
+    lines = [line.strip() for line in statement.splitlines() if line.strip()]
+    while lines and _STATEMENT_SIGNOFF.fullmatch(lines[-1]):
+        lines.pop()
+    result = [("fixed", "尊敬的教育部留学服务中心老师："), ("fixed", "您好！")]
+    if lines and (lines[0].startswith("尊敬") or lines[0].startswith("您好")):
+        lines[0] = re.sub(r"^尊敬的?[^：:]*[：:，,]\s*", "", lines[0])
+        lines[0] = re.sub(r"^您好[！!。！：:，,]?\s*", "", lines[0])
+        if not lines[0]:
+            lines.pop(0)
+    first = True
+    for line in lines:
+        if credit_unit == "SCQF":
+            line = re.sub(r"(?<=\d)\s*(?:个)?英国学分", " SCQF 学分", line)
+        line = re.sub(r"(?<=[。；！])\s*(?=恳请)", "\n", line)
+        for part in line.splitlines():
+            if part in _STATEMENT_LABELS:
+                result.append(("point", part))
+                first = False
+                continue
+            match = _STATEMENT_POINT.fullmatch(part)
+            if match:
+                i = "一二三".index(match[1]) if match[1] else int(match[2]) - 1
+                result.append(("point", _STATEMENT_LABELS[i]))
+                if match[3]:
+                    result.append(("body", match[3]))
+            elif first:
+                part = re.sub(r"^您好[！!。：:，,]?\s*", "", part)
+                if part:
+                    result.append(("body", part))
+            else:
+                result.append(("body", part))
+            first = False
+    return result + [("fixed", "此致"), ("fixed", "敬礼！")]
+
+
 def clean_cell(v) -> str:
     s = str(v if v is not None else "—")
     # never print internal grades
@@ -522,21 +575,8 @@ class Builder:
         self.H(numbered["个人陈述"], new_page=True)
         stmt = c.get("personal_statement")
         if stmt:
-            for para in stmt.strip().split("\n"):
-                line = para.strip()
-                if not line:
-                    continue
-                # 正文若已含签名行，跳过，避免与下方统一签名块重复
-                if line.startswith("申请人（签名）") or (
-                    line.startswith("20") and "年" in line and "月" in line and len(line) <= 14
-                ):
-                    continue
-                self.P(
-                    line,
-                    indent=not line.startswith(
-                        ("1.", "2.", "3.", "此致", "申请人", "恳请", "尊敬", "您好")
-                    ),
-                )
+            for kind, line in statement_lines(str(stmt), f.get("credit_unit")):
+                self.P(line, indent=kind == "body", bold=kind == "point")
         else:
             self.P("（请在 case.yaml 的 personal_statement 字段按 templates.md 填写）", indent=False)
         signature = self.P("申请人签名：＿＿＿＿＿＿＿＿", indent=False, align=WD_ALIGN_PARAGRAPH.RIGHT)
