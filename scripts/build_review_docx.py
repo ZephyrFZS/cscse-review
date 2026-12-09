@@ -39,6 +39,8 @@ from case_validate import (
     TRANSCRIPT_TYPES,
     extract_docx_text,
     course_key,
+    compute_credit_stats,
+    is_thesis_record,
     verified_domestic_course_entry,
     supported_columns,
     display_courses,
@@ -117,6 +119,41 @@ def _word_source_evidence(case: dict, mappings: list, modules: list) -> list[dic
                 or (key in domestic and kind in DOMESTIC_PLAN_TYPES)):
             result.append(item)
     return result
+
+
+def _course_credit_summary(case, taught, thesis, unit):
+    originals = {}
+    source = case.get("courses") or []
+    if not source:
+        return ""
+    for original in source:
+        if isinstance(original, dict):
+            originals.setdefault(course_key(original), original)
+    def keyed(rows):
+        return [originals[course_key(r)] for r in rows if course_key(r) in originals]
+    def stats(rows):
+        return compute_credit_stats({"courses": rows})
+    def number(n):
+        return f"{n:g}" + (f" {unit} 学分" if unit != "—" else " 学分")
+    a = stats(keyed(taught))
+    b = stats(keyed(thesis))
+    total = stats(source)
+    if "sum" not in a or "sum" not in total or (thesis and "sum" not in b):
+        return ""
+    if abs(a["sum"] + b.get("sum", 0) - total["sum"]) > 1e-6:
+        return ""
+    pieces = ["授课表小计 " + number(a["sum"])]
+    if thesis:
+        pieces.append("学位论文另计 " + number(b["sum"]) + "，见「实践与研究环节」")
+    pieces.append("原校学分合计 " + number(total["sum"]))
+    transfer = total.get("transfer_sum", 0)
+    if transfer:
+        names = list(dict.fromkeys(str(r.get("transfer_source_school") or "").strip() for r in source
+                                  if isinstance(r, dict) and (r.get("transfer") or r.get("is_transfer"))
+                                  and str(r.get("transfer_source_school") or "").strip()))
+        origin = "（来源：" + "、".join(names) + "）" if names else ""
+        pieces.append("其中计入转学分 " + number(transfer) + origin + "，已包含在合计内，不重复计算")
+    return "学分合计：" + "；".join(pieces) + "。"
 
 
 def _short_foreign_school(foreign: dict) -> str:
@@ -359,6 +396,9 @@ class Builder:
         mappings = display_courses(c)
         modules = c.get("modules") or []
         level = normalize_level(c.get("degree_level", ""))
+        thesis = [row for row in mappings if is_thesis_record(row)] if level in {"本科", "硕士"} else []
+        if thesis:
+            mappings = [row for row in mappings if not is_thesis_record(row)]
 
         if self.draft:
             self.H("【草稿 · 校验未通过 · 不得作为正式提交件】", 0)
@@ -549,6 +589,20 @@ class Builder:
             )
         if mappings:
             self.H(numbered["课程对比"])
+            plans = []
+            all_evidence = {str(e.get("id")): e for e in c.get("evidence") or [] if isinstance(e, dict)}
+            for school in domestic:
+                official = next((all_evidence[str(eid)] for eid in school.get("evidence_ids") or []
+                                 if str(eid) in public_ids and str(eid) in all_evidence
+                                 and all_evidence[str(eid)].get("type") in DOMESTIC_PLAN_TYPES), {})
+                name = str(school.get("name") or "").strip()
+                title = str(school.get("plan_title") or official.get("title") or official.get("name") or "").strip().strip("《》")
+                version = str(school.get("year_or_version") or school.get("version") or school.get("plan_year")
+                              or official.get("year_or_version") or "").strip()
+                if name and title and (official or self.draft):
+                    plans.append(name + "《" + title + "》" + (f"（{version}）" if version else ""))
+            if plans:
+                self.P("说明：国内对照课程取自" + "、".join(plans) + "。", indent=False, size=9)
             note = c.get("course_table_note", "")
             if note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(note))):
                 self.P(note, indent=False, size=9)
@@ -640,14 +694,19 @@ class Builder:
                 for eid, number in table_refs.items():
                     source = refs_by_id[eid]
                     school = str(source.get("school") or source.get("university") or "").strip()
-                    title = str(source.get("title") or source.get("name") or "培养方案").strip()
+                    school_record = next((d for d in domestic if d.get("name") == school), {})
+                    title = str(source.get("title") or source.get("name") or school_record.get("plan_title")
+                                or "培养方案").strip()
                     locator = str(source.get("locator") or "").strip()
                     self.P(f"〔{number}〕" + "，".join(part for part in (school, title, locator) if part)
                            + "。完整链接见附录一。", indent=False, size=8.5)
             self.P("「—」表示在所列培养方案中未列可核的相似课程。国内学分按来源列示，不作换算。",
                    indent=False, size=8.5)
+            credit_summary = _course_credit_summary(c, mappings, thesis, unit)
+            if credit_summary:
+                self.P(credit_summary, indent=False, size=9.5)
             credit_note = c.get("credit_note", "")
-            if credit_note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(credit_note))):
+            if not credit_summary and credit_note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(credit_note))):
                 self.P(credit_note, indent=False, size=9.5)
 
         if subsections:

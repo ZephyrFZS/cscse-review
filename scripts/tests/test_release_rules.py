@@ -174,6 +174,29 @@ class ReleaseRules(unittest.TestCase):
         self.assertLess(table.rows[0].cells[0].width.cm, 1)
         self.assertGreater(table.rows[0].cells[4].width.cm, 8)
 
+    def test_thesis_credit_is_separate_and_transfer_is_included_not_added_twice(self):
+        from build_review_docx import Builder
+        case = {"degree_level":"硕士", "foreign":{"credit_unit":"SCQF"},
+                "applicant":{"name_zh":"合成测试"},
+                "courses":[{"code":"C1","title_en":"Research Methods","credits":20},
+                           {"code":"C2","title_en":"Applied Politics","credits":20},
+                           {"code":"T1","title_en":"Dissertation (MSc)","credits":60}]}
+        def extract():
+            d=Builder(case,{},draft=True).build()
+            t=next(t for t in d.tables if t.rows[0].cells[0].text=="序号")
+            return t,"\n".join(p.text for p in d.paragraphs)
+        t, text=extract()
+        self.assertEqual(len(t.rows),3)
+        self.assertNotIn("原校学分", [c.text for c in t.rows[0].cells])
+        for expected in ("每门课程均为 20 SCQF", "授课表小计 40 SCQF", "学位论文另计 60 SCQF",
+                         "原校学分合计 100 SCQF"):
+            self.assertIn(expected,text)
+        self.assertNotIn("其中计入转学分",text)
+        case["courses"][1].update(transfer=True,transfer_source_school="测试来源大学")
+        _, text=extract()
+        self.assertIn("其中计入转学分 20 SCQF 学分（来源：测试来源大学）",text)
+        self.assertIn("原校学分合计 100 SCQF",text)
+
     def test_taught_coverage_can_be_on_separate_rows(self):
         from unittest.mock import patch
         case = copy.deepcopy(self.case)

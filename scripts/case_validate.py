@@ -295,6 +295,18 @@ def verified_domestic_course_entry(plan, course):
     return result
 
 
+def is_thesis_record(row):
+    """Recognise thesis records without mistaking thesis methods or project courses for theses."""
+    record = str(row.get("record_kind") or "").strip().casefold()
+    if record in {"dissertation", "thesis", "degree_thesis", "学位论文"}:
+        return True
+    titles = (row.get("title_en"), row.get("title"), row.get("title_zh"))
+    return any(re.fullmatch(
+        r"(?:(?:master.?s|doctoral|undergraduate|degree)\s+)?(?:dissertation|thesis)(?:\s*\([^)]*\))?|"
+        r"(?:本科|学士|硕士|博士|研究生)?(?:毕业|学位)论文",
+        str(title or "").strip(), re.I) for title in titles)
+
+
 def supported_columns(case, row, by_id=None):
     """Return publishable cells and specific reasons for rejected cells."""
     by_id = _evidence_index(case) if by_id is None else by_id
@@ -305,15 +317,7 @@ def supported_columns(case, row, by_id=None):
     code = str(row.get("code") or "")
     original = next((c for c in case.get("courses") or []
                      if isinstance(c, dict) and course_key(c) == course_key(row)), {})
-    record = str(original.get("record_kind") or row.get("record_kind") or "").strip().casefold()
-    title = str(original.get("title_en") or original.get("title") or row.get("title_en") or row.get("title") or "").strip()
-    thesis_record = record in {"dissertation", "thesis", "degree_thesis", "学位论文"}
-    thesis_title = re.fullmatch(
-        r"(?:(?:master.?s|doctoral|undergraduate|degree)\s+)?(?:dissertation|thesis)(?:\s*\([^)]*\))?",
-        title,
-        re.I,
-    )
-    if (thesis_record or thesis_title) and mapping_effective_domestics(row):
+    if (is_thesis_record(original) or is_thesis_record(row)) and mapping_effective_domestics(row):
         return {}, [f"research_component: 学位论文仅作培养环节，保留原记录和学分，不计课程对应 ({code})"]
     transfer = (original.get("transfer") or original.get("is_transfer")
                 or row.get("record_kind") in {"transfer", "block_credit"}
