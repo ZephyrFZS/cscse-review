@@ -102,6 +102,18 @@ class ReleaseRules(unittest.TestCase):
         self.row["column_reviews"]["0"]["domestic_quote"] = self.row["domestic_0"]
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
 
+    def test_dissertation_stays_in_original_credits_not_course_matches(self):
+        before = compute_credit_stats(self.case)
+        n, m = compute_nm(self.case)
+        self.case["courses"][0]["title_en"] = "Dissertation (MSc/Dip International Relations)"
+        cells, errors = supported_columns(self.case, self.row)
+        self.assertFalse(cells)
+        self.assertIn("research_component", errors[0])
+        self.assertEqual(compute_nm(self.case), (n, m - 1))
+        self.assertEqual(compute_credit_stats(self.case), before)
+        self.case["courses"][0]["title_en"] = "Dissertation Research Methods"
+        self.assertTrue(supported_columns(self.case, self.row)[0])
+
     def test_q06_catalogue_and_other_course_quote_are_not_course_content(self):
         ev = next(item for item in self.case["evidence"] if item["id"] == "E10")
         course = "博弈论导论"

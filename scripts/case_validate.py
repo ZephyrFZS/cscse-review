@@ -275,6 +275,16 @@ def supported_columns(case, row, by_id=None):
     code = str(row.get("code") or "")
     original = next((c for c in case.get("courses") or []
                      if isinstance(c, dict) and course_key(c) == course_key(row)), {})
+    record = str(original.get("record_kind") or row.get("record_kind") or "").strip().casefold()
+    title = str(original.get("title_en") or original.get("title") or row.get("title_en") or row.get("title") or "").strip()
+    thesis_record = record in {"dissertation", "thesis", "degree_thesis", "学位论文"}
+    thesis_title = re.fullmatch(
+        r"(?:(?:master.?s|doctoral|undergraduate|degree)\s+)?(?:dissertation|thesis)(?:\s*\([^)]*\))?",
+        title,
+        re.I,
+    )
+    if (thesis_record or thesis_title) and mapping_effective_domestics(row):
+        return {}, [f"research_component: 学位论文仅作培养环节，保留原记录和学分，不计课程对应 ({code})"]
     transfer = (original.get("transfer") or original.get("is_transfer")
                 or row.get("record_kind") in {"transfer", "block_credit"}
                 or any(word in str(row.get("mode", "")).lower()
