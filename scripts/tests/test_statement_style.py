@@ -51,6 +51,12 @@ class StatementStyle(TestCase):
         case["personal_statement"] = "一、项目学科归属\n示例项目。\n二、学习经历与主要内容\n示例课程。\n三、与国内培养方案的对照\n与国内学科相近。"
         issues = statement_structure_issues(case)
         self.assertTrue(any("statement_anchor" in x for x in issues), issues)
+        schools = "、".join(s["name"] + s["statement_programme"] for s in case["domestic"])
+        intro = case["personal_statement"].rsplit("\n", 1)[0] + "\n"
+        case["personal_statement"] = intro + f"与{schools}的培养方案比较，核心课程设置较为相近。具体对应见下表。"
+        self.assertEqual(statement_structure_issues(case), [])
+        case["personal_statement"] = intro + f"列出{schools}的培养方案。具体对应见下表。"
+        self.assertTrue(any("statement_comparison" in x for x in statement_structure_issues(case)))
 
     def test_schema3_no_silent_goal_section_omission(self):
         from case_validate import REQUIRED_GOAL_LABELS, goal_output_issues
@@ -58,6 +64,10 @@ class StatementStyle(TestCase):
         self.assertTrue(goal_output_issues(case))
         case["goal_comparison"] = [[name, "核实内容", "—"] for name in REQUIRED_GOAL_LABELS]
         case["goal_summary"] = "对比可见，有据主题相近。"
+        self.assertEqual(goal_output_issues(case), [])
+        case["goal_summary"] = "两校均设专业课。甲校实行两年学制，乙校实行三年学制。"
+        self.assertTrue(any("goal_conclusion" in e for e in goal_output_issues(case)))
+        case["goal_summary"] += "因此，两校的培养目标与研究方向在核心议题上相近。"
         self.assertEqual(goal_output_issues(case), [])
         case["goal_comparison"].append(case["goal_comparison"][0])
         self.assertTrue(goal_output_issues(case))

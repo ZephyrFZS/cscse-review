@@ -444,6 +444,8 @@ def supported_columns(case, row, by_id=None):
     return cells, problems
 
 
+COMPARISON_RESULT = re.compile(r"相似|相近|接近|相同|一致|重合|共同|可比|相关性|可找到|可对应|有对应|匹配度|相当|相仿|共通|未能核实|不足以判断|证据不足|无法判断|不能判断|尚不能确认|不宜认定|不具可比性")
+
 STATEMENT_HEADINGS = ("一、项目学科归属", "二、学习经历与主要内容", "三、与国内培养方案的对照")
 
 
@@ -484,9 +486,10 @@ def statement_structure_issues(case):
         if not programme:
             errs.append(f"statement_programme: {name} 缺官方培养方案中的具体专业或方向名称")
             continue
-        if not any(name and name in clause and programme in clause and
-                   any(title in clause for title in topics[n]) for clause in clauses):
-            errs.append(f"statement_anchor: 第三段须单独写明 {name}、{programme} 和一项本校已核课程或培养环节")
+        if not any(name and name in clause and programme in clause for clause in clauses):
+            errs.append(f"statement_anchor: 第三段须写明 {name} 和官方专业或方向 {programme}")
+    if topics and not COMPARISON_RESULT.search(sections[2]):
+        errs.append("statement_comparison: 第三段须据已核对照概括相似程度，不必逐门列课程")
     return errs
 
 
@@ -498,8 +501,13 @@ def goal_output_issues(case):
     labels = [str(r[0]).strip() for r in rows if isinstance(r, (list, tuple)) and r]
     missing = [label for label in REQUIRED_GOAL_LABELS if labels.count(label) != 1]
     issues = ["goal_comparison: 六项须各有一行，缺失或重复：" + "、".join(missing)] if missing else []
-    if not str(case.get("goal_summary") or "").strip():
+    summary = str(case.get("goal_summary") or "").strip()
+    if not summary:
         issues.append("goal_comparison: 缺表后有据结语")
+    else:
+        sentences = [s.strip() for s in re.split(r"[。！？\n]+", summary) if s.strip()]
+        if not sentences or not COMPARISON_RESULT.search(sentences[-1]):
+            issues.append("goal_conclusion: 表后最后一句须明确说明有据的相似程度或证据边界")
     return issues
 
 

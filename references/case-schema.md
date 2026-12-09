@@ -79,7 +79,7 @@ missing: []
 
 * eligibility 记录 certificate_id、policy_id、checked_on（ISO 日期）、previous_review（true / false / null）和 history_source（用户答复或记录位置）。认证书证据记 issued_on、locator，与 applicant.cert_date 相同。review_policy 证据记实际打开的留服 HTTPS 原文、摘录和条款。资格由 eligibility_status 结合运行当天计算；旧 cert_within_12_months=true 单独无效。
 * 课程课描 evidence 记 role=course_content、course_code、excerpt、locator。转入行给 record_kind=block_credit 或 transfer；用原校书证或正式抵免逐课明细（type=transcript 或 transfer_detail，role=prior_study_record），与原校课描用同一个 source_course（原校、学年、原课号或原名）绑定。获得学分的个人证明和 RPL 政策分别记录。原修明细是内容依据，勿将其学分再次加到 courses。
-* schema 3：有已核课程或培养环节的国内学校，记录 domestic[].statement_programme（用该校官方方案中的具体专业或专业方向）。personal_statement 第三段逐校对应同一条已核课程或培养环节。生成器不自动填事实。
+* schema 3：有已核课程或培养环节的国内学校，记录 domestic[].statement_programme（用该校官方方案中的具体专业或专业方向）。personal_statement 第三段点名每校及其具体专业/方向，用已核对照概括相似度，不强制逐课列举或各自成句。生成器不自动填事实。
 * 新案 schema_version: "3"：正式国内方案证据填写 student_scope=domestic_students 或 mixed，附 student_scope_locator。mixed 中每门可计课另在 domestic_course_titles 中填写 domestic_eligible: true 和 scope_locator；停开填 offered: false。外国学生专版、适用对象未核实的方案不得用于覆盖。旧案允许缺这些字段，但明确不适用的旧案不计覆盖。
 * 国内方案记录 access=original 或 verified_copy，后者须有 original_source。记录 source、year_or_version、applicability、excerpt 和 locator。只能看到索引则 access=index、status=unverified。逐校课程条目仍须 AI 读原文核对。
 * 有效单元格保留 domestic_evidence_ids，另写 column_reviews，如 `{"0":{"kind":"course","strength":"中","overlap":"双方均覆盖事务隔离级别，国内课另含分布式提交"}}`。overlap 应写双方证据的实际比较。逐校仅课程级进入课程表。仅环节或方向相关的单元格写「—」，环节能力另记 modules / goal_comparison。强/中行须至少有一校满足条件。更新方案后重算 N/M 及 B。
@@ -166,7 +166,7 @@ A/B 各自保存真实 user_reply 原话、at 和可在该会话定位的 reques
 - `courses[]` 保留原始课程顺序、名称、真实课号（如有）、学分；`mappings[]` 用同一真实课号关联。无课号时留空，以同一原文名称（`title_en` 或 `title` 或 `title_zh`）关联；证据用 `course_name` 写该原名，禁止制造代码。N/M 和 Word 使用同一原始身份。
 - 课程说明写 `mappings[].desc`（可与 `courses[].desc` 同源）：**只写已核或成绩单可见的教学主题（中文为主）**。国内无对应时格内写「—」，**不要**在 `desc` 写「不作对应 / 不勉强 / 缺课描故…」；缺口记 `missing[]` 或 `02_过程资料` 笔记。有对应必须写真实重合主题，不用翻译课名冒充内容。
 - 环节表 `modules[]` 使用 `name`、`source`、`desc`、`domestic_0` / `domestic_1`；`desc` 同为环节内容说明，禁止评测元数据（如「合成摘要题」）与操作备注。`source` 为简短出处与定位。**本/硕 `modules` 不单独成 Word 章**（并入目标表「实践与研究环节」）；仅博士渲染「培养环节对照」。
-- `goal_comparison` 是逐行列表，每行为 `[对比项, 国外内容, 国内A, 国内B]`，不是字典。正式稿 **MUST** 含 6 项标签：开设单位、培养目标、专业方向、学分与学制、核心课程领域、实践与研究环节（禁止「项目/层次/学科归属/核心训练」替代）。`goal_summary` 基于表内证据归纳培养目标、专业方向及核心课程领域的相似点，简述重要差异（中文）；禁止「课名层面线索」「保留为—」等评审句。
+- `goal_comparison` 是逐行列表，每行为 `[对比项, 国外内容, 国内A, 国内B]`，不是字典。正式稿 **MUST** 含 6 项标签：开设单位、培养目标、专业方向、学分与学制、核心课程领域、实践与研究环节（禁止「项目/层次/学科归属/核心训练」替代）。`goal_summary` 基于表内证据归纳培养目标、专业方向及核心课程领域的相似点，简述重要差异，末句明确得出相似程度及其范围（中文）；禁止「课名层面线索」「保留为—」等评审句。
 - `personal_statement` 为对外申请书（三点式），禁止过程语与合成评测口吻；**本硕同骨架同密度**（含授予年月、归属培养要点、N/学分与方向、点名有据主题）；博士侧重研究与环节；**无转学分则不写转学分句**，禁止「无转学分」类否定表述。
 - `attachments[]` 用 `{name, path, url, supports, required}`；path 相对材料包根；必要附件标 required=true，缺失时整包不通过。不能把网页链接标成已取得文件。
 - 输出文件相对路径统一从 case 所在材料包根解析（case 在 02_过程资料 时取上级）。不随运行目录改变。
