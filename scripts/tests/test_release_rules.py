@@ -201,7 +201,7 @@ class ReleaseRules(unittest.TestCase):
         self.assertIn("其中计入转学分 20 SCQF 学分（来源：测试来源大学）",text)
         self.assertIn("原校学分合计 100 SCQF",text)
 
-    def test_goal_section_has_own_page_and_summary_precedes_table(self):
+    def test_goal_section_has_own_page_and_summary_follows_table(self):
         from build_review_docx import Builder
         from docx.oxml.ns import qn
         case = copy.deepcopy(self.case)
@@ -209,8 +209,9 @@ class ReleaseRules(unittest.TestCase):
         doc = Builder(case, {}, draft=True).build()
         goal = next(p for p in doc.paragraphs if p.text.endswith("培养目标与研究方向对比") and p.style.name == "Heading 1")
         self.assertTrue(goal.paragraph_format.page_break_before)
-        p = next(p for p in doc.paragraphs if p.text == case["goal_summary"])
-        self.assertEqual(p._p.getnext().tag, qn("w:tbl"))
+        p = next(p for p in doc.paragraphs if p.text == "对比可见，" + case["goal_summary"])
+        self.assertEqual(p._p.getprevious().tag, qn("w:tbl"))
+        self.assertTrue(p.paragraph_format.keep_together)
         markers = [p for p in doc.paragraphs if p._p.xpath("./w:pPr/w:sectPr")]
         self.assertEqual(len(markers), 1)
         self.assertFalse(markers[0].paragraph_format.page_break_before)

@@ -388,6 +388,7 @@ class Builder:
 
         if widths and len(widths) == len(headers):
             _set_table_fixed_layout(t, widths)
+        return t
 
     def build(self) -> Document:
         c = self.case
@@ -527,8 +528,6 @@ class Builder:
                         for d in domestic if d.get("name") and (d.get("version") or d.get("plan_year"))]
             if versions:
                 self.P("对照方案版本：" + "、".join(versions), indent=False, size=9)
-            if c.get("goal_summary"):
-                self.P(c["goal_summary"], indent=False, size=10)
             headers = goal_comparison_headers(c)
             # 行首「对比项」列与表头对齐；若行内误带旧表头文案则仍按列位置渲染
             n_content = max(1, len(headers) - 1)
@@ -544,7 +543,7 @@ class Builder:
                 elif len(cells) > len(headers):
                     cells = cells[: len(headers)]
                 normalized.append(cells)
-            self.table(
+            goal_table = self.table(
                 headers,
                 normalized,
                 widths=goal_widths,
@@ -552,6 +551,16 @@ class Builder:
                 center_cols={0},
                 narrow_cols={0},
             )
+            summary = " ".join(str(c.get("goal_summary") or "").split())
+            if summary:
+                if not summary.startswith("对比可见"):
+                    summary = "对比可见，" + summary
+                for cell in goal_table.rows[-1].cells:
+                    for para in cell.paragraphs:
+                        para.paragraph_format.keep_with_next = True
+                conclusion = self.P(summary, indent=False, size=10)
+                conclusion.paragraph_format.keep_together = True
+                conclusion.paragraph_format.space_before = Pt(3)
         if mappings or modules_section:
             new = self.doc.add_section(WD_SECTION_START.NEW_PAGE)
             # The last portrait paragraph is a section marker, not another content page.
@@ -611,14 +620,16 @@ class Builder:
                               or official.get("year_or_version") or "").strip()
                 if name and title and (official or self.draft):
                     plans.append(name + "《" + title + "》" + (f"（{version}）" if version else ""))
+            intro = []
             if plans:
-                self.P("说明：国内对照课程取自" + "、".join(plans) + "。", indent=False, size=9)
+                intro.append("国内对照课程取自" + "、".join(plans) + "。")
             if domestic:
-                self.P("表中「—」表示未在所列方案找到可核的相似课程；国内学分按原方案列示，不换算。",
-                       indent=False, size=8.5)
+                intro.append("「—」表示未查到可核的相似课程，国内学分按原方案列示，不换算。")
             note = c.get("course_table_note", "")
             if note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(note))):
-                self.P(note, indent=False, size=9)
+                note = " ".join(str(note).split())
+                if note:
+                    intro.append(note if note.endswith(("。", "！", "？", "；")) else note + "。")
             dnames = [d.get("name", f"高校{i+1}") for i, d in enumerate(domestic)]
             from decimal import Decimal, InvalidOperation
             originals = {course_key(r): r for r in c.get("courses") or [] if isinstance(r, dict)}
@@ -633,7 +644,7 @@ class Builder:
             suffix = (" " + unit + " 学分") if unit != "—" else " 原校学分"
             if uniform:
                 amount = format(values[0].normalize(), "f")
-                self.P("本表每门课程均为 " + amount + suffix + "。", indent=False, size=9)
+                intro.append("本表每门课程均为 " + amount + suffix + "。")
             headers = ["序号", "课号", "课程名称", "修读方式"]
             if not uniform:
                 headers.append("原校学分")
@@ -695,7 +706,9 @@ class Builder:
             compact = [0.85, 1.95, 3.1, 1.75] + ([] if uniform else [1.45])
             desc_width = 9.25 if uniform else 8.1
             if not uniform and unit != "—":
-                self.P("学分单位：" + unit + "（按原校记录，不换算）。", indent=False, size=9)
+                intro.append("原校学分单位为 " + unit + "，不换算。")
+            if intro:
+                self.P("说明：" + "".join(intro), indent=False, size=9)
             course_widths = compact + ([desc_width] + [(24.3 - sum(compact) - desc_width) / len(dnames)] * len(dnames)
                                        if dnames else [24.3 - sum(compact)])
             short_cols = {0, 1, 3} | (set() if uniform else {4})
