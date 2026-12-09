@@ -106,6 +106,27 @@ class ReleaseRules(unittest.TestCase):
         ev["applicability"] = old
         self.assertIn(0, supported_columns(self.case, self.row)[0])
 
+    def test_new_plan_requires_verified_domestic_student_scope(self):
+        ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        self.case["schema_version"] = "3"
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev.update(student_scope="international_only", student_scope_locator="适用范围原文")
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev.update(student_scope="domestic_students", applicability="限国内学生")
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+        ev["applicability"] = "2022级国际关系专业（留学生）"
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
+    def test_mixed_student_plan_needs_eligible_open_course(self):
+        ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        ev.update(student_scope="mixed", student_scope_locator="适用对象原文")
+        course = self.row["domestic_0"]
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev["domestic_course_titles"] = {course: {"domestic_eligible": True, "scope_locator": "第2页课程行"}}
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+        ev["domestic_course_titles"][course]["excerpt"] = "暂停开设"
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
     def test_course_listing_cannot_supply_themes(self):
         ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
         ev["excerpt"] = self.row["domestic_0"]

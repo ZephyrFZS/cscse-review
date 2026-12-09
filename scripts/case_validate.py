@@ -166,12 +166,36 @@ def eligibility_status(case, today=None):
     return "eligible"
 
 
-def _reviewed_plan(ev):
+def _plan_course_allowed(plan, course):
+    entries = plan.get("domestic_course_titles") or {}
+    entry = entries.get(course, {}) if isinstance(entries, dict) else {}
+    if not isinstance(entry, dict):
+        entry = {}
+    if entry.get("domestic_eligible") is False or entry.get("offered") is False:
+        return False
+    if plan.get("student_scope") == "mixed" and (
+        entry.get("domestic_eligible") is not True or not entry.get("scope_locator")
+    ):
+        return False
+    return not re.search(r"停开|暂停|不再开设|\bsuspend(?:ed)?\b|\bdiscontinued\b",
+                         str(entry.get("excerpt") or ""), re.IGNORECASE)
+
+
+def _reviewed_plan(ev, require_student_scope=False):
     if ev.get("access") not in {"original", "verified_copy"}:
         return False
     if ev["access"] == "verified_copy" and not ev.get("original_source"):
         return False
     applicability = str(ev.get("applicability") or "").strip()
+    scope = ev.get("student_scope")
+    if require_student_scope or scope is not None:
+        if scope not in {"domestic_students", "mixed"} or not ev.get("student_scope_locator"):
+            return False
+    if scope != "mixed" and re.search(
+        r"留学生(?:版|方案|项目)|(?:级|·|[（(])留学生|(?:面向|针对|适用于|限)外国(?:籍)?学生|international students? only",
+        applicability, re.IGNORECASE,
+    ):
+        return False
     if re.search(r"待核|未核实|未确认|无法确认|不能确认|仍待确认|适用性未知|仅作参考|仅作线索", applicability):
         return False
     return all(ev.get(k) for k in ("source", "excerpt", "locator", "year_or_version", "applicability"))
@@ -400,7 +424,8 @@ def supported_columns(case, row, by_id=None):
             reason = "column_review: 缺课程级主题比较，环节及方向另记"
         else:
             relevant = [e for e in plans if e.get("type") in DOMESTIC_PLAN_TYPES
-                        and e.get("status") == "verified" and _reviewed_plan(e) and school
+                        and e.get("status") == "verified" and _reviewed_plan(e, str(case.get("schema_version") or "") == "3")
+                        and _plan_course_allowed(e, value) and school
                         and _plan_covers_school(e, key=key, school=school, require_attribution=True)]
             if not relevant:
                 reason = "plan_scope: 缺该校实际核查过的适用方案原文或可靠副本"
@@ -804,7 +829,7 @@ def validate_case(
             et = (e.get("type") or "").strip()
             if not _evidence_has_source(e):
                 errs.append(f"evidence: verified 证据缺少 source（id={eid}）")
-            if et in DOMESTIC_PLAN_TYPES and not _reviewed_plan(e):
+            if et in DOMESTIC_PLAN_TYPES and not _reviewed_plan(e, str(case.get("schema_version") or "") == "3"):
                 errs.append(f"plan_scope: verified 方案须记录查阅范围、版本、摘录、定位和适用性 id={eid}")
             if et in FOREIGN_CONTENT_TYPES | DOMESTIC_PLAN_TYPES:
                 if not _evidence_locatable(e) and formal:
