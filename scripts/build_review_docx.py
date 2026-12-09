@@ -394,7 +394,11 @@ class Builder:
             _fill(t.rows[0].cells[i], h, header=True, col=i)
         for row in rows:
             table_row = t.add_row()
-            # Long content may continue across pages; a single tall row must not create a blank page.
+            # Keep ordinary course rows intact; unusually long entries may span pages.
+            if "课号" in headers and "主要内容" in headers and all(
+                len(str(value)) <= 450 and str(value).count("\n") <= 4 for value in row
+            ):
+                table_row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
             cells = table_row.cells
             for i, v in enumerate(row):
                 _fill(cells[i], str(v), header=False, col=i)
