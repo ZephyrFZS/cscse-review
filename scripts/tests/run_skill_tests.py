@@ -242,6 +242,7 @@ def main() -> int:
         ("d4_ug_2026", "2026" in corpus or "教高函〔2026〕" in corpus),
         ("e3_qs_link_only", "预存" in corpus and "QS" in corpus),
         ("f1_double_first_class", "双一流" in corpus and "985" in corpus),
+        ("f2_readable_official_plan_or_switch", all(term in corpus for term in ("招生简章、招生目录", "不能代替培养方案", "无法直接打开即换校", "不请用户下载"))),
         ("f2_default_two", "默认 2 所" in corpus or "默认 **2**" in corpus or "默认**2**所" in corpus),
         ("g_no_grade_in_final", ("不得出现" in corpus or "不得出现" in skill) and "强" in corpus),
         ("g2_nm", "只含强+中" in corpus or "强或中" in corpus),
