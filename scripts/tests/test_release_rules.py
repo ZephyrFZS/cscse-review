@@ -305,6 +305,12 @@ class ReleaseRules(unittest.TestCase):
             self.case["confirmations"]["target"]["confirmed"] = False
             self.assertTrue(any("target" in e for e in validate_case(self.case, purpose="prepare")))
 
+    def test_statement_names_actual_evidence_instead_of_generic_research_training(self):
+        self.case["personal_statement"] = "恳请结合修读课程和研究训练审核本次申请。"
+        self.assertTrue(any("statement_wording" in e for e in validate_case(self.case, purpose="prepare")))
+        self.case["personal_statement"] = "恳请贵中心结合本人修读的课程和学位论文，复核所学专业的学科归属。"
+        self.assertFalse(any("statement_wording" in e for e in validate_case(self.case, purpose="prepare")))
+
     def test_empty_manifest_and_required_attachment_cannot_pass(self):
         from case_validate import validate_delivery_files
         self.case["delivery_manifest"] = []

@@ -1060,6 +1060,8 @@ def validate_case(
                         errs.append(f"mapping_coverage: 两校须各有可核课程对应；{name}仅 {count}/{n_taught} 门，本例每校至少 {minimum} 门。换校复查；仍不足则仅出草稿")
             elif count_bilateral_domestic_rows(case) < 1:
                 errs.append("mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；或仅出草稿")
+    if full_final and "研究训练" in str(case.get("personal_statement") or ""):
+        errs.append("statement_wording: 个人陈述勿写「研究训练」，请根据证据具体写本人完成的学位论文、开题、调研或答辩。")
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)
     for label in ("personal_statement", "review_reason", "risk_summary"):
