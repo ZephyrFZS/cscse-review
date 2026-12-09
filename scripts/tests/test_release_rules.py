@@ -196,6 +196,39 @@ class ReleaseRules(unittest.TestCase):
         self.assertFalse(rows[0].get("code"))
         self.assertEqual(rows[0]["title_en"], row["title_en"])
 
+    def test_word_omits_internal_and_unreferenced_sources_from_both_appendices(self):
+        from build_review_docx import Builder
+
+        screening = {
+            "id": "SCREEN", "type": "other", "status": "verified",
+            "source": "https://example.edu/internal-list", "locator": "内部学校排序",
+            "excerpt": "只用于内部选校",
+        }
+        source = {
+            "id": "VISIBLE", "type": "programme", "status": "verified",
+            "source": "https://example.edu/official-training", "locator": "研究训练原文定位",
+            "excerpt": "研究者接受研究设计和论文评审。",
+        }
+        hidden_even_when_referenced = dict(
+            source, id="HIDDEN", audience="internal", locator="内部排除轨迹",
+            excerpt="只在过程资料保存", source="https://example.edu/internal-review",
+        )
+        unused = dict(source, id="UNUSED", source="https://example.edu/unused")
+        self.case["evidence"] += [screening, source, hidden_even_when_referenced, unused]
+        self.case["domestic"][0].setdefault("evidence_ids", []).append("SCREEN")
+        self.case["degree_level"] = "博士"
+        self.case["modules"] = [{"name": "研究训练", "desc": "原样保留研究记录。",
+            "source": "SCREEN、VISIBLE、HIDDEN", "evidence_ids": ["SCREEN", "VISIBLE", "HIDDEN"]}]
+        doc = Builder(self.case, {}, draft=True).build()
+        all_text = "\n".join([p.text for p in doc.paragraphs] +
+                             [c.text for t in doc.tables for row in t.rows for c in row.cells])
+        for msg in ("SCREEN", "HIDDEN", "UNUSED", "内部学校排序", "只用于内部选校",
+                    "https://example.edu/internal-review", "https://example.edu/unused"):
+            self.assertNotIn(msg, all_text)
+        for msg in ("VISIBLE", "https://example.edu/official-training",
+                    "研究训练原文定位", "研究者接受研究设计和论文评审。"):
+            self.assertIn(msg, all_text)
+
     def test_required_render_fields(self):
         self.case["modules"] = [{"title": "论文"}]
         self.assertTrue(any("modules:" in e for e in validate_case(self.case, purpose="prepare")))

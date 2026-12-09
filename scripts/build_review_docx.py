@@ -31,6 +31,11 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 from case_validate import (
+    CATALOGUE_TYPES,
+    CERT_TYPES,
+    DOMESTIC_PLAN_TYPES,
+    FOREIGN_CONTENT_TYPES,
+    TRANSCRIPT_TYPES,
     extract_docx_text,
     supported_columns,
     display_courses,
@@ -48,6 +53,67 @@ def clean_cell(v) -> str:
     for bad in ("（强）", "(强)", "（中）", "(中)", "（弱）", "(弱)", "强：", "中：", "弱："):
         s = s.replace(bad, "")
     return s.strip() or "—"
+
+
+_INTERNAL_EVIDENCE_KINDS = {
+    "internal", "school_selection", "ranking", "school_ranking",
+    "shortlist", "dual_first_class", "search_log", "excluded_option",
+}
+_WORD_SUBSTANTIVE_TYPES = (
+    CATALOGUE_TYPES | CERT_TYPES | DOMESTIC_PLAN_TYPES | FOREIGN_CONTENT_TYPES | TRANSCRIPT_TYPES |
+    {"programme", "program", "review_policy", "research_proof", "研究证明", "thesis", "论文",
+     "degree_certificate", "award_record", "transfer_detail", "transcript_detail"}
+)
+
+
+def _refs(value) -> set[str]:
+    if not isinstance(value, (list, tuple)):
+        return set()
+    return {str(item).strip() for item in value if item and str(item).strip()}
+
+
+def _word_source_evidence(case: dict, mappings: list, modules: list) -> list[dict]:
+    """Export only verified, substantively referenced evidence; retain screening evidence in case data."""
+    direct = set()
+    for key in ("catalogue_evidence_id",):
+        if case.get(key):
+            direct.add(str(case[key]))
+    for key in ("policy_id", "certificate_id"):
+        if (case.get("eligibility") or {}).get(key):
+            direct.add(str(case["eligibility"][key]))
+    if (case.get("applicant") or {}).get("award_evidence_id"):
+        direct.add(str(case["applicant"]["award_evidence_id"]))
+    direct |= _refs((case.get("foreign") or {}).get("evidence_ids"))
+    for fact in case.get("facts") or []:
+        if isinstance(fact, dict):
+            direct |= _refs(fact.get("evidence_ids"))
+    for module in modules:
+        if isinstance(module, dict):
+            direct |= _refs(module.get("evidence_ids"))
+    for row in mappings:
+        direct |= _refs(row.get("evidence_ids"))
+        selected = row.get("domestic_evidence_ids") or {}
+        for i in supported_columns(case, row)[0]:
+            direct |= _refs(selected.get(str(i), selected.get(i)))
+    domestic = set()
+    if case.get("goal_comparison"):
+        for school in case.get("domestic") or []:
+            if isinstance(school, dict):
+                domestic |= _refs(school.get("evidence_ids"))
+    result = []
+    for item in case.get("evidence") or []:
+        if not isinstance(item, dict) or item.get("status") != "verified" or not item.get("id"):
+            continue
+        key = str(item["id"])
+        kind = str(item.get("type") or "").strip()
+        role = str(item.get("role") or "").strip().lower()
+        audience = str(item.get("audience") or "").strip().lower()
+        if audience in {"internal", "reviewer_only", "process_only"} or role in _INTERNAL_EVIDENCE_KINDS or kind in _INTERNAL_EVIDENCE_KINDS:
+            continue
+        if ((key in direct and (kind in _WORD_SUBSTANTIVE_TYPES or role == "claim_support"))
+                or (key in domestic and kind in DOMESTIC_PLAN_TYPES)):
+            result.append(item)
+    return result
 
 
 def _short_foreign_school(foreign: dict) -> str:
@@ -352,13 +418,14 @@ class Builder:
         self.doc.add_paragraph()
         self.H("目　录", 0)
         goal_rows = c.get("goal_comparison") or []
-        evidence = [e for e in c.get("evidence") or []
-                    if isinstance(e, dict) and e.get("status") == "verified"
-                    and str(e.get("source", "")).startswith(("https://", "http://"))]
-        excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")]
-        attachments = c.get("attachments") or []
         # 本/硕对齐示范 Word：不出「培养环节对照」章；博士才渲染 modules。
         modules_section = modules if level == "博士" else []
+        public_sources = _word_source_evidence(c, mappings, modules_section)
+        public_ids = {str(e["id"]) for e in public_sources}
+        evidence = [e for e in public_sources
+                    if str(e.get("source", "")).startswith(("https://", "http://"))]
+        excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")]
+        attachments = c.get("attachments") or []
         appendix_data = evidence or excerpts or attachments
         headings = ["个人陈述"]
         for name, data in (
@@ -456,7 +523,8 @@ class Builder:
                 row = [
                     i,
                     clean_cell(m.get("name", "")),
-                    clean_cell(m.get("source", "")),
+                    clean_cell("、".join(str(eid) for eid in m["evidence_ids"] if str(eid) in public_ids)
+                               if isinstance(m.get("evidence_ids"), list) else m.get("source", "")),
                     clean_cell(m.get("desc", "")),
                 ]
                 for j, _ in enumerate(domestic):
@@ -515,7 +583,7 @@ class Builder:
                         decisions = m.get("column_reviews") or {}
                         review = decisions.get(str(j), decisions.get(j, {}))
                         refs = m.get("domestic_evidence_ids") or {}
-                        ids = refs.get(str(j), refs.get(j, []))
+                        ids = [eid for eid in refs.get(str(j), refs.get(j, [])) if str(eid) in public_ids]
                         label += "\n" + review["overlap"]
                         if ids:
                             label += "（见 " + "、".join(map(str, ids)) + "）"

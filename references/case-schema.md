@@ -150,7 +150,7 @@ confirmations:
 
 可省略未知授予年份。确需写入时，applicant.award_evidence_id 指向本人书证中的授予日期证据，填 type=degree_certificate、award_record 或确有该字段的 certificate/transcript；用 awarded_on、摘录和定位记录。认证出具日、项目或课程年份、编号不能代替。正反核对所有对外文件中新出现的个人事实。
 
-每条有效 column_reviews 记录 domestic_quote，从实际核查过的对应课程证据 excerpt 中选出支持具体重合主题的短句。课名表只用来证明课程设置；不要复制课名进摘录并称其为课描。逐校人工语义判断不可省。
+每条有效 column_reviews 记录 domestic_quote，从实际核查过的对应课程证据 excerpt 中选出支持具体重合主题的短句。课名表只用来证明课程设置；不要复制课名进摘录并称其为课描。逐校人工语义判断不可省。 仅用于筛选学校、排名、双一流名单或排除记录的证据标 audience=internal，继续保留在过程案例中。对外 Word 只渲染实际调用的事实、目录、培养方案、课程与环节证据；把明确的论据引用写在 evidence_ids 等既有字段，避免只贴链接。
 
 同一国内来源覆盖多门课时，在该证据的 domestic_course_excerpts 中按确切课名记录 locator 与 excerpt，两者必须定位至对应课程的教学内容。逐格 domestic_quote 必须来自该课程的摘录，不能借用同文件的其他课程；培养方案只列课名或无法核实这个课的内容时，标方向参考，不计课程对应。方案当前适用性未核实时，在现有 applicability 字段写「待核：版本适用性」，不要标 verified；同校的课级证据也不得被提升为正式证据。仅记录发布年份或有招生计划，不证明旧版课程仍适用。旧案新增或更换这类证据后，重新取得确认点 B。
 
