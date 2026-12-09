@@ -373,7 +373,11 @@ def main() -> int:
             if expect == "pass":
                 detail = "OK" if success else "; ".join(gate_errs)
             else:
-                detail = ("caught: " + "; ".join(gate_errs)) if success else "EXPECTED_FAIL but artifact passed"
+                expected = str(case.get("expect_error") or "").strip()
+                if expected and not any(expected in err for err in gate_errs):
+                    success = False
+                detail = ("caught: " + "; ".join(gate_errs)) if success else (
+                    f"EXPECTED_ERROR {expected!r}: " + "; ".join(gate_errs))
         elif gate == "delivery_files":
             # V22-07：真实路径存在性（不依赖 Word 生成）
             base = case.get("delivery_base") or "."

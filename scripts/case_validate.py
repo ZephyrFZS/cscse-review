@@ -369,6 +369,37 @@ def supported_columns(case, row, by_id=None):
     return cells, problems
 
 
+def taught_school_coverage(case: dict) -> tuple[int, tuple[int, int]]:
+    """Deduplicate original taught courses and count only independently verified cells."""
+    originals = {}
+    for row in case.get("courses") or []:
+        if not isinstance(row, dict):
+            continue
+        key = course_key(row)
+        if key and key not in originals:
+            originals[key] = row
+    eligible = {k for k, r in originals.items()
+                if not is_thesis_record(r)
+                and str(r.get("category") or "").strip() not in {"通识", "通识课", "通识教育"}
+                and r.get("record_kind") != "block_credit"}
+    hits = (set(), set())
+    index = _evidence_index(case)
+    for row in case.get("mappings") or []:
+        if not isinstance(row, dict):
+            continue
+        key = course_key(row)
+        if key not in eligible or is_thesis_record(row):
+            continue
+        if (str(row.get("category") or "").strip() in {"通识", "通识课", "通识教育"}
+                or row.get("record_kind") == "block_credit"):
+            continue
+        cells, _ = supported_columns(case, row, index)
+        for i in (0, 1):
+            if i in cells:
+                hits[i].add(key)
+    return len(eligible), (len(hits[0]), len(hits[1]))
+
+
 def compute_target_fingerprint(case: dict) -> str:
     """确认点 A：目标 + 诉求（用途）。不含校验用途 purpose∈{data,draft,final}。"""
     req = case.get("request") or {}
@@ -1014,15 +1045,20 @@ def validate_case(
                     + "、".join(bad)
                     + "」替代示范对比项；请按 templates 6 项填写"
                 )
-        # 授课型：两校都要有独立课程证据，不强制挤在同一行。
-        # 博士/研究型的既有环节证据门槛不变。
+        # 授课型的最低证据关独立于择校排序；研究型保留既有环节闸门。
         if full_final:
             taught_need_courses = level in {"本科", "硕士"} and not bool(case.get("research_track"))
-            valid_columns = {idx for row in (case.get("mappings") or []) if isinstance(row, dict)
-                             for idx in supported_columns(case, row)[0]}
-            if taught_need_courses and not {0, 1}.issubset(valid_columns):
-                errs.append("mapping_coverage: 授课型正式包须两所学校各有可核课程对应；不要求位于同一行")
-            elif not taught_need_courses and count_bilateral_domestic_rows(case) < 1:
+            if taught_need_courses:
+                n_taught, counts = taught_school_coverage(case)
+                minimum = 3 if n_taught >= 5 else 2
+                names = [_domestic_school_name(case, f"domestic_{i}") for i in (0, 1)]
+                if not all(names) or len({re.sub(r"\s+", "", name).casefold() for name in names}) != 2:
+                    errs.append("mapping_coverage: 须选两所不同的对照校")
+                for i, count in enumerate(counts):
+                    if count < minimum:
+                        name = names[i] or f"国内第 {i+1} 校"
+                        errs.append(f"mapping_coverage: 两校须各有可核课程对应；{name}仅 {count}/{n_taught} 门，本例每校至少 {minimum} 门。换校复查；仍不足则仅出草稿")
+            elif count_bilateral_domestic_rows(case) < 1:
                 errs.append("mapping_coverage: 两所对照校均无「双侧有内容」的正式对应行；或仅出草稿")
     # 文书 N/M 与计算结果一致性（若正文写出 N/M）
     n_stat, m_stat = compute_nm(case)

@@ -216,21 +216,37 @@ class ReleaseRules(unittest.TestCase):
         self.assertEqual(len(markers), 1)
         self.assertFalse(markers[0].paragraph_format.page_break_before)
 
-    def test_taught_coverage_can_be_on_separate_rows(self):
+    def test_taught_coverage_is_per_school_and_deduplicates(self):
         from unittest.mock import patch
+        from case_validate import taught_school_coverage
         case = copy.deepcopy(self.case)
         original = case["mappings"][0]
-        rows = [copy.deepcopy(original), copy.deepcopy(original)]
-        for i, row in enumerate(rows):
-            row[f"domestic_{1-i}"] = "—"
-        case["mappings"] = rows
-        # Other field gates are independent; isolate the structural coverage decision here.
-        with patch("case_validate.supported_columns",
-                   side_effect=lambda _case, row, *_: ({i: row[f"domestic_{i}"] for i in (0, 1)
-                                                   if row.get(f"domestic_{i}") not in ("—", None)}, [])):
+        case["courses"] = [{"code": f"T{i}"} for i in range(6)] + [
+            {"code": "R1", "title_en": "Dissertation"}, {"code": "G1", "category": "通识"},
+        ]
+        rows = []
+        for i in range(6):
+            row = copy.deepcopy(original)
+            row.update(code=f"T{i}", domestic_0="对应" if i < 4 else "—",
+                       domestic_1="对应" if i in (0, 1) else "—")
+            rows.append(row)
+        case["mappings"] = rows + [copy.deepcopy(rows[0])]
+        def supported(_case, row, *_):
+            return ({i: row[f"domestic_{i}"] for i in (0, 1)
+                     if row.get(f"domestic_{i}") not in ("—", None)}, [])
+        with patch("case_validate.supported_columns", side_effect=supported):
+            self.assertEqual(taught_school_coverage(case), (6, (4, 2)))
+            for stage in ("prepare", "final"):
+                self.assertTrue(any("2/6" in e and "至少 3 门" in e
+                                    for e in validate_case(case, purpose=stage)))
+            self.assertFalse(any("mapping_coverage" in e for e in validate_case(case, purpose="draft")))
+            # Distinct rows support the two schools; no double-filled row is required.
+            for i, row in enumerate(rows):
+                row.update(domestic_0="对应" if i < 3 else "—",
+                           domestic_1="对应" if i >= 3 else "—")
+            case["mappings"] = rows
+            self.assertEqual(taught_school_coverage(case), (6, (3, 3)))
             self.assertFalse(any("mapping_coverage" in e for e in validate_case(case, purpose="final")))
-        rows[1]["domestic_1"] = "—"
-        self.assertTrue(any("mapping_coverage" in e for e in validate_case(case, purpose="final")))
 
     def test_dissertation_stays_in_original_credits_not_course_matches(self):
         before = compute_credit_stats(self.case)
@@ -281,10 +297,13 @@ class ReleaseRules(unittest.TestCase):
     def test_prepare_waits_for_b_and_final_requires_b(self):
         self.case["delivery_status"] = "待确认"
         self.case["confirmations"]["package_risk"] = {"confirmed": False}
-        self.assertEqual(validate_case(self.case, purpose="prepare"), [])
-        self.assertTrue(any("package_risk" in e for e in validate_case(self.case, purpose="final")))
-        self.case["confirmations"]["target"]["confirmed"] = False
-        self.assertTrue(any("target" in e for e in validate_case(self.case, purpose="prepare")))
+        from unittest.mock import patch
+        # Isolate the confirmation state machine from the independent evidence coverage gate.
+        with patch("case_validate.taught_school_coverage", return_value=(3, (2, 2))):
+            self.assertEqual(validate_case(self.case, purpose="prepare"), [])
+            self.assertTrue(any("package_risk" in e for e in validate_case(self.case, purpose="final")))
+            self.case["confirmations"]["target"]["confirmed"] = False
+            self.assertTrue(any("target" in e for e in validate_case(self.case, purpose="prepare")))
 
     def test_empty_manifest_and_required_attachment_cannot_pass(self):
         from case_validate import validate_delivery_files

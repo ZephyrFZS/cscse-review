@@ -1,5 +1,6 @@
 case_id: 24_artifact_master_min
-expect: pass
+expect: fail
+expect_error: mapping_coverage
 gate: artifact
 degree_level: 硕士
 delivery_status: 已完成
