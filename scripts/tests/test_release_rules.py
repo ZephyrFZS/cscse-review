@@ -113,6 +113,25 @@ class ReleaseRules(unittest.TestCase):
         self.row["column_reviews"]["0"]["domestic_quote"] = self.row["domestic_0"]
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
 
+    def test_one_official_training_plan_can_support_scope_and_course_content(self):
+        plan = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        course = self.row["domestic_0"]
+        topic = "统计推断、置信区间与假设检验"
+        plan.update(
+            source="https://university.example.edu/official-programme-plan.pdf",
+            locator="第1页：项目与适用范围",
+            excerpt=f"本方案适用于本专业硕士。第8页：{course}。{topic}。",
+            domestic_courses=[course, "其他核心课"],
+            domestic_course_excerpts={course: {"locator": "第8页：本课教学内容", "excerpt": topic}},
+        )
+        self.case["domestic"][0]["evidence_ids"] = ["E10"]
+        self.row["domestic_evidence_ids"]["0"] = ["E10"]
+        self.row["column_reviews"]["0"].update(domestic_quote=topic, overlap="两边涉及统计推断")
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+        plan["domestic_course_excerpts"][course]["excerpt"] = course
+        self.row["column_reviews"]["0"]["domestic_quote"] = course
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+
     def test_dissertation_stays_in_original_credits_not_course_matches(self):
         before = compute_credit_stats(self.case)
         n, m = compute_nm(self.case)
