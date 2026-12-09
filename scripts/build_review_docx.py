@@ -484,7 +484,22 @@ class Builder:
                     if str(e.get("source", "")).startswith(("https://", "http://"))]
         excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")
                     and e.get("type") not in DOMESTIC_PLAN_TYPES]
-        attachments = c.get("attachments") or []
+        generated = {
+            resolve_delivery_path(item["path"], self.base_dir).resolve()
+            for item in c.get("delivery_manifest") or [] if isinstance(item, dict)
+            and item.get("path") and item.get("role") in {"review_reason", "statement", "submit_guide"}
+        }
+        attachments = []
+        for item in c.get("attachments") or []:
+            if not isinstance(item, dict) or item.get("submit") is False:
+                continue
+            name = " ".join(str(item.get("name") or "").split())
+            path = item.get("path")
+            if not name or not path:
+                continue
+            file = resolve_delivery_path(path, self.base_dir)
+            if file.resolve() not in generated and file.is_file() and file.stat().st_size and name not in attachments:
+                attachments.append(name)
         appendix_data = evidence or excerpts or attachments
         headings = ["个人陈述"]
         for name, data in (
@@ -761,23 +776,8 @@ class Builder:
                 self.P(item["excerpt"], indent=False, size=9)
         if attachments:
             self.H("附录三：提交附件清单", 2)
-            for item in attachments:
-                if isinstance(item, str):
-                    self.P(item + "（拟提交，未核文件）", indent=False, size=10)
-                    continue
-                name = item.get("name") or item.get("path") or item.get("url") or "附件"
-                path = item.get("path")
-                source = item.get("url")
-                file = resolve_delivery_path(path, self.base_dir) if path else None
-                if file and file.is_file() and file.stat().st_size:
-                    status = f"已取得文件：{file.name}"
-                elif source:
-                    status = f"仅有链接：{source}"
-                else:
-                    status = "尚未取得文件"
-                note = item.get("supports")
-                self.P(f"{name}（{status}）" + (f"。支持：{note}" if note else ""),
-                       indent=False, size=10)
+            for index, name in enumerate(attachments, 1):
+                self.P(f"{index}. {name}", indent=False, size=10)
 
         return self.doc
 
