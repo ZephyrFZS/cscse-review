@@ -46,7 +46,6 @@ from case_validate import (
     supported_columns,
     display_courses,
     normalize_level,
-    resolve_delivery_path,
     validate_case,
     validate_generated_text,
     validate_award_claims,
@@ -484,23 +483,7 @@ class Builder:
                     if str(e.get("source", "")).startswith(("https://", "http://"))]
         excerpts = [e for e in evidence if e.get("excerpt") and e.get("locator")
                     and e.get("type") not in DOMESTIC_PLAN_TYPES]
-        generated = {
-            resolve_delivery_path(item["path"], self.base_dir).resolve()
-            for item in c.get("delivery_manifest") or [] if isinstance(item, dict)
-            and item.get("path") and item.get("role") in {"review_reason", "statement", "submit_guide"}
-        }
-        attachments = []
-        for item in c.get("attachments") or []:
-            if not isinstance(item, dict) or item.get("submit") is False:
-                continue
-            name = " ".join(str(item.get("name") or "").split())
-            path = item.get("path")
-            if not name or not path:
-                continue
-            file = resolve_delivery_path(path, self.base_dir)
-            if file.resolve() not in generated and file.is_file() and file.stat().st_size and name not in attachments:
-                attachments.append(name)
-        appendix_data = evidence or excerpts or attachments
+        appendix_data = evidence or excerpts
         headings = ["个人陈述"]
         for name, data in (
             ("培养目标与研究方向对比", goal_rows),
@@ -514,7 +497,6 @@ class Builder:
         subsections = [title for title, data in (
             ("附录一：培养方案及课程信息来源", evidence),
             ("附录二：课程描述原文", excerpts),
-            ("附录三：提交附件清单", attachments),
         ) if data]
         toc = [(title, 0) for title in numbered.values()] + [(title, 1) for title in subsections]
         for text, lvl in toc:
@@ -774,11 +756,6 @@ class Builder:
                 self.P(f"{item.get('id', '')}　{item['locator']}", indent=False, size=10,
                        bold=True).paragraph_format.keep_with_next = True
                 self.P(item["excerpt"], indent=False, size=9)
-        if attachments:
-            self.H("附录三：提交附件清单", 2)
-            for index, name in enumerate(attachments, 1):
-                self.P(f"{index}. {name}", indent=False, size=10)
-
         return self.doc
 
 

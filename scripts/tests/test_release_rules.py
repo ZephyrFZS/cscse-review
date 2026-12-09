@@ -352,25 +352,13 @@ class ReleaseRules(unittest.TestCase):
                     "研究训练原文定位", "研究者接受研究设计和论文评审。"):
             self.assertIn(msg, all_text)
 
-    def test_attachment_list_only_shows_ready_applicant_material_names(self):
+    def test_word_does_not_include_submission_attachment_list(self):
         from build_review_docx import Builder
-        from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for name in ("applicant-note.txt", "generated.txt"):
-                (root / name).write_text("synthetic")
-            self.case["delivery_manifest"] = [{"role": "submit_guide", "path": "generated.txt"}]
-            self.case["attachments"] = [
-                {"name": "本人提供的论文摘要", "path": "applicant-note.txt", "supports": "内部备注"},
-                {"name": "系统生成文件", "path": "generated.txt"},
-                {"name": "只有链接", "url": "https://example.edu"},
-                {"name": "缺失的文件", "path": "missing.pdf"},
-                "未核实的旧条目",
-            ]
-            text = "\n".join(p.text for p in Builder(self.case, {}, draft=True, base_dir=root).build().paragraphs)
-            self.assertIn("1. 本人提供的论文摘要", text)
-            for unwanted in ("系统生成文件", "只有链接", "缺失的文件", "未核实的旧条目", "已取得文件", "applicant-note.txt", "内部备注"):
-                self.assertNotIn(unwanted, text)
+        self.case["attachments"] = [{"name": "测试附件，仅在材料包中", "path": "sample.pdf"}]
+        doc = Builder(self.case, {}, draft=True).build()
+        text = "\n".join(p.text for p in doc.paragraphs)
+        self.assertNotIn("提交附件清单", text)
+        self.assertNotIn("测试附件，仅在材料包中", text)
 
     def test_required_render_fields(self):
         self.case["modules"] = [{"title": "论文"}]
