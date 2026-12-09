@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 from docx import Document
-from docx.enum.section import WD_ORIENT
+from docx.enum.section import WD_ORIENT, WD_SECTION_START
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -310,10 +310,12 @@ class Builder:
             s.left_margin = s.right_margin = Cm(2.2)
             s.top_margin = s.bottom_margin = Cm(2.0)
 
-    def H(self, text, level=1, *, in_outline=True):
+    def H(self, text, level=1, *, in_outline=True, new_page=False):
         style = f"Heading {level}" if level and in_outline else "Title"
         p = self.doc.add_paragraph(style=style)
         p.paragraph_format.keep_with_next = True
+        if new_page:
+            p.paragraph_format.page_break_before = True
         r = p.add_run(text)
         set_font(r, {0: 18, 1: 14, 2: 12}[level], True, "黑体")
         if level == 0:
@@ -494,9 +496,7 @@ class Builder:
             p.paragraph_format.line_spacing = 1.5
 
         # 封面和目录单独成页，避免个人陈述从封面底部开始。
-        self.doc.add_page_break()
-        # 个人陈述
-        self.H(numbered["个人陈述"])
+        self.H(numbered["个人陈述"], new_page=True)
         stmt = c.get("personal_statement")
         if stmt:
             for para in stmt.strip().split("\n"):
@@ -522,11 +522,13 @@ class Builder:
 
         # 培养目标（竖版可用宽约 16.6cm：对比项窄、三校内容列均分加宽）
         if goal_rows:
-            self.H(numbered["培养目标与研究方向对比"])
+            self.H(numbered["培养目标与研究方向对比"], new_page=True)
             versions = [f"{d['name']}（{d.get('version') or d.get('plan_year')}）"
                         for d in domestic if d.get("name") and (d.get("version") or d.get("plan_year"))]
             if versions:
                 self.P("对照方案版本：" + "、".join(versions), indent=False, size=9)
+            if c.get("goal_summary"):
+                self.P(c["goal_summary"], indent=False, size=10)
             headers = goal_comparison_headers(c)
             # 行首「对比项」列与表头对齐；若行内误带旧表头文案则仍按列位置渲染
             n_content = max(1, len(headers) - 1)
@@ -550,10 +552,17 @@ class Builder:
                 center_cols={0},
                 narrow_cols={0},
             )
-            if c.get("goal_summary"):
-                self.P(c["goal_summary"])
         if mappings or modules_section:
-            new = self.doc.add_section()
+            new = self.doc.add_section(WD_SECTION_START.NEW_PAGE)
+            # The last portrait paragraph is a section marker, not another content page.
+            switch = self.doc.paragraphs[-1]
+            fmt = switch.paragraph_format
+            fmt.space_before = fmt.space_after = Pt(0)
+            fmt.line_spacing = Pt(1)
+            fmt.keep_with_next = False
+            fmt.keep_together = False
+            fmt.widow_control = False
+            fmt.page_break_before = False
             new.orientation = WD_ORIENT.LANDSCAPE
             new.page_width, new.page_height = new.page_height, new.page_width
             new.left_margin = new.right_margin = Cm(1.8)
@@ -587,6 +596,7 @@ class Builder:
                 center_cols={0},
                 narrow_cols={0},
             )
+        table_refs = {}
         if mappings:
             self.H(numbered["课程对比"])
             plans = []
@@ -603,6 +613,9 @@ class Builder:
                     plans.append(name + "《" + title + "》" + (f"（{version}）" if version else ""))
             if plans:
                 self.P("说明：国内对照课程取自" + "、".join(plans) + "。", indent=False, size=9)
+            if domestic:
+                self.P("表中「—」表示未在所列方案找到可核的相似课程；国内学分按原方案列示，不换算。",
+                       indent=False, size=8.5)
             note = c.get("course_table_note", "")
             if note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(note))):
                 self.P(note, indent=False, size=9)
@@ -627,7 +640,6 @@ class Builder:
             headers += ["主要内容"] + dnames
             rows = []
             refs_by_id = {str(e.get("id")): e for e in c.get("evidence") or [] if isinstance(e, dict)}
-            table_refs = {}
             for i, m in enumerate(mappings, 1):
                 code = m.get("code") or ""
                 title = m.get("title") or m.get("title_en") or (
@@ -690,18 +702,13 @@ class Builder:
             self.table(headers, rows, widths=course_widths, size=8.5,
                        center_cols=short_cols, narrow_cols=short_cols)
             if table_refs:
-                self.P("来源：", indent=False, size=9)
+                labels = []
                 for eid, number in table_refs.items():
                     source = refs_by_id[eid]
                     school = str(source.get("school") or source.get("university") or "").strip()
-                    school_record = next((d for d in domestic if d.get("name") == school), {})
-                    title = str(source.get("title") or source.get("name") or school_record.get("plan_title")
-                                or "培养方案").strip()
-                    locator = str(source.get("locator") or "").strip()
-                    self.P(f"〔{number}〕" + "，".join(part for part in (school, title, locator) if part)
-                           + "。完整链接见附录一。", indent=False, size=8.5)
-            self.P("「—」表示在所列培养方案中未列可核的相似课程。国内学分按来源列示，不作换算。",
-                   indent=False, size=8.5)
+                    labels.append(f"〔{number}〕" + (school or f"来源 {number}"))
+                self.P("课程出处：" + "；".join(labels) + "。完整链接见附录一，附录保留课表的具体位置。",
+                       indent=False, size=8.5)
             credit_summary = _course_credit_summary(c, mappings, thesis, unit)
             if credit_summary:
                 self.P(credit_summary, indent=False, size=9.5)
@@ -715,7 +722,10 @@ class Builder:
             self.H("附录一：培养方案及课程信息来源", 2)
             for item in evidence:
                 details = [item.get(k) for k in ("id", "school", "year_or_version", "locator")]
-                label = "，".join(str(value) for value in details if value)
+                number = table_refs.get(str(item.get("id")))
+                label = "，".join(str(value) for value in (details[1:] if number else details) if value)
+                if number:
+                    label = f"〔{number}〕" + label
                 self.P(f"{label}\n{item['source']}", indent=False, size=9)
         if excerpts:
             self.H("附录二：课程描述原文", 2)

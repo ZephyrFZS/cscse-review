@@ -198,6 +198,20 @@ class ReleaseRules(unittest.TestCase):
         self.assertIn("其中计入转学分 20 SCQF 学分（来源：测试来源大学）",text)
         self.assertIn("原校学分合计 100 SCQF",text)
 
+    def test_goal_section_has_own_page_and_summary_precedes_table(self):
+        from build_review_docx import Builder
+        from docx.oxml.ns import qn
+        case = copy.deepcopy(self.case)
+        case["goal_summary"] = "用于验收的培养目标简述。"
+        doc = Builder(case, {}, draft=True).build()
+        goal = next(p for p in doc.paragraphs if p.text.endswith("培养目标与研究方向对比") and p.style.name == "Heading 1")
+        self.assertTrue(goal.paragraph_format.page_break_before)
+        p = next(p for p in doc.paragraphs if p.text == case["goal_summary"])
+        self.assertEqual(p._p.getnext().tag, qn("w:tbl"))
+        markers = [p for p in doc.paragraphs if p._p.xpath("./w:pPr/w:sectPr")]
+        self.assertEqual(len(markers), 1)
+        self.assertFalse(markers[0].paragraph_format.page_break_before)
+
     def test_taught_coverage_can_be_on_separate_rows(self):
         from unittest.mock import patch
         case = copy.deepcopy(self.case)
