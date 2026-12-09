@@ -577,6 +577,19 @@ def _plan_covers_school(ev: dict, *, key: str, school: str, require_attribution:
     return not ev_school or not school
 
 
+STATEMENT_TEST_MARKERS = re.compile(
+    r"合成(?:测试|样本|用例|修读记录)|测试(?:样本|用例|编号|身份)|"
+    r"模拟(?:认证|修读记录)|\b(?:DEMO-Q\d+|TEST-Q\d+|CSCSE-TEST-)", re.I
+)
+
+
+def personal_statement_test_issues(case: dict) -> list[str]:
+    if STATEMENT_TEST_MARKERS.search(str(case.get("personal_statement") or "")):
+        return ["statement_process_leak: 个人陈述不得含测试身份、样本编号或模拟认证说明。"
+                "测试标识留在封面和过程资料，重生成正文后再输出 Word。"]
+    return []
+
+
 def validate_case(
     case: dict,
     *,
@@ -589,7 +602,7 @@ def validate_case(
         purpose = "data"  # 兼容旧案例把申请用途传入此参数；CLI 阶段使用 choices 限定
     formal = purpose in {"prepare", "final"}
 
-    errs: list[str] = []
+    errs: list[str] = personal_statement_test_issues(case)
     level = normalize_level(case.get("degree_level", ""))
     if level not in {"本科", "硕士", "博士"}:
         errs.append("degree_level: missing or invalid")
@@ -692,6 +705,8 @@ def validate_case(
     full_final = formal or (
         delivery == "已完成" and purpose != "draft"
     )
+    if full_final and case.get("synthetic_fixture") is True:
+        errs.append("synthetic_fixture: 合成测试输入只允许带「合成测试、不可提交」标识的草稿")
     if need_gate:
         status = eligibility_status(case)
         if status != "eligible":

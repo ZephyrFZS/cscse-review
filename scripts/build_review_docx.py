@@ -42,6 +42,7 @@ from case_validate import (
     course_key,
     compute_credit_stats,
     is_thesis_record,
+    personal_statement_test_issues,
     verified_domestic_course_entry,
     supported_columns,
     display_courses,
@@ -403,6 +404,11 @@ class Builder:
 
     def build(self) -> Document:
         c = self.case
+        issues = personal_statement_test_issues(c)
+        if issues:
+            raise ValueError(issues[0])
+        if c.get("synthetic_fixture") is True and not self.draft:
+            raise ValueError("synthetic_fixture: 合成测试输入只允许草稿")
         a = c.get("applicant") or {}
         r = c.get("request") or {}
         f = c.get("foreign") or {}
@@ -415,6 +421,8 @@ class Builder:
             mappings = [row for row in mappings if not is_thesis_record(row)]
 
         if self.draft:
+            if c.get("synthetic_fixture") is True:
+                self.P("【合成测试 · 不可提交】", indent=False, size=11, bold=True)
             self.H("【草稿 · 校验未通过 · 不得作为正式提交件】", 0)
             self.P(
                 "以下材料因生成前校验未通过而仅作草稿。请修复后重新生成终稿。原因："
@@ -816,6 +824,13 @@ def main() -> None:
     if not allowed and case.get("allowed_codes"):
         allowed = {str(x).strip() for x in case["allowed_codes"] if str(x).strip()}
 
+    statement_issues = personal_statement_test_issues(case)
+    if statement_issues:
+        print("FAIL: " + statement_issues[0], file=sys.stderr)
+        sys.exit(1)
+    if case.get("synthetic_fixture") is True and args.mode == "final":
+        print("FAIL: 合成测试输入只允许草稿。", file=sys.stderr)
+        sys.exit(1)
     debug_bypass = (not args.strict) or args.skip_postcheck
     delivery = str(case.get("delivery_status") or "").strip()
 
@@ -842,7 +857,7 @@ def main() -> None:
     if args.mode == "draft":
         is_draft = True
     else:
-        is_draft = bool(pre_errs) or debug_bypass
+        is_draft = bool(pre_errs) or debug_bypass or case.get("synthetic_fixture") is True
     if delivery == "草稿" and not pre_errs and not debug_bypass and args.mode != "draft":
         # 显式草稿状态：仍允许生成，但强制草稿标注
         is_draft = True

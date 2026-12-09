@@ -311,6 +311,21 @@ class ReleaseRules(unittest.TestCase):
         self.case["personal_statement"] = "恳请贵中心结合本人修读的课程和学位论文，复核所学专业的学科归属。"
         self.assertFalse(any("statement_wording" in e for e in validate_case(self.case, purpose="prepare")))
 
+    def test_synthetic_marker_stays_on_cover_not_in_statement(self):
+        from build_review_docx import Builder
+        self.case["synthetic_fixture"] = True
+        self.case["personal_statement"] = "本陈述对应合成测试样本 DEMO-Q06，模拟认证专业为经济学。"
+        for purpose in ("draft", "prepare", "final"):
+            self.assertTrue(any("statement_process_leak" in e for e in validate_case(self.case, purpose=purpose)))
+        with self.assertRaisesRegex(ValueError, "statement_process_leak"):
+            Builder(self.case, {}, draft=True).build()
+        self.case["personal_statement"] = "本人修读经济学学士项目，申请复核本科专业归属。"
+        doc = Builder(self.case, {}, draft=True).build()
+        text = [p.text for p in doc.paragraphs]
+        self.assertLess(text.index("【合成测试 · 不可提交】"), text.index(self.case["personal_statement"]))
+        with self.assertRaisesRegex(ValueError, "synthetic_fixture"):
+            Builder(self.case, {}, draft=False).build()
+
     def test_empty_manifest_and_required_attachment_cannot_pass(self):
         from case_validate import validate_delivery_files
         self.case["delivery_manifest"] = []
