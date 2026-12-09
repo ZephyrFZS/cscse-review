@@ -153,7 +153,7 @@ def _course_credit_summary(case, taught, thesis, unit):
                                   and str(r.get("transfer_source_school") or "").strip()))
         origin = "（来源：" + "、".join(names) + "）" if names else ""
         pieces.append("其中计入转学分 " + number(transfer) + origin + "，已包含在合计内，不重复计算")
-    return "学分合计：" + "；".join(pieces) + "。"
+    return "；".join(pieces) + "。"
 
 
 def _short_foreign_school(foreign: dict) -> str:
@@ -701,20 +701,19 @@ class Builder:
             short_cols = {0, 1, 3} | (set() if uniform else {4})
             self.table(headers, rows, widths=course_widths, size=8.5,
                        center_cols=short_cols, narrow_cols=short_cols)
-            if table_refs:
-                labels = []
-                for eid, number in table_refs.items():
-                    source = refs_by_id[eid]
-                    school = str(source.get("school") or source.get("university") or "").strip()
-                    labels.append(f"〔{number}〕" + (school or f"来源 {number}"))
-                self.P("课程出处：" + "；".join(labels) + "。完整链接见附录一，附录保留课表的具体位置。",
-                       indent=False, size=8.5)
+            notes = []
             credit_summary = _course_credit_summary(c, mappings, thesis, unit)
             if credit_summary:
-                self.P(credit_summary, indent=False, size=9.5)
-            credit_note = c.get("credit_note", "")
-            if not credit_summary and credit_note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", str(credit_note))):
-                self.P(credit_note, indent=False, size=9.5)
+                notes.append(credit_summary)
+            else:
+                credit_note = str(c.get("credit_note") or "").strip()
+                if credit_note and (self.draft or not re.search(r"合成|测试|示例|仅供查看|不可提交", credit_note)):
+                    for line in credit_note.splitlines():
+                        line = line.strip()
+                        if line:
+                            notes.append(line if line.endswith(("。", "！", "？", "；")) else line + "。")
+            if notes:
+                self.P("说明：" + "".join(notes), indent=False, size=9)
 
         if subsections:
             self.H(numbered["附录"])

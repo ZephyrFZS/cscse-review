@@ -154,7 +154,7 @@ class ReleaseRules(unittest.TestCase):
         self.assertEqual(row[4].text, str(self.case["courses"][0]["credits"]))
         self.assertIn("XY101，2 学分", row[6].text)
         self.assertIn("〔1〕", row[6].text)
-        self.assertTrue(any("完整链接见附录一" in p.text for p in doc.paragraphs))
+        self.assertFalse(any(p.text.startswith("课程出处：") for p in doc.paragraphs))
         self.assertNotIn("不得渲染", row[6].text)
         plan["domestic_course_titles"][course]["credits"] = 32
         from case_validate import verified_domestic_course_entry
@@ -193,6 +193,9 @@ class ReleaseRules(unittest.TestCase):
             self.assertIn(expected,text)
         self.assertNotIn("其中计入转学分",text)
         self.assertNotIn("学分 学分",text)
+        note = next(line for line in text.splitlines() if line.startswith("说明：授课表小计"))
+        self.assertIn("学位论文另计 60 SCQF", note)
+        self.assertIn("原校学分合计 100 SCQF", note)
         case["courses"][1].update(transfer=True,transfer_source_school="测试来源大学")
         _, text=extract()
         self.assertIn("其中计入转学分 20 SCQF 学分（来源：测试来源大学）",text)
