@@ -171,6 +171,9 @@ def _reviewed_plan(ev):
         return False
     if ev["access"] == "verified_copy" and not ev.get("original_source"):
         return False
+    applicability = str(ev.get("applicability") or "").strip()
+    if re.search(r"待核|未核实|未确认|无法确认|不能确认|仍待确认|适用性未知|仅作参考|仅作线索", applicability):
+        return False
     return all(ev.get(k) for k in ("source", "excerpt", "locator", "year_or_version", "applicability"))
 
 

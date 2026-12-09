@@ -95,6 +95,17 @@ class ReleaseRules(unittest.TestCase):
         self.assertFalse(validate_award_claims(self.case, claim))
         self.assertTrue(validate_award_claims(self.case, claim.replace("2024", "2026")))
 
+    def test_unconfirmed_plan_applicability_is_not_formal_evidence(self):
+        ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
+        old = ev["applicability"]
+        for unconfirmed in ("待核：版本适用性", "北外2015公开版，未核实是否适用"):
+            ev["applicability"] = unconfirmed
+            cells, errors = supported_columns(self.case, self.row)
+            self.assertNotIn(0, cells)
+            self.assertTrue(any("plan_scope" in e for e in errors))
+        ev["applicability"] = old
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+
     def test_course_listing_cannot_supply_themes(self):
         ev = next(e for e in self.case["evidence"] if e["id"] == "E10")
         ev["excerpt"] = self.row["domestic_0"]
