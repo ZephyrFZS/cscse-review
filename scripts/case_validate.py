@@ -239,6 +239,32 @@ def display_courses(case):
     return result
 
 
+def _supports_domestic_course_quote(plan, course, quote):
+    """Bind a teaching excerpt to the selected course, not an entire programme PDF."""
+    titles = plan.get("domestic_courses") or []
+    if not isinstance(titles, list) or course not in titles or not quote:
+        return False
+    source_excerpt = str(plan.get("excerpt") or "")
+    if quote not in source_excerpt or quote in course:
+        return False
+    # A list of programme offerings proves neither this course's syllabus nor its topics.
+    normalize = lambda text: re.sub(r"[\s《》「」『』（）()]+", "", str(text))
+    known = {normalize(title) for title in titles}
+    items = [normalize(item) for item in re.split(r"[、，,；;\n]+", quote) if item.strip()]
+    if items and all(item in known for item in items):
+        return False
+    scoped = plan.get("domestic_course_excerpts")
+    if scoped is None and len(set(titles)) == 1:
+        # Legacy evidence for a single known course can already be course-scoped.
+        return True
+    item = scoped.get(course, {}) if isinstance(scoped, dict) else {}
+    if not isinstance(item, dict):
+        return False
+    excerpt = str(item.get("excerpt") or "").strip()
+    return bool(str(item.get("locator") or "").strip() and excerpt and
+                excerpt in source_excerpt and quote in excerpt)
+
+
 def supported_columns(case, row, by_id=None):
     """Return publishable cells and specific reasons for rejected cells."""
     by_id = _evidence_index(case) if by_id is None else by_id
@@ -285,9 +311,10 @@ def supported_columns(case, row, by_id=None):
         elif not any(
             e.get("type") in DOMESTIC_PLAN_TYPES and e.get("status") == "verified"
             and _reviewed_plan(e) and _plan_covers_school(e, key=key, school=school, require_attribution=True)
-            and e.get("role") == "course_content" and value in (e.get("domestic_courses") or [])
-            and (quote := str(decision.get("domestic_quote") or "").strip())
-            and quote in str(e.get("excerpt") or "") and quote not in value
+            and e.get("role") == "course_content"
+            and _supports_domestic_course_quote(
+                e, value, str(decision.get("domestic_quote") or "").strip()
+            )
             for e in plans
         ):
             reason = "domestic_content: 国内逐课内容依据缺失，课程名称或课号不足"

@@ -102,6 +102,31 @@ class ReleaseRules(unittest.TestCase):
         self.row["column_reviews"]["0"]["domestic_quote"] = self.row["domestic_0"]
         self.assertNotIn(0, supported_columns(self.case, self.row)[0])
 
+    def test_q06_catalogue_and_other_course_quote_are_not_course_content(self):
+        ev = next(item for item in self.case["evidence"] if item["id"] == "E10")
+        course = "博弈论导论"
+        listing = "博弈论导论、产业组织理论"
+        syllabus = "占优策略、纳什均衡与混合策略"
+        other = "消费者选择、福利与市场失灵"
+        ev.update(domestic_courses=[course, "产业组织理论", "中级微观经济学"],
+                  excerpt=f"核心课程：{listing}。\n博弈论课程内容：{syllabus}。\n中级微观：{other}。")
+        self.row["domestic_0"] = course
+        review = self.row["column_reviews"]["0"]
+        review["domestic_quote"] = listing
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev["domestic_course_excerpts"] = {
+            course: {"locator": "博弈论课程大纲 §2", "excerpt": syllabus},
+            "中级微观经济学": {"locator": "微观课程大纲 §3", "excerpt": other},
+        }
+        review["domestic_quote"] = other
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev["domestic_course_excerpts"][course]["excerpt"] = listing
+        review["domestic_quote"] = listing
+        self.assertNotIn(0, supported_columns(self.case, self.row)[0])
+        ev["domestic_course_excerpts"][course]["excerpt"] = syllabus
+        review.update(domestic_quote=syllabus, overlap="双方课描均明确占优策略与纳什均衡")
+        self.assertIn(0, supported_columns(self.case, self.row)[0])
+
     def test_missing_or_reused_confirmation_reply(self):
         a = self.case["confirmations"]["target"]
         b = self.case["confirmations"]["package_risk"]

@@ -16,7 +16,7 @@ confirmations:
   package_risk:
     confirmed: true
     summary: 风险摘要已确认
-    fingerprint: 8ed5148f2967d017
+    fingerprint: 7d14f51a034cd0c5
     at: '2026-12-07'
     request_ref: fixture:ask:package_risk
     reply_ref: fixture:answer:package_risk
@@ -84,6 +84,13 @@ evidence:
   domestic_courses:
   - 机器学习（课号）
   - 分布式系统（课号）
+  domestic_course_excerpts:
+    机器学习（课号）:
+      locator: 正文/课程设置（示意） / 机器学习（课号）（合成夹具）
+      excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
+    分布式系统（课号）:
+      locator: 正文/课程设置（示意） / 分布式系统（课号）（合成夹具）
+      excerpt: 算法设计、监督学习与模型评估、系统一致性与复制（合成）
 - id: E11
   type: domestic_plan
   source: planB
