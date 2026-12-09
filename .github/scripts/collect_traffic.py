@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-STATS = ROOT / "stats"
+STATS = Path(os.environ.get("STATS_DIR", str(ROOT / "stats")))
 
 
 def api(repo, path, token):

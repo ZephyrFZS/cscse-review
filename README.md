@@ -12,8 +12,8 @@
 [![Recommended version](https://img.shields.io/badge/Recommended-v2.6.0--rc.2-blue)](https://github.com/ZephyrFZS/cscse-review/releases/tag/v2.6.0-rc.2)
 [![Pre-release](https://img.shields.io/badge/Status-Pre--release-orange)](docs/v2/acceptance-v2.6-rc-phase1.md)
 [![Downloads](https://img.shields.io/github/downloads/ZephyrFZS/cscse-review/total?label=Downloads&color=brightgreen)](https://github.com/ZephyrFZS/cscse-review/releases)
-[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZephyrFZS%2Fcscse-review%2Fmain%2Fstats%2Fclones-badge.json)](stats/README.md)
-[![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZephyrFZS%2Fcscse-review%2Fmain%2Fstats%2Fviews-badge.json)](stats/README.md)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZephyrFZS%2Fcscse-review%2Fstats%2Fstats%2Fclones-badge.json)](stats/README.md)
+[![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FZephyrFZS%2Fcscse-review%2Fstats%2Fstats%2Fviews-badge.json)](stats/README.md)
 [![GitHub](https://img.shields.io/badge/GitHub-ZephyrFZS%2Fcscse--review-blue?logo=github)](https://github.com/ZephyrFZS/cscse-review)
 
 [快速开始](#快速开始) · [查看材料示例](#最终会得到什么) · [常见问题](#常见问题) · [下载安装包](https://github.com/ZephyrFZS/cscse-review/releases/download/v2.6.0-rc.2/cscse-review-2.6.0-rc.2.zip)
