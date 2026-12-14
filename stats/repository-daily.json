@@ -211,5 +211,43 @@
       }
     },
     "stars": 6
+  },
+  "2026-12-14": {
+    "captured_at_utc": "2026-12-14T17:43:26+00:00",
+    "forks": 0,
+    "release_assets": {
+      "854063947": {
+        "downloads": 4,
+        "name": "cscse-review-2.6.0-rc.7.zip",
+        "tag": "v2.6.0-rc.7"
+      },
+      "854063948": {
+        "downloads": 1,
+        "name": "cscse-review-2.6.0-rc.7.zip.sha256",
+        "tag": "v2.6.0-rc.7"
+      },
+      "855805088": {
+        "downloads": 2,
+        "name": "cscse-review-2.6.0.zip.sha256",
+        "tag": "v2.6.0"
+      },
+      "855805092": {
+        "downloads": 24,
+        "name": "cscse-review-2.6.0.zip",
+        "tag": "v2.6.0"
+      }
+    },
+    "release_downloads_current_assets": 31,
+    "rolling_14_day": {
+      "clones": {
+        "count": 332,
+        "uniques": 161
+      },
+      "views": {
+        "count": 216,
+        "uniques": 80
+      }
+    },
+    "stars": 6
   }
 }

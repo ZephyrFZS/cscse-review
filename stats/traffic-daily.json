@@ -178,5 +178,25 @@
       "count": 8,
       "daily_uniques": 6
     }
+  },
+  "2026-12-12": {
+    "clones": {
+      "count": 6,
+      "daily_uniques": 6
+    },
+    "views": {
+      "count": 20,
+      "daily_uniques": 9
+    }
+  },
+  "2026-12-13": {
+    "clones": {
+      "count": 3,
+      "daily_uniques": 3
+    },
+    "views": {
+      "count": 8,
+      "daily_uniques": 6
+    }
   }
 }
