@@ -338,5 +338,15 @@
       "count": 6,
       "daily_uniques": 2
     }
+  },
+  "2026-12-28": {
+    "clones": {
+      "count": 5,
+      "daily_uniques": 4
+    },
+    "views": {
+      "count": 11,
+      "daily_uniques": 7
+    }
   }
 }
