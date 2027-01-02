@@ -378,5 +378,15 @@
       "count": 16,
       "daily_uniques": 11
     }
+  },
+  "2027-01-01": {
+    "clones": {
+      "count": 16,
+      "daily_uniques": 11
+    },
+    "views": {
+      "count": 0,
+      "daily_uniques": 0
+    }
   }
 }
